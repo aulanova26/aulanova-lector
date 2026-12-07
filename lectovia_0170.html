@@ -1,0 +1,1438 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lectovía 0.17.0</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f7;color:#18304b;font:16px system-ui}#gate{max-width:440px;margin:8vh auto;padding:28px;background:white;border-radius:18px;box-shadow:0 8px 35px #17365d18}h1{font-size:36px;margin:0}label{display:block;margin:16px 0}input,button{font:inherit;padding:12px;border:1px solid #ccd5df;border-radius:8px;width:100%}button{background:#17365d;color:white;cursor:pointer}button:disabled{opacity:.5}#bar{background:#17365d;color:white;padding:8px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}#bar select{max-width:100%;padding:6px}#bar button{width:auto;border-color:white;margin-left:auto}iframe{border:0;width:100%;flex:1;min-height:0}#workspace{height:100dvh;display:flex;flex-direction:column}[hidden]{display:none!important}#status{overflow-wrap:anywhere;color:#a01818}small{color:#52657b}main{width:100%;max-width:1000px;margin:0 auto;padding:20px;overflow-wrap:anywhere}#framehost{overflow:auto}main article{background:white;border-radius:10px;padding:14px;margin:8px 0}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stats strong{display:block;font-size:28px}main select{display:block;width:100%;padding:10px;margin-top:5px}.notice{background:#fff;padding:14px;border-radius:8px}@media(max-width:500px){.stats{grid-template-columns:1fr}main{padding:12px}}main .word{width:auto;background:white;color:#18304b;padding:7px;margin:2px;border:1px solid #ccd5df}main .word.last{background:#dbeafe;border-color:#2563eb}main .word.err{background:#fee2e2;color:#991b1b;border-color:#dc2626}main .word.last.err{outline:2px solid #2563eb}textarea{width:100%;font:inherit;padding:10px} .timer{position:sticky;top:0;background:#eef2f7;padding:8px;z-index:2} .actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:130px}.histChart{max-width:620px;margin:12px 0}.histChart svg{width:100%;height:auto;background:white;border-radius:12px}.histEntry{margin:10px 0;padding:12px;background:white;border:1px solid #dbe4ec;border-radius:10px}#history{margin-top:28px}.histAudio audio{width:100%;max-width:100%;margin-top:8px}.histAudio{margin-top:8px}.histAudio [role=status]{font-size:.9rem;margin-top:5px}#dashboard{margin-bottom:24px}.dashHero{background:linear-gradient(120deg,#17365d,#126e80);color:white;padding:22px;border-radius:16px}.dashHero h2{margin:0 0 6px}.dashFilters,.dashCards,.dashCharts{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.dashCards{margin:12px 0}.dashCards article{margin:0;border-top:4px solid #168c92;box-shadow:0 2px 8px #17365d0c}.dashCards strong{display:block;font-size:30px;color:#17365d}.dashCharts{grid-template-columns:repeat(2,minmax(0,1fr))}.dashTrack{height:12px;background:#e3edf0;border-radius:8px;overflow:hidden}.dashTrack span{display:block;height:100%;background:#168c92;border-radius:8px}.dashRow{margin:12px 0}.dashRow div:first-child{display:flex;justify-content:space-between;gap:8px}.dashNav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.dashNav a{color:#174b79;background:white;border:1px solid #ccd5df;border-radius:8px;padding:9px;text-decoration:none}.dashFilters label{margin:8px 0}.dashHero p{margin:0}.dashHero small{color:#e0f5f5}@media(max-width:650px){.dashCards{grid-template-columns:repeat(2,minmax(0,1fr))}.dashFilters,.dashCharts{grid-template-columns:1fr}.dashCards strong{font-size:25px}} .rosterFilters{display:grid;gap:6px;margin:10px 0}.rosterFilters p{margin:2px 0;color:#176c73;font-size:.9rem}.rosterFilters input,.rosterFilters select{width:100%;box-sizing:border-box}#framehost{display:flex;overflow:hidden} .appShell{display:flex;width:100%;min-height:0;min-width:0}.sideNav{width:210px;flex-shrink:0;background:#17365d;padding:18px 12px;color:white;overflow:auto}.sideNav strong{display:block;font-size:24px;margin:0 10px 18px}.sideNav button{border:0;text-align:left;margin:3px 0;background:transparent}.sideNav button[aria-current=page]{background:#13878c}.appShell main{overflow:auto;max-width:none;min-width:0;flex:1;padding:24px 32px}.module{max-width:1200px;margin:auto}.rosterFilters{grid-template-columns:2fr 1fr 1fr;align-items:end}.rosterFilters label{margin:4px 0}.rosterFilters p{grid-column:1/-1}.rosterTable{width:100%;border-collapse:collapse;background:white;font-size:.94rem}.rosterTable th,.rosterTable td{text-align:left;padding:10px;border-bottom:1px solid #e2e8f0}.rosterTable th{background:#dce8ec}.tableWrap{overflow:auto}.pager{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}.pager button{width:auto}.pager span{flex:1}.mgTabs{display:flex;gap:8px;flex-wrap:wrap}.mgTabs button{width:auto}.mgTabs button[aria-pressed=true]{background:#13878c}#history{margin-top:0}@media(max-width:720px){.appShell{flex-direction:column}.sideNav{width:100%;display:flex;gap:4px;padding:6px;overflow:auto;flex-shrink:0}.sideNav strong{display:none}.sideNav button{width:auto;white-space:nowrap;padding:9px}.appShell main{padding:12px}.rosterFilters{grid-template-columns:1fr}.rosterTable th,.rosterTable td{padding:8px}.mgTabs button{flex:1}} .profileHead{background:white;border-radius:12px;padding:18px;margin:12px 0}.profileHead h3{margin:0 0 8px}.profileCharts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.profileCharts .histChart{width:100%;max-width:none}.profileHead p{margin:6px 0}.profileAction{width:auto!important;padding:8px 14px}@media(max-width:700px){.profileCharts{grid-template-columns:1fr}.rosterTable thead{display:none}.rosterTable,.rosterTable tbody,.rosterTable tr,.rosterTable td{display:block;width:100%}.rosterTable tr{margin-bottom:10px;padding:8px;background:white;border-radius:8px}.rosterTable td{border:0;padding:4px 8px;overflow-wrap:anywhere}.rosterTable td:nth-child(2)::before{content:"Código: "}.rosterTable td:nth-child(3)::before{content:"Curso: "}.rosterTable td:nth-child(4)::before{content:"Estado: "}} .courseReportTable table{width:100%;border-collapse:collapse;background:white}.courseReportTable th,.courseReportTable td{padding:9px;text-align:left;border-bottom:1px solid #dbe4ec}.courseReportTable th{background:#dce8ef}.courseReportTable{overflow-x:auto}/* Responsive application only; print documents use independent styles. */
+#bar span{min-width:0;overflow-wrap:anywhere} .module input,.module select,.module textarea{max-width:100%;min-width:0} .module input[type=file]{overflow:hidden} .module button:focus-visible{outline:3px solid #31b8bf;outline-offset:2px}
+#evaluation .actions button[aria-pressed=true]{background:#13878c;outline:2px solid #126e80;outline-offset:-2px}
+#evaluation .timer strong{font-variant-numeric:tabular-nums}
+@media(max-width:900px){
+#workspace{height:100vh;height:100dvh}
+#bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;padding:7px 10px;font-size:12px}
+#account{grid-column:1;grid-row:1}#membership{grid-column:1;grid-row:2}#logout{grid-column:2;grid-row:1/3;margin:0;padding:8px;font-size:12px;min-height:44px}
+#bar>span:not([id]){display:none}#schoolChoice{grid-column:1/-1;width:100%}
+.appShell{flex-direction:column}.sideNav{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:4px 6px;overflow:visible;flex-shrink:0}.sideNav strong{display:none}.sideNav button{width:100%;min-width:0;text-align:center;white-space:normal;overflow-wrap:normal;font-size:12px;padding:7px 2px;margin:0;min-height:44px}
+.appShell main{padding:12px;overscroll-behavior:contain}.module h2{font-size:22px;margin:10px 0 14px}.module label{margin:10px 0}.module select,.module input,.module textarea{font-size:16px}.module button:not(.word){min-height:44px}.rosterFilters{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats strong{font-size:24px}.dashHero{padding:14px}.dashCards{gap:8px}.dashCards article,.stats article{padding:10px}.dashCards strong{font-size:24px}.dashFilters,.dashCharts{grid-template-columns:1fr}.profileCharts{grid-template-columns:1fr}
+#identity article{padding:12px}#identity input[type=file]{font-size:14px;padding:8px}#identity article img{display:block;margin:8px auto}
+.courseReportTable table{min-width:540px}.courseReportTable{max-width:100%;overflow:auto}.courseReportTable th{white-space:nowrap}
+#evaluation .timer{padding:6px;box-shadow:0 3px 8px #17365d20;border-radius:8px}#evaluation .timer strong{display:block;text-align:center;font-size:24px}#evaluation .actions{gap:5px}#evaluation .actions button{min-width:0;padding:8px 4px;font-size:13px}#evWords{padding:8px;line-height:1.6}#evWords .word{font-size:16px;min-height:36px;padding:5px 7px;margin:2px}#evWords .word:disabled{opacity:1}#gate{margin:16px auto;max-width:calc(100% - 24px);padding:20px}
+}
+@media(min-width:600px) and (max-width:900px){.sideNav{grid-template-columns:repeat(7,minmax(0,1fr))}.sideNav button{font-size:13px}.dashCards,.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.rosterFilters{grid-template-columns:2fr 1fr 1fr}}
+.dashTableWrap{overflow-x:auto;max-width:100%;margin:12px 0}.dashTable{border-collapse:collapse;width:100%;min-width:620px;font-size:.9rem}.dashTable th,.dashTable td{padding:10px;border-bottom:1px solid #dbe4ec;text-align:right;white-space:nowrap}.dashTable th:first-child{text-align:left}.dashTable thead th{background:#17345b;color:white}.dashTable tbody tr:nth-child(even){background:rgba(0,140,149,.05)}</style><section id="gate"><h1>Lectovía</h1><p>Cada lectura, un paso adelante.</p><form id="form"><label>Correo<input id="email" type="email" required autocomplete="username"></label><label>Contraseña<input id="pw" type="password" required autocomplete="current-password"></label><button id="submit" disabled>Iniciar sesión</button></form><p id="status" role="status">Conectando con Supabase…</p><small>Versión 0.17.0 · Entorno de prueba. Solo datos ficticios.</small></section><div id="workspace" hidden><div id="bar"><span id="account"></span><span id="membership"></span><select id="schoolChoice" hidden aria-label="Establecimiento"></select><span>Nube · evaluación manual</span><button id="logout">Cerrar sesión</button></div><div id="framehost" style="display:flex;flex:1;min-height:0"></div></div><script type="module">
+const $=id=>document.getElementById(id);let cleanupAudio=()=>{};let client, generation=0, active=null, memberships=[];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function lock(){currentSchool="";cleanupAudio();generation++;active=null;memberships=[];$('framehost').replaceChildren();$('workspace').hidden=true;$('gate').hidden=false;$('pw').value='';$('membership').textContent='';$('schoolChoice').hidden=true;}
+function rosterPicker(sel,items,courses,onChange,canChange=()=>true){
+ const wrap=document.createElement('div');wrap.className='rosterFilters';wrap.innerHTML='<label>Buscar por nombre o código<input type="search" placeholder="Escribe para buscar"></label><label>Nivel<select></select></label><label>Curso<select></select></label><p role="status"></p>';sel.closest('label').before(wrap);const input=wrap.querySelector('input'),[level,course]=wrap.querySelectorAll('select'),count=wrap.querySelector('p');const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();level.add(new Option('Todos los niveles',''));for(const n of [...new Set(courses.map(c=>c.nivel))].sort((a,b)=>a-b))level.add(new Option(n+'° básico',n));function fillCourses(){course.replaceChildren(new Option('Todos los cursos',''));for(const c of courses.filter(c=>!level.value||String(c.nivel)===level.value))course.add(new Option(c.nivel+'° '+c.letra+' · '+c.anio,c.id));}function draw(notify=true){const old=sel.value;const term=norm(input.value.trim());const found=items.filter(x=>(!term||norm(x.name+' '+x.code).includes(term))&&(!level.value&&!course.value||x.courses.some(id=>courses.some(c=>c.id===id&&(!level.value||String(c.nivel)===level.value)&&(!course.value||c.id===course.value)))));sel.replaceChildren(...found.map(x=>new Option(x.label,x.id)));if(found.some(x=>x.id===old))sel.value=old;count.textContent=((n)=>n+(n===1?' estudiante encontrado':' estudiantes encontrados'))(new Set(found.map(x=>x.studentId||x.id)).size);if(notify)onChange();}function change(reset=false){if(!canChange())return;if(reset)fillCourses();draw();}input.oninput=()=>change();level.onchange=()=>change(true);course.onchange=()=>change();fillCourses();draw(false);return locked=>wrap.querySelectorAll('input,select').forEach(x=>x.disabled=locked);
+}
+function rosterItems(students,enrollments){return students.map(s=>({id:s.id,name:s.nombre,code:s.codigo,label:s.nombre+' · '+s.codigo,courses:enrollments.filter(e=>e.estudiante_id===s.id&&e.activo&&!e.fecha_retiro).map(e=>e.curso_id)}));}
+let evaluationSafe=()=>true;
+let currentModule="dashboard", currentSchool="", managementTab=0;
+async function render(user,m,feedback){
+ if(!m)return;
+ if(currentSchool!==user.id+":"+m.establecimiento_id){currentModule="dashboard";managementTab=0;currentSchool=user.id+":"+m.establecimiento_id;}
+ cleanupAudio();
+ const ticket=++generation; active=user.id+':'+m.establecimiento_id;
+ $('membership').textContent=m.establecimientos.nombre+' · '+m.rol;
+ $('account').textContent=user.email||'Usuario autenticado';
+ const host=$('framehost');host.innerHTML='<main><h2>Gestión en la nube</h2><p>Consultando Supabase…</p></main>';
+ $('gate').hidden=true;$('workspace').hidden=false;
+ try{
+ const load=async(table,fields)=>{let rows=[];for(let offset=0;;offset+=500){const {data,error}=await client.from(table).select(fields).eq('establecimiento_id',m.establecimiento_id).order('id').range(offset,offset+499);if(error)throw error;if(ticket!==generation)return [];rows.push(...data);if(data.length<500)return rows;}};
+ const [courses,students,enrollments]=await Promise.all([load('cursos','id,nivel,letra,anio'),load('estudiantes','id,codigo,nombre,activo'),load('matriculas','id,estudiante_id,curso_id,activo,fecha_retiro')]);
+ if(ticket!==generation)return;
+ courses.sort((a,b)=>a.nivel-b.nivel||a.letra.localeCompare(b.letra,'es')||b.anio-a.anio);students.sort((a,b)=>a.nombre.localeCompare(b.nombre,'es',{numeric:true})||a.codigo.localeCompare(b.codigo,'es',{numeric:true}));
+ const label=c=>`${c.nivel}° ${c.letra} · ${c.anio}`;
+ const courseMap=new Map(courses.map(c=>[c.id,c]));
+ host.innerHTML=`<div class="appShell"><nav class="sideNav" aria-label="Módulos"><strong>Lectovía</strong>${[['dashboard','Inicio'],['studentModule','Estudiantes'],['evaluation','Evaluar'],['history','Historial'],['reports','Informes'],['identity','Identidad'],['managementModule','Gestión']].map(([id,name])=>`<button type="button" data-module="${id}">${name}</button>`).join('')}</nav><main id="moduleScroll"><section class="module" id="dashboard"></section><section class="module" id="managementModule" hidden><h2>Gestión en la nube</h2><p>Lectovía 0.17.0 · Datos ficticios</p><button id="refreshCloud">Actualizar desde Supabase</button><div class="stats"><article><strong>${courses.length}</strong>Cursos visibles</article><article><strong>${students.length}</strong>Estudiantes visibles</article><article><strong>${enrollments.filter(x=>x.activo).length}</strong>Matrículas activas</article></div><section id="management"></section><h3>Cursos</h3><div id="cloudCourses"></div></section><section class="module" id="studentModule" hidden><h2>Estudiantes</h2><label hidden>Filtrar por curso<select id="courseFilter"><option value="">Todos los cursos</option></select></label><label hidden>Selección interna<select id="listPicker"></select></label><div id="cloudStudents"></div><div class="pager"><button id="prevPage">Anterior</button><span id="pageInfo" role="status"></span><button id="nextPage">Siguiente</button></div></section><section class="module" id="evaluation" hidden></section><section class="module" id="history" hidden></section><section class="module" id="reports" hidden></section><section class="module" id="identity" hidden></section></main></div>`;
+ const navigate=(id)=>{currentModule=id;host.querySelectorAll('.module').forEach(x=>x.hidden=x.id!==id);host.querySelectorAll('[data-module]').forEach(x=>x.setAttribute('aria-current',x.dataset.module===id?'page':'false'));$('moduleScroll').scrollTop=0;};host.querySelectorAll('[data-module]').forEach(x=>x.onclick=()=>{if(currentModule==='evaluation'&&!evaluationSafe()&&x.dataset.module!==currentModule){alert('Finaliza o reinicia la evaluación antes de cambiar de módulo.');return;}if(currentModule==='managementModule'&&$('mgReload')?.disabled&&x.dataset.module!==currentModule){alert('Espera que termine la operación de gestión.');return;}navigate(x.dataset.module);});
+
+ $('refreshCloud').onclick=()=>{if(evaluationSafe())render(user,m);else alert('Finaliza o reinicia la evaluación antes de actualizar.');};
+ $('cloudCourses').innerHTML=courses.length?courses.map(c=>`<article>${esc(label(c))} · ${enrollments.filter(x=>x.activo&&x.curso_id===c.id).length} matrículas activas</article>`).join(''):'No hay cursos autorizados.';
+ for(const c of courses){const o=document.createElement('option');o.value=c.id;o.textContent=label(c);$('courseFilter').append(o);}
+ let page=0;const pageSize=25;
+ function draw(reset=true){if(reset)page=0;const selected=$('courseFilter').value;const matching=new Set([...$('listPicker').options].map(o=>o.value));const visible=students.filter(st=>matching.has(st.id)&&(!selected||enrollments.some(x=>x.activo&&x.estudiante_id===st.id&&x.curso_id===selected)));page=Math.max(0,Math.min(page,Math.ceil(visible.length/pageSize)-1));const start=page*pageSize;const slice=visible.slice(start,start+pageSize);$('cloudStudents').innerHTML=slice.length?`<div class="tableWrap"><table class="rosterTable"><thead><tr><th>Nombre</th><th>Código</th><th>Curso</th><th>Estado</th><th>Ficha</th></tr></thead><tbody>${slice.map(st=>{const names=enrollments.filter(x=>x.activo&&!x.fecha_retiro&&x.estudiante_id===st.id&&courseMap.has(x.curso_id)).map(x=>label(courseMap.get(x.curso_id)));return `<tr><td>${esc(st.nombre)}</td><td>${esc(st.codigo)}</td><td>${esc(names.join(', ')||'Sin matrícula activa visible')}</td><td>${st.activo?'Activo':'Inactivo'}</td><td><button type="button" class="profileAction" data-profile="${esc(st.id)}">Ver ficha</button></td></tr>`;}).join('')}</tbody></table></div>`:'No hay estudiantes visibles para esta selección.';$('cloudStudents').querySelectorAll('[data-profile]').forEach(b=>b.onclick=()=>{navigate('history');const sel=$('histStudent');if(!sel)return;const st=students.find(x=>x.id===b.dataset.profile);if(!st)return;const search=$('history').querySelector('input[type=search]');const filters=$('history').querySelectorAll('select');if(search){search.value='';search.dispatchEvent(new Event('input'));}for(const f of filters){if(f!==sel){f.value='';f.dispatchEvent(new Event('change'));}}if(search){search.value=st.codigo;search.dispatchEvent(new Event('input'));}if([...sel.options].some(o=>o.value===st.id)){sel.value=st.id;sel.dispatchEvent(new Event('change'));}});$('pageInfo').textContent=visible.length?`${start+1}–${Math.min(start+pageSize,visible.length)} de ${visible.length} estudiantes`:'0 estudiantes';$('prevPage').disabled=page===0;$('nextPage').disabled=start+pageSize>=visible.length;}
+ $('prevPage').onclick=()=>{page--;draw(false);};$('nextPage').onclick=()=>{page++;draw(false);};
+
+ $('courseFilter').closest('label').hidden=true;rosterPicker($('listPicker'),rosterItems(students,enrollments),courses,draw);$('listPicker').closest('label').hidden=true;draw(); setupEvaluation(user,m,courses,students,enrollments,ticket); setupHistory(m,students,courses,enrollments,ticket); setupHistory(m,students,courses,enrollments,ticket,true); setupCourseReports(m,courses,students,enrollments,ticket); setupIdentity(user,m,ticket); setupDashboard(m,courses,students,enrollments,ticket); setupManagement(user,m,courses,students,enrollments,ticket);const forms=[...$('management').querySelectorAll(':scope > article')];if(forms.length){const tabs=document.createElement('div');tabs.className='mgTabs';const names=['Crear curso','Matricular','Editar nombre','Importar CSV'];const selectTab=i=>{managementTab=i;forms.forEach((f,j)=>f.hidden=i!==j);[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));};names.forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>selectTab(i);tabs.append(b);});$('management').prepend(tabs);selectTab(managementTab);}navigate(currentModule);if(feedback){const el=$(feedback.target);if(el){el.textContent=feedback.message;el.style.color=feedback.color;el.scrollIntoView({block:"nearest"});}}
+ }catch(e){if(ticket!==generation)return;host.innerHTML='<main><h2>No se pudieron cargar los datos</h2><p id="cloudError"></p><button id="retryCloud">Reintentar</button></main>';$('cloudError').textContent=e.message||'Error de consulta';$('retryCloud').onclick=()=>render(user,m);}
+}
+
+const bank=[{"id": "T001", "grade": 0, "title": "El jardín de Clara", "body": "Una mañana, Clara salió al patio de su casa. El sol iluminaba las plantas y los pájaros cantaban en los árboles. Cerca de la puerta encontró una pequeña caja de madera. Dentro había semillas de distintos colores. Clara llamó a su hermano y juntos buscaron un lugar para sembrarlas. Prepararon la tierra, hicieron pequeños agujeros y cubrieron las semillas con cuidado. Cada tarde llevaron agua al jardín y observaron los cambios. Después de varios días, aparecieron unas hojas verdes. Los niños estaban felices porque habían aprendido que las plantas necesitan tiempo, agua y luz para crecer. Desde entonces, cuidaron su jardín con mucha alegría y compartieron sus descubrimientos con toda la familia."}, {"id": "G01A", "grade": 1, "title": "La gata", "body": "Lola tiene una gata. Se llama Luna. Luna duerme en una caja. Un día, Lola no la vio. ¿Dónde está Luna? Miró bajo la cama y junto a la mesa. ¡Aquí está! La gata salió de una bolsa. Lola le dio agua y la llevó al patio. Allí jugaron con una pelota roja. Al final, Luna volvió a su caja."}, {"id": "G02A", "grade": 2, "title": "El volantín", "body": "Tomás salió con su abuela a la plaza. Llevaba un volantín azul que había hecho en casa. El viento movía las hojas de los árboles. ¿Podremos hacerlo volar? Su abuela le pidió que esperara un poco. Cuando llegó una ráfaga suave, Tomás corrió por el pasto. ¡Ya está en el aire! El volantín subió lentamente y su cola se movió como una serpiente. Otros niños miraron hacia el cielo. Una niña se acercó para preguntar cómo lo habían construido. Tomás le mostró los palitos y el papel. Después guardaron el hilo, recogieron sus cosas y regresaron a casa muy contentos."}, {"id": "G03A", "grade": 3, "title": "Una visita al huerto", "body": "El viernes, la profesora llevó al curso al huerto de la escuela. Los estudiantes encontraron plantas de distintos tamaños y colores. Algunas tenían flores pequeñas, mientras otras apenas mostraban sus primeras hojas. ¿Por qué esta planta crece más rápido que aquella? preguntó Emilia. La profesora explicó que cada especie necesita condiciones diferentes de luz, agua y temperatura. Cristóbal descubrió una lombriz entre las raíces. ¡Miren cómo se mueve! Todos observaron con atención, sin tocarla. Luego formaron grupos para medir las plantas y registrar sus resultados en un cuaderno. Antes de regresar a la sala, recogieron las herramientas y regaron la tierra con cuidado. Durante la semana siguiente, cada grupo volvió al huerto para comprobar los cambios. Así comprendieron que observar con paciencia permite descubrir detalles que al principio pasan inadvertidos."}, {"id": "G04A", "grade": 4, "title": "El puente de papel", "body": "Durante una clase de ciencias, la profesora propuso construir un puente utilizando solamente papel y cinta adhesiva. Los equipos debían conseguir que su estructura soportara varias monedas sin doblarse. ¿Cómo podemos hacer que el papel sea más resistente? preguntó Vicente. Su compañera Antonia sugirió plegarlo como un acordeón, mientras otro integrante prefirió enrollar las hojas. Después de discutir las ideas, decidieron probar ambas soluciones. El primer puente se hundió cuando colocaron la tercera moneda. ¡No puede ser! exclamó Vicente, sorprendido. En lugar de abandonar el trabajo, revisaron los puntos débiles de la estructura y distribuyeron mejor el peso. La segunda construcción soportó doce monedas. Los estudiantes anotaron sus observaciones y explicaron al curso por qué habían cambiado el diseño. Al finalizar, compararon sus resultados con los de otros equipos. Descubrieron que no existía una única solución y que los errores podían entregar información valiosa. La profesora destacó la importancia de formular preguntas, comprobar las ideas y comunicar los descubrimientos con claridad."}, {"id": "G05A", "grade": 5, "title": "El agua de la niebla", "body": "En algunas zonas del norte de Chile, las lluvias son escasas, pero la niebla aparece con frecuencia cerca de la costa. Sus diminutas gotas pueden quedar atrapadas en redes especiales instaladas en lugares elevados. Estos dispositivos se conocen como atrapanieblas. ¿Cómo es posible obtener agua sin que llueva? Cuando el viento empuja la niebla contra la malla, las gotas se unen y aumentan de tamaño hasta deslizarse hacia un canal. Desde allí, el agua llega a un depósito. Durante una visita educativa, un grupo de estudiantes observó este proceso. ¡La red está completamente mojada! exclamó una niña, aunque el suelo permanecía seco. El guía explicó que la cantidad de agua recolectada depende de la humedad, la velocidad del viento y las características del terreno. También señaló que el agua destinada al consumo humano necesita controles de calidad y tratamiento cuando corresponda. Los estudiantes compararon esta tecnología con otros métodos de recolección y reflexionaron sobre sus ventajas y limitaciones. Al regresar a la escuela, diseñaron pequeños modelos para investigar cómo influía la orientación de las redes. Comprendieron que una solución tecnológica puede surgir de la observación cuidadosa de fenómenos naturales y de las necesidades de una comunidad."}, {"id": "G06A", "grade": 6, "title": "El sonido bajo el mar", "body": "Aunque desde la superficie el océano parece silencioso, bajo el agua existe una gran variedad de sonidos. Las olas, los animales y las actividades humanas producen vibraciones que se propagan a través del medio acuático. Algunas ballenas utilizan señales sonoras para comunicarse a grandes distancias. ¿Por qué resulta tan importante escuchar en un ambiente donde la luz disminuye con la profundidad? Para numerosas especies, el sonido permite localizar alimento, reconocer obstáculos y mantener contacto con otros individuos. Un equipo escolar escuchó grabaciones obtenidas mediante hidrófonos, instrumentos diseñados para captar sonidos submarinos. ¡Ese silbido parece una conversación! comentó un estudiante. La investigadora aclaró que interpretar una señal requiere estudiar su frecuencia, duración y contexto, pues una semejanza con la voz humana no demuestra que tenga el mismo significado. Además, explicó que el ruido generado por embarcaciones puede interferir con determinadas señales biológicas. Los estudiantes elaboraron un registro de los sonidos y compararon sus características. Algunos eran breves y repetitivos; otros se prolongaban durante varios segundos. Al terminar, discutieron posibles medidas para reducir la contaminación acústica marina. Entre ellas mencionaron modificar ciertas rutas de navegación y mejorar el diseño de los motores. Sin embargo, reconocieron que cada propuesta debía considerar tanto la protección de los ecosistemas como las necesidades del transporte. La experiencia les permitió comprender que investigar el océano exige combinar conocimientos de física, biología y tecnología."}, {"id": "G07A", "grade": 7, "title": "La memoria de los objetos", "body": "En el museo local, una exposición reunía herramientas, fotografías y cartas pertenecientes a distintas generaciones de habitantes de la ciudad. A primera vista, algunos objetos parecían insignificantes: una llave oxidada, una libreta de almacén o un boleto de tren. Sin embargo, cada pieza podía revelar aspectos de la vida cotidiana que rara vez aparecen en los grandes relatos históricos. ¿Qué información puede proporcionar un objeto cuando desconocemos a su propietario? La encargada de la exposición explicó que los investigadores examinan los materiales, las marcas de fabricación y los documentos asociados para reconstruir su contexto. Un visitante encontró una fotografía de una antigua estación ferroviaria. ¡Mi abuelo trabajó allí! exclamó, antes de compartir un recuerdo familiar. Su testimonio aportó una pista interesante, aunque era necesario contrastarlo con otras evidencias. La memoria personal, señaló la encargada, puede conservar detalles valiosos, pero también presentar omisiones o confusiones. Por esta razón, los historiadores comparan fuentes de diferente procedencia y distinguen entre hechos comprobados e interpretaciones posibles. El grupo de estudiantes que recorría el museo decidió investigar la transformación de su barrio. Entrevistaron a vecinos, consultaron mapas y observaron fotografías tomadas en épocas distintas. Descubrieron que algunos cambios habían favorecido la conectividad, mientras otros habían modificado espacios de encuentro comunitario. Al preparar su informe, evitaron presentar una sola experiencia como representativa de todos los habitantes. Comprendieron que el patrimonio no consiste únicamente en conservar objetos antiguos, sino también en examinar críticamente las historias que estos permiten reconstruir. De ese modo, una pequeña colección puede abrir preguntas sobre la identidad, la convivencia y las decisiones que configuran el espacio compartido."}, {"id": "G08A", "grade": 8, "title": "Decisiones en un mundo conectado", "body": "La circulación de información digital ha transformado la manera en que las comunidades conocen acontecimientos, intercambian opiniones y participan en decisiones colectivas. Una noticia puede difundirse en pocos minutos, incluso antes de que sus afirmaciones hayan sido verificadas. Esta rapidez facilita el acceso a conocimientos diversos, pero también plantea dificultades para distinguir entre evidencia, interpretación y especulación. ¿Basta con que una publicación sea compartida por miles de personas para considerarla confiable? La popularidad de un mensaje no garantiza su exactitud, puesto que las reacciones pueden depender de factores emocionales, expectativas previas o mecanismos de recomendación. Durante una actividad escolar, dos grupos analizaron publicaciones que describían un mismo fenómeno ambiental desde perspectivas diferentes. ¡Los titulares parecen contradecirse! observó una estudiante. Al revisar los documentos originales, descubrieron que ambas publicaciones utilizaban datos correspondientes a períodos distintos. La aparente contradicción surgía, en parte, de una comparación inadecuada. El profesor propuso examinar la procedencia de las cifras, identificar las unidades de medida y reconocer las limitaciones de cada estudio. También invitó a distinguir entre una explicación respaldada por datos y una conclusión que excedía lo que esos datos permitían afirmar. Los estudiantes elaboraron una síntesis en la que incorporaron las coincidencias, las discrepancias y las preguntas pendientes. En lugar de eliminar toda incertidumbre, explicaron por qué algunas respuestas requerían investigaciones adicionales. Esta experiencia mostró que la alfabetización digital implica mucho más que manejar dispositivos o localizar información rápidamente. Supone desarrollar criterios para evaluar argumentos, reconocer posibles sesgos y modificar las propias conclusiones cuando aparecen evidencias nuevas. Asimismo, exige responsabilidad al compartir contenidos que podrían afectar a otras personas. Una comunidad informada no es necesariamente aquella que dispone de más mensajes, sino la que cuenta con mejores herramientas para interpretarlos, discutirlos y tomar decisiones fundamentadas."}, {"id": "G01B", "grade": 1, "title": "El perro de Ana", "body": "Ana tiene un perro pequeño. Se llama Lolo. Una tarde, Lolo salió al patio. ¿Dónde está su pelota? Ana miró bajo la mesa. ¡Aquí está! El perro corrió feliz. Ana lanzó la pelota y Lolo la trajo. Luego los dos fueron a tomar agua. Al caer el sol, Ana entró a casa y Lolo se durmió junto a su cama."}, {"id": "G01C", "grade": 1, "title": "La feria", "body": "Luis fue a la feria con su mamá. Vio peras, uvas y tomates. ¿Qué fruta quieres? le preguntó ella. ¡Una pera! dijo Luis. Su mamá puso la fruta en una bolsa. Luego compraron pan y queso. Luis ayudó a llevar una bolsa pequeña. Al llegar a casa, lavó la pera y la comió sentado junto a la ventana."}, {"id": "G01D", "grade": 1, "title": "La rana", "body": "Una rana vivía cerca de una laguna. Cada día saltaba sobre las piedras. Una mañana vio una hoja grande. ¿Podrá subir allí? La rana dio un salto. ¡Qué alto saltó! La hoja se movió un poco. La rana volvió al agua y nadó hasta la orilla. Allí encontró a otra rana. Las dos descansaron al sol hasta la tarde."}, {"id": "G01E", "grade": 1, "title": "Mi caja", "body": "Eva tiene una caja azul. Dentro guarda lápices, papel y una cinta roja. Hoy quiere hacer un dibujo. ¿Qué puede dibujar? Mira por la ventana y ve un árbol. ¡Ya sé! Eva dibuja el árbol y un pájaro. Luego pinta el cielo de azul. Su papá mira el dibujo y sonríe. Eva guarda sus lápices y pega el dibujo en la pared."}, {"id": "G02B", "grade": 2, "title": "El nido", "body": "En el patio de la escuela, Sofía vio un pájaro que llevaba una ramita en el pico. ¿Adónde irá con ella? preguntó a su amigo Tomás. Los niños miraron desde lejos y descubrieron un nido entre las ramas de un árbol. ¡Está construyendo su casa! dijo Tomás. La profesora les pidió que no tocaran el nido. Durante varios días observaron al pájaro sin acercarse. A veces llevaba hojas secas y otras veces traía pequeñas fibras. Una mañana dejaron de verlo por un rato, pero pronto regresó. Los niños dibujaron lo que habían observado y aprendieron a cuidar a los animales sin molestarlos."}, {"id": "G02C", "grade": 2, "title": "La mochila perdida", "body": "Al terminar las clases, Martín buscó su mochila debajo de la mesa. No estaba allí. ¿La dejé en la biblioteca? pensó. Caminó por el pasillo y preguntó a la profesora. Ella lo acompañó hasta la sala de lectura. ¡Mira, allí está! dijo Martín al ver una mochila verde junto a una silla. Pero al acercarse notó que no era la suya. Entonces recordó que había dejado sus cosas cerca de la cancha. Volvieron al patio y encontraron la mochila sobre un banco. Martín dio las gracias y decidió revisar siempre su puesto antes de salir. Esa tarde llegó tranquilo a su casa."}, {"id": "G02D", "grade": 2, "title": "Las sombras", "body": "Cuando sale el sol, los objetos pueden formar sombras. Emilia puso una botella en el patio y marcó con tiza el lugar donde terminaba su sombra. ¿Será igual después del almuerzo? preguntó. Al volver, descubrió que la sombra apuntaba hacia otro lado. ¡Ha cambiado! dijo sorprendida. Su hermano colocó otra botella junto a la primera. Los dos observaron las sombras y dibujaron sus formas. Más tarde, una nube cubrió el sol y las sombras se hicieron difíciles de ver. Emilia comprendió que la luz es necesaria para formar sombras. Al día siguiente quiso repetir la experiencia con otros objetos de la casa."}, {"id": "G02E", "grade": 2, "title": "El pan compartido", "body": "Una mañana, Julia acompañó a su abuelo a preparar pan. Primero pusieron harina en un recipiente. Luego agregaron agua y otros ingredientes. ¿Puedo mezclar la masa? preguntó Julia. Su abuelo le mostró cómo hacerlo con las manos limpias. Dejaron reposar la masa y esperaron un rato. ¡Ha crecido mucho! dijo la niña cuando volvió a mirar. El abuelo puso el pan en el horno y Julia preparó la mesa. Cuando estuvo listo, esperaron a que se enfriara un poco. Compartieron el pan con una vecina que había venido de visita. Julia disfrutó la merienda y quiso aprender a preparar otra receta."}, {"id": "G03B", "grade": 3, "title": "El mapa del patio", "body": "Durante una clase, la profesora entregó a cada grupo una hoja grande para dibujar un mapa del patio. Vicente observó las puertas, los árboles y los bancos antes de comenzar. ¿Cómo podemos mostrar dónde está la biblioteca? preguntó. Sus compañeros propusieron usar símbolos y escribir una pequeña explicación al costado. Dibujaron la cancha como un rectángulo y marcaron los árboles con círculos verdes. ¡Nos falta el camino hacia la entrada! recordó una niña. El grupo volvió a observar el patio y corrigió el dibujo. Después intercambiaron sus mapas con otro equipo. Cada grupo debía encontrar un lugar siguiendo las indicaciones del mapa recibido. Algunos símbolos eran difíciles de entender, así que los estudiantes los cambiaron por otros más claros. Al finalizar, comprendieron que un mapa permite representar un espacio y comunicar información útil a otras personas."}, {"id": "G03C", "grade": 3, "title": "El viaje de una semilla", "body": "Una semilla puede llegar a un lugar nuevo de muchas maneras. Algunas son tan livianas que el viento las transporta lejos de la planta. Otras quedan adheridas al pelo de los animales. ¿Has visto alguna semilla pegada a tu ropa después de caminar por el campo? En una salida escolar, los niños encontraron frutos pequeños con puntas que se sujetaban a sus calcetines. ¡Parecen diminutos ganchos! comentó una estudiante. La profesora explicó que esa forma ayuda a dispersar las semillas. También observaron semillas que podían flotar en el agua. De regreso a la sala, compararon sus tamaños y formas, y organizaron una colección con dibujos. Descubrieron que cada planta posee características diferentes. Si una semilla llega a un lugar con condiciones adecuadas, puede germinar y comenzar a crecer. Así, nuevas plantas aparecen en sitios alejados de la planta original."}, {"id": "G03D", "grade": 3, "title": "La bicicleta de Pablo", "body": "Pablo recibió una bicicleta usada de su prima. Tenía una rueda desinflada y el asiento estaba demasiado alto. ¿Podremos arreglarla antes del paseo? preguntó a su padre. Juntos revisaron los frenos y limpiaron el polvo acumulado. Después llevaron la bicicleta a un taller para reparar la rueda. El encargado ajustó el asiento y comprobó que todo funcionara correctamente. ¡Ahora puedo alcanzar el suelo! celebró Pablo. Antes de salir, se puso el casco y practicó en un espacio tranquilo. Aprendió a detenerse con suavidad y a mirar hacia adelante. El domingo recorrió un sendero junto a su familia. Cuando encontraron una pendiente, bajaron despacio y mantuvieron distancia entre las bicicletas. Pablo disfrutó el paseo porque había aprendido a conducir con mayor seguridad. Al regresar, guardó la bicicleta bajo techo y anotó las tareas necesarias para mantenerla en buen estado."}, {"id": "G03E", "grade": 3, "title": "El reloj de sol", "body": "Un grupo de estudiantes quiso descubrir cómo se podía medir el paso del tiempo sin utilizar un reloj moderno. En el patio colocaron un palo vertical sobre una base firme. Cada cierto tiempo marcaron la posición de su sombra. ¿Por qué se mueve si el palo permanece quieto? preguntó Camila. La profesora explicó que la posición aparente del sol cambia durante el día. ¡Las marcas forman una especie de abanico! observó otro estudiante. Los niños anotaron la hora junto a cada línea y compararon los resultados. Al día siguiente intentaron usar las marcas para estimar la hora. Una nube dificultó la observación, por lo que tuvieron que esperar. Descubrieron que este instrumento depende de la luz solar y de su ubicación. Finalmente, construyeron un modelo sencillo y explicaron a sus compañeros cómo habían obtenido las marcas."}, {"id": "G04B", "grade": 4, "title": "La radio escolar", "body": "El curso decidió preparar un programa de radio para compartir noticias de la escuela. Primero organizaron los temas y distribuyeron las responsabilidades. Algunos estudiantes redactaron preguntas, mientras otros practicaron la lectura de los anuncios. ¿Cómo podemos conseguir que todos comprendan nuestro mensaje? preguntó la profesora. Los niños acordaron hablar con claridad, respetar las pausas y evitar los ruidos innecesarios. Durante el primer ensayo, una grabación quedó demasiado baja. ¡Casi no se escucha la entrevista! comentó una estudiante. El equipo revisó la distancia entre el micrófono y los participantes, y realizó una segunda prueba. Esta vez las voces se distinguían mejor. También incorporaron una breve sección sobre los cuidados del patio y otra dedicada a recomendar libros. Antes de publicar el programa, escucharon la grabación completa y corrigieron algunos anuncios que resultaban confusos. Finalmente, presentaron el trabajo a sus compañeros y recibieron sugerencias para una próxima edición. Comprendieron que comunicar una noticia requiere organizar la información, comprobar los datos y considerar a quienes escucharán el mensaje."}, {"id": "G04C", "grade": 4, "title": "Los visitantes del humedal", "body": "Cerca de una ciudad había un humedal donde descansaban numerosas aves. Durante una visita, los estudiantes caminaron por un sendero acompañado de carteles informativos. ¿Por qué debemos permanecer dentro del camino señalado? preguntó una niña. El guía explicó que algunas aves construyen sus nidos entre la vegetación y pueden asustarse cuando alguien se acerca demasiado. El grupo utilizó binoculares para observarlas sin interrumpir sus actividades. ¡Hay una garza junto al agua! anunció un estudiante en voz baja. Más adelante encontraron plantas que crecían en sectores inundados y pequeños insectos que se movían sobre la superficie. El guía señaló que todos estos organismos forman parte de un ecosistema relacionado con el agua. Al finalizar el recorrido, los niños registraron sus observaciones y propusieron acciones para proteger el lugar. Entre ellas destacaron retirar los residuos propios, respetar los senderos y mantener una distancia adecuada de los animales. En la escuela prepararon afiches para explicar por qué conservar un humedal beneficia tanto a las especies como a la comunidad."}, {"id": "G04D", "grade": 4, "title": "La exposición de inventos", "body": "Para la feria de ciencias, un grupo construyó un dispositivo que permitía trasladar objetos pequeños sin levantarlos directamente con las manos. Utilizaron cartón, cuerdas y una rueda que encontraron entre los materiales disponibles. ¿Funcionará si colocamos un objeto más pesado? preguntó Nicolás. Durante la primera prueba, la estructura se inclinó y la cuerda salió de su posición. ¡Necesitamos una base más firme! propuso su compañera. El grupo examinó el problema y reforzó los puntos de apoyo. Luego repitió la experiencia con objetos de distinto peso, registrando los resultados en una tabla. Algunos cambios mejoraron el funcionamiento, pero otros no produjeron diferencias importantes. En vez de ocultar los intentos fallidos, los estudiantes decidieron incluirlos en su presentación. Explicaron cómo habían modificado el diseño y qué preguntas todavía necesitaban responder. Los visitantes pudieron observar el dispositivo y sugerir nuevas ideas. Al terminar la feria, el grupo comprendió que construir un invento no consiste solamente en obtener un resultado exitoso, sino también en aprender de las pruebas y comunicar las mejoras realizadas."}, {"id": "G04E", "grade": 4, "title": "Una biblioteca viajera", "body": "En una localidad pequeña, varias familias vivían lejos de la biblioteca pública. Para acercar los libros a sus hogares, un equipo organizó una biblioteca viajera que recorría distintos sectores durante la semana. ¿Qué libros deberíamos llevar en la primera visita? preguntó la encargada. Los voluntarios seleccionaron cuentos, poemas y textos informativos para lectores de diferentes edades. También prepararon un registro de préstamos y una caja para proteger los materiales durante el traslado. ¡Llegaron los libros nuevos! celebraron los niños cuando el vehículo se detuvo junto a la plaza. Algunas familias eligieron lecturas para compartir en casa, mientras otras solicitaron información sobre animales y plantas. Con el tiempo, el equipo descubrió que las preferencias variaban entre los sectores visitados. Por eso comenzó a renovar la selección y a recibir recomendaciones de los propios lectores. En cada encuentro se reservaba un momento para conversar sobre los libros devueltos. La iniciativa permitió que más personas accedieran a la lectura y que la comunidad participara activamente en la organización de los recursos disponibles."}, {"id": "G05B", "grade": 5, "title": "Un suelo lleno de vida", "body": "El suelo parece inmóvil cuando lo observamos desde la superficie, pero contiene organismos que participan en procesos esenciales para los ecosistemas. Las lombrices, los hongos y numerosos microorganismos intervienen en la transformación de restos vegetales. ¿Qué ocurre con una hoja que cae al suelo? En condiciones adecuadas, diferentes organismos contribuyen a descomponerla y a liberar sustancias que pueden ser aprovechadas por las plantas. Un grupo escolar comparó muestras de tierra obtenidas en dos sectores del jardín. ¡Esta muestra tiene muchas raíces pequeñas! observó una estudiante. Los participantes registraron el color, la humedad y los restos visibles sin afirmar que esas características permitieran conocer todos los organismos presentes. Después investigaron cómo la cobertura vegetal ayuda a proteger el terreno frente a la erosión. Descubrieron que la lluvia y el viento pueden transportar partículas cuando el suelo queda expuesto. Para observar este fenómeno, prepararon dos recipientes con tierra y aplicaron cantidades semejantes de agua. Uno tenía una cubierta de hojas y el otro permanecía descubierto. Compararon el material arrastrado y discutieron las limitaciones de su modelo. Finalmente, propusieron mantener vegetación en algunos espacios del patio y evitar remover innecesariamente la tierra. Comprendieron que conservar el suelo requiere considerar tanto sus componentes visibles como los procesos que ocurren en su interior."}, {"id": "G05C", "grade": 5, "title": "El taller de reparación", "body": "En un centro comunitario se organizó un taller para reparar objetos que todavía podían utilizarse. Los participantes llevaron juguetes, prendas y muebles pequeños que presentaban daños sencillos. ¿Por qué desechar un objeto si es posible recuperar su funcionamiento? La coordinadora explicó que reparar puede prolongar la vida útil de los productos y reducir la cantidad de residuos, aunque no siempre resulta conveniente o seguro hacerlo. Un estudiante encontró una silla con una unión suelta. ¡La madera está en buenas condiciones! observó después de revisar sus piezas junto a un adulto. El equipo identificó el problema y seleccionó materiales adecuados para realizar la reparación. Otros participantes aprendieron a coser botones y a reforzar costuras. Durante la jornada, registraron los objetos recuperados y aquellos que requerían atención especializada. También conversaron sobre la importancia de adquirir productos resistentes y conservar sus instrucciones de mantenimiento. Al preparar una exposición, evitaron afirmar que todas las reparaciones producen el mismo beneficio ambiental, pues este depende de los materiales y del trabajo necesario. La experiencia permitió reconocer que las decisiones de consumo tienen consecuencias que van más allá del momento de la compra. Los participantes acordaron compartir sus conocimientos y organizar nuevas jornadas de aprendizaje con las familias del sector."}, {"id": "G05D", "grade": 5, "title": "La ruta de las aves", "body": "Cada año, numerosas aves realizan desplazamientos entre regiones para encontrar condiciones favorables de alimentación y reproducción. Algunas recorren grandes distancias y utilizan lugares de descanso durante su viaje. ¿Cómo pueden orientarse en territorios tan extensos? Las investigaciones indican que distintas especies emplean señales ambientales, como la posición del sol y el campo magnético terrestre. Durante una actividad escolar, los estudiantes observaron un mapa con registros de aves migratorias. ¡Esta ruta atraviesa varios países! señaló uno de ellos. La profesora explicó que los mapas representan observaciones y que no todos los individuos siguen exactamente el mismo recorrido. El grupo investigó la importancia de los humedales como sitios de descanso y alimentación. Descubrió que la pérdida de estos ambientes puede afectar a especies que dependen de varios lugares a lo largo de su trayectoria. Después elaboró un mapa simplificado con posibles conexiones entre zonas de conservación. Los estudiantes reconocieron que proteger un solo sitio puede ser insuficiente cuando los animales necesitan una red de ambientes adecuados. También analizaron cómo las condiciones climáticas pueden modificar la disponibilidad de alimento. Al finalizar, presentaron sus conclusiones y destacaron la importancia de colaborar entre comunidades y países para conservar especies cuyos desplazamientos no se ajustan a las fronteras humanas."}, {"id": "G05E", "grade": 5, "title": "El archivo de fotografías", "body": "Una biblioteca reunió fotografías antiguas para documentar los cambios experimentados por una localidad. Las imágenes mostraban calles, edificios y actividades cotidianas en diferentes momentos. ¿Qué podemos descubrir al comparar dos fotografías del mismo lugar? Los estudiantes identificaron elementos que permanecían y otros que habían desaparecido. ¡La plaza tenía muchos menos árboles! comentó una niña al observar una imagen antigua. La encargada explicó que era necesario conocer la fecha y el punto desde el cual se había tomado cada fotografía. Una diferencia de perspectiva podía hacer que algunos objetos parecieran ausentes. El grupo buscó información adicional en mapas y documentos disponibles, y entrevistó a vecinos que aceptaron compartir sus recuerdos. Algunos testimonios coincidían, mientras otros ofrecían versiones distintas de un acontecimiento. Los estudiantes registraron estas diferencias sin elegir automáticamente una versión como verdadera. Luego organizaron una exposición con imágenes actuales y antiguas, acompañadas de explicaciones breves. Incluyeron preguntas cuando no pudieron confirmar ciertos detalles. La actividad les permitió comprender que una fotografía constituye una fuente de información, pero no muestra todo lo que sucedía fuera de su encuadre. Al finalizar, reflexionaron sobre la importancia de conservar documentos y de indicar su procedencia para que otras personas puedan interpretar las evidencias y continuar investigando."}, {"id": "G06B", "grade": 6, "title": "La energía del viento", "body": "El viento puede mover las aspas de un aerogenerador y permitir la producción de electricidad. ¿Por qué no se instala un aerogenerador en cualquier lugar? La velocidad del viento, las condiciones del terreno y la conexión a la red influyen en el funcionamiento de estos equipos. ¡La producción cambia durante el día! observó una estudiante al examinar un gráfico. El curso comparó registros de distintas horas y descubrió que la generación no era constante. También investigó cómo se estudian los posibles efectos sobre las aves y las comunidades cercanas. Para profundizar, los estudiantes construyeron una tabla con la energía registrada en diferentes intervalos. Antes de sumar los valores, revisaron si correspondían a potencia instantánea o a energía acumulada. La distinción les permitió evitar una comparación incorrecta. El equipo discutió la necesidad de combinar distintas fuentes de energía y de adaptar el consumo a las condiciones de suministro. No intentó calcular la producción de una instalación real con sus datos escolares. En cambio, explicó qué información adicional necesitaría para hacerlo. Finalmente, presentó un esquema que relacionaba el movimiento del aire, la transformación de energía y la distribución eléctrica. La actividad mostró que aprovechar un recurso renovable requiere conocimientos técnicos y decisiones que consideren las características del territorio y las necesidades de quienes lo habitan."}, {"id": "G06C", "grade": 6, "title": "El lenguaje de los mapas", "body": "Los mapas representan territorios mediante símbolos, escalas y convenciones. ¿Por qué dos mapas de una misma región pueden parecer tan diferentes? Cada representación selecciona información según su propósito. ¡Este mapa muestra caminos que el otro no incluye! señaló un estudiante. El equipo comparó un mapa de transporte con otro que representaba la distribución de las lluvias. Comprendió que los colores no tenían el mismo significado en ambos documentos y que era necesario consultar las leyendas antes de interpretar los datos. Luego calcularon distancias aproximadas utilizando la escala indicada en cada mapa. Descubrieron que una distancia medida sobre el papel no representa necesariamente la longitud de un recorrido por caminos. Para elaborar su propio mapa, seleccionaron los elementos relevantes para orientar a un visitante de la escuela. Incluyeron referencias reconocibles y comprobaron las indicaciones mediante un recorrido real. Algunas rutas debieron modificarse porque existían obstáculos que no aparecían en el dibujo inicial. Al presentar el resultado, explicaron qué información habían omitido y por qué. También señalaron que un mapa necesita actualizarse cuando cambian las condiciones del espacio representado. Así comprendieron que interpretar y producir representaciones geográficas exige observar cuidadosamente tanto los símbolos como el territorio."}, {"id": "G06D", "grade": 6, "title": "La conservación de alimentos", "body": "La conservación de alimentos busca retrasar procesos que pueden alterar sus características o afectar su seguridad. ¿Por qué algunos productos requieren refrigeración mientras otros se mantienen a temperatura ambiente? Las propiedades del alimento y el tratamiento recibido influyen en las condiciones de almacenamiento. ¡Las etiquetas entregan mucha información! comentó una estudiante. El grupo comparó instrucciones de conservación de productos envasados y observó que algunas cambiaban después de abrir el envase. La profesora recordó que el aspecto de un alimento no permite garantizar su seguridad. Después investigaron métodos como el secado y la congelación, identificando diferencias en sus efectos sobre la disponibilidad de agua y la temperatura. No realizaron pruebas de consumo con alimentos almacenados fuera de las condiciones recomendadas. El equipo elaboró una tabla con ejemplos de productos y las instrucciones entregadas por sus fabricantes. Observó que las fechas y condiciones de conservación deben interpretarse conjuntamente, y que el almacenamiento adecuado también depende del estado del envase. Finalmente, propuso organizar mejor los alimentos del hogar para evitar olvidos y desperdicios. La actividad permitió relacionar conocimientos científicos con decisiones cotidianas, sin confundir una experiencia escolar con una evaluación profesional de la seguridad alimentaria. Los estudiantes explicaron sus conclusiones mediante ejemplos y recomendaciones verificables."}, {"id": "G06E", "grade": 6, "title": "La luz de las ciudades", "body": "La iluminación artificial facilita numerosas actividades durante la noche, pero su distribución puede producir efectos no deseados. ¿Qué sucede cuando una luminaria dirige parte de su luz hacia el cielo? En ciertas condiciones, la dispersión de esa luz dificulta la observación de las estrellas. ¡Desde este sector vemos menos estrellas! comentó un estudiante al comparar fotografías. El grupo investigó cómo el diseño de las luminarias y los horarios de funcionamiento pueden influir en la iluminación del entorno. Después compararon imágenes tomadas en condiciones semejantes, considerando que las nubes y la exposición de la cámara podían alterar los resultados. Elaboraron un registro de las fuentes luminosas visibles desde distintos puntos del barrio. El equipo propuso dirigir la iluminación hacia las superficies que necesitaban ser iluminadas y evitar emisiones innecesarias. También reconoció que cualquier modificación debía considerar la seguridad de las personas y las características de cada espacio. En su presentación distinguió entre la observación del cielo y la medición precisa de la contaminación lumínica. Para obtener datos más completos, sería necesario utilizar instrumentos adecuados y repetir las mediciones. La experiencia permitió comprender que una decisión tecnológica puede responder a varias necesidades simultáneas y que sus efectos deben examinarse con información suficiente."}, {"id": "G07B", "grade": 7, "title": "El valor de una plaza", "body": "Los espacios públicos permiten que personas con intereses y necesidades diferentes compartan un territorio. ¿Cómo determinar si una plaza responde adecuadamente a las necesidades de su comunidad? La respuesta exige considerar aspectos como la accesibilidad, la seguridad y las oportunidades de encuentro. ¡No todos utilizamos este lugar de la misma manera! observó una estudiante durante una discusión. El curso examinó planos de una plaza y propuso consultar a distintos usuarios antes de sugerir modificaciones. Reconoció que una mejora para un grupo podría generar dificultades para otro. Para organizar la consulta, los estudiantes elaboraron preguntas abiertas sobre los horarios de uso, los desplazamientos y las actividades habituales. Evitaron formular preguntas que sugirieran una respuesta determinada. Después clasificaron las observaciones según los problemas identificados. Algunos vecinos valoraban las zonas tranquilas, mientras otros solicitaban espacios para actividades deportivas. Los estudiantes analizaron alternativas que permitieran compatibilizar ambas necesidades mediante una distribución cuidadosa del espacio. También consideraron la disponibilidad de sombra y el mantenimiento de las instalaciones. En lugar de presentar la opinión más frecuente como una solución definitiva, explicaron las limitaciones de la consulta y las perspectivas que todavía faltaba incorporar. Su propuesta incluía medidas que podrían evaluarse posteriormente mediante observaciones y nuevas conversaciones. La experiencia mostró que planificar un espacio compartido supone reconocer intereses legítimos que no siempre coinciden. Una decisión colectiva requiere argumentos, información pertinente y mecanismos que permitan revisar sus consecuencias."}, {"id": "G07C", "grade": 7, "title": "La interpretación de los gráficos", "body": "Los gráficos permiten sintetizar grandes cantidades de información, pero su diseño puede influir en la interpretación de los datos. ¿Una diferencia visual muy pronunciada representa necesariamente un cambio importante? El grupo comparó dos gráficos construidos con las mismas cifras y escalas diferentes. ¡Parecen contar historias distintas! comentó un estudiante. La profesora explicó que era indispensable revisar las unidades, los intervalos y el punto de inicio de los ejes. También señaló que una asociación entre variables no demuestra por sí sola una relación causal. Para practicar, los estudiantes buscaron tablas con datos públicos y construyeron representaciones alternativas. Mantuvieron las unidades originales y explicaron los criterios utilizados para seleccionar los intervalos. Al comparar los resultados, descubrieron que algunos formatos facilitaban la identificación de tendencias. Otros formatos permitían observar mejor las diferencias entre categorías, aunque podían ocultar variaciones ocurridas dentro de cada grupo. El equipo examinó además cómo los promedios pueden resumir situaciones muy diferentes cuando existe una distribución desigual de los valores. En su informe, incorporó los datos originales junto a los gráficos y señaló las preguntas que no podían responderse con la información disponible. Evitó atribuir intenciones a quienes habían diseñado las representaciones iniciales sin contar con evidencias adicionales. La actividad permitió comprender que la lectura crítica de información cuantitativa exige examinar tanto los datos como las decisiones que intervienen en su presentación. Una imagen convincente no reemplaza la necesidad de verificar las afirmaciones que pretende respaldar."}, {"id": "G07D", "grade": 7, "title": "Las variedades de una lengua", "body": "Una lengua cambia a través del tiempo y presenta variedades relacionadas con las comunidades que la utilizan. ¿Por qué una misma expresión puede tener significados diferentes según el lugar? Las experiencias compartidas y las situaciones comunicativas contribuyen a configurar los usos lingüísticos. ¡Mi abuela utiliza esa palabra de otra manera! observó una estudiante. El curso reunió ejemplos de expresiones familiares y regionales, evitando presentar una variedad como inferior a otra. Después analizó cómo el contexto permite interpretar mensajes que podrían resultar ambiguos para un hablante de otra región. Los estudiantes organizaron las expresiones según las situaciones en que aparecían y consultaron diccionarios para comparar sus significados. Descubrieron que algunos términos habían cambiado con el tiempo y que otros se utilizaban principalmente en conversaciones informales. También examinaron las diferencias entre una conversación familiar y una exposición académica. Comprendieron que adaptar el registro a una situación comunicativa no exige abandonar las formas de expresión que identifican a una comunidad. Cada contexto presenta convenciones y expectativas particulares. Al preparar una exposición, el equipo explicó la procedencia de los ejemplos y evitó generalizar a partir de una sola experiencia. Algunas expresiones necesitaban información adicional para comprender su distribución y su historia. La actividad permitió reconocer la diversidad lingüística como un fenómeno dinámico relacionado con la identidad y la comunicación. Estudiar sus características exige distinguir entre las observaciones sobre el uso real de una lengua y los juicios personales acerca de cómo debería utilizarse."}, {"id": "G07E", "grade": 7, "title": "El diseño de una investigación", "body": "Una investigación comienza con preguntas que pueden orientar la búsqueda de evidencias. ¿Cómo distinguir una pregunta investigable de una afirmación demasiado general? Un equipo escolar quiso estudiar las condiciones de crecimiento de unas plantas. ¡Tenemos demasiadas variables al mismo tiempo! advirtió una integrante. El grupo decidió modificar una condición y mantener otras lo más semejantes posible. También acordó registrar los procedimientos y reconocer que sus resultados estarían limitados por el tamaño de la muestra y las condiciones de la experiencia. Durante varias semanas, los participantes realizaron observaciones periódicas y anotaron las condiciones que podían afectar los resultados. Cuando una medición parecía diferente de las anteriores, revisaron el procedimiento antes de decidir cómo interpretarla. El grupo descubrió que registrar solamente los resultados esperados habría producido una descripción incompleta de la experiencia. Por eso incluyó las observaciones inesperadas y explicó los posibles errores de medición. También distinguió entre una hipótesis inicial y una conclusión respaldada por los datos obtenidos. Al preparar el informe, evitó extender sus conclusiones a todas las especies vegetales, pues había trabajado con un número reducido de ejemplares. Propuso repetir el procedimiento en otras condiciones para comprobar si aparecían resultados semejantes. La experiencia mostró que investigar no consiste únicamente en confirmar una idea previa. Implica formular preguntas precisas, documentar las decisiones y aceptar que las evidencias pueden exigir modificar una explicación. La transparencia del procedimiento facilita que otras personas examinen los resultados y desarrollen nuevas investigaciones."}, {"id": "G08B", "grade": 8, "title": "Tecnología y decisiones colectivas", "body": "La incorporación de tecnologías en los servicios públicos puede modificar la forma en que las personas acceden a información y realizan trámites. ¿Es suficiente digitalizar un procedimiento para garantizar que resulte accesible? Las diferencias de conectividad, experiencia y disponibilidad de dispositivos pueden generar obstáculos. ¡Una solución rápida para algunos puede excluir a otros! señaló una estudiante. El curso examinó ejemplos de servicios digitales y discutió la necesidad de ofrecer alternativas de atención. Reconoció que evaluar una innovación exige considerar sus beneficios, costos y efectos sobre grupos diversos. Para analizar el problema, los estudiantes distinguieron entre la disponibilidad de una plataforma y la posibilidad efectiva de utilizarla. Una persona puede contar con acceso a internet y, sin embargo, encontrar dificultades para comprender instrucciones o completar formularios. El equipo elaboró criterios de evaluación relacionados con la claridad de los mensajes, la protección de los datos y la existencia de canales alternativos. También consideró las necesidades de quienes utilizan tecnologías de asistencia. Reconoció que una evaluación realizada exclusivamente por usuarios experimentados podría omitir obstáculos importantes. Durante la discusión, algunos participantes destacaron la reducción de tiempos de espera, mientras otros señalaron los costos de mantener distintos canales de atención. En vez de presentar estas perspectivas como incompatibles, buscaron condiciones bajo las cuales una implementación gradual permitiera comprobar sus efectos. La propuesta final incorporó mecanismos para recibir observaciones y corregir dificultades detectadas durante el funcionamiento. Los estudiantes comprendieron que la innovación no constituye un objetivo independiente de las necesidades humanas. Su valor depende de la manera en que contribuye a resolver problemas concretos sin introducir barreras injustificadas."}, {"id": "G08C", "grade": 8, "title": "La incertidumbre científica", "body": "El conocimiento científico se desarrolla mediante procedimientos que permiten examinar explicaciones y contrastarlas con evidencias. ¿Reconocer incertidumbre significa que todas las interpretaciones son igualmente válidas? Una conclusión puede estar sólidamente respaldada y, al mismo tiempo, admitir límites. ¡Los resultados no coinciden exactamente! observó un estudiante al comparar dos investigaciones. El equipo revisó las diferencias entre los métodos y las poblaciones estudiadas. Comprendió que una discrepancia puede motivar nuevas preguntas sin invalidar automáticamente todo el conocimiento disponible. Para profundizar, los estudiantes distinguieron entre la variabilidad de las observaciones y las limitaciones de los instrumentos utilizados. Analizaron cómo ambas pueden afectar la precisión de una estimación sin impedir necesariamente la identificación de una tendencia. También examinaron la importancia de comunicar los procedimientos de manera que otras personas puedan revisar las decisiones adoptadas. Una explicación respaldada por investigaciones independientes suele ofrecer mayor confianza que una afirmación aislada, aunque la calidad de las evidencias debe examinarse en cada caso. Durante la elaboración de su informe, evitaron utilizar la incertidumbre como argumento para descartar cualquier conclusión. En cambio, identificaron cuáles afirmaciones estaban suficientemente respaldadas y cuáles requerían observaciones adicionales. Reconocieron que las decisiones prácticas a menudo deben adoptarse antes de disponer de información completa. La experiencia permitió comprender que el pensamiento crítico no equivale a desconfiar indiscriminadamente de todas las fuentes. Consiste en ajustar el grado de confianza a la calidad de las evidencias, reconocer los límites del conocimiento disponible y mantener la disposición a revisar las propias interpretaciones."}, {"id": "G08D", "grade": 8, "title": "El patrimonio y sus interpretaciones", "body": "La conservación del patrimonio plantea preguntas sobre los criterios utilizados para seleccionar aquello que una comunidad considera significativo. ¿Quién decide qué historias merecen ser preservadas? Las instituciones, los especialistas y los habitantes pueden aportar perspectivas distintas. ¡Este edificio tiene un significado diferente para cada generación! comentó una estudiante. El grupo examinó testimonios relacionados con un espacio histórico y distinguió entre recuerdos personales, documentos e interpretaciones. Reconoció que conservar un lugar no implica necesariamente aceptar una única versión de su pasado. Durante la investigación, los participantes identificaron cambios en el uso del espacio y analizaron las razones por las cuales determinados acontecimientos habían recibido mayor atención que otros. Algunos documentos describían decisiones institucionales, mientras los testimonios destacaban experiencias cotidianas poco representadas en esos registros. El equipo consideró que las diferencias entre las fuentes no debían eliminarse para construir una narración aparentemente uniforme. Propuso incorporar perspectivas diversas, indicando su procedencia y distinguiendo las afirmaciones verificables de las interpretaciones que todavía requerían investigación. También examinó las dificultades prácticas de conservar edificios y documentos cuando existen recursos limitados. Reconoció que las decisiones de conservación implican establecer prioridades y explicar públicamente los criterios utilizados, especialmente cuando afectan a grupos con intereses diferentes. En su presentación final, los estudiantes defendieron una concepción del patrimonio abierta a la revisión y al diálogo. Comprendieron que preservar las huellas del pasado puede contribuir a interpretar el presente, siempre que se reconozca la complejidad de las experiencias históricas y se evite convertir una perspectiva particular en una explicación universal."}, {"id": "G08E", "grade": 8, "title": "Consumo y responsabilidad ambiental", "body": "Las decisiones de consumo se relacionan con procesos de producción, transporte y eliminación de materiales que no siempre resultan visibles para quien adquiere un producto. ¿Puede una etiqueta ambiental resumir todos esos efectos? Los indicadores suelen representar dimensiones específicas y dependen de los criterios utilizados para calcularlos. ¡Dos productos pueden destacar por razones completamente distintas! observó un estudiante. El curso comparó información sobre durabilidad, materiales y posibilidades de reparación. Comprendió que una decisión fundamentada requiere examinar el contexto y evitar conclusiones basadas exclusivamente en una característica. Para profundizar, los estudiantes examinaron las etapas del ciclo de vida de distintos objetos y reconocieron que los impactos pueden desplazarse de una etapa a otra. Un material resistente puede requerir recursos considerables durante su fabricación, pero permitir un período de utilización más prolongado. El equipo discutió la importancia de comparar productos que cumplen funciones semejantes y de considerar las condiciones reales de uso. También identificó dificultades para obtener información completa sobre los procesos de producción y transporte. Por ello, evitó establecer clasificaciones definitivas a partir de datos parciales. Durante la discusión, algunos participantes destacaron la responsabilidad individual, mientras otros señalaron la influencia del diseño industrial y de las condiciones de acceso a alternativas sostenibles. El grupo reconoció que estas dimensiones pueden complementarse y que las posibilidades de decisión varían según el contexto. La síntesis final propuso evaluar las afirmaciones ambientales mediante criterios explícitos y reconocer las incertidumbres presentes en cada comparación. Los estudiantes comprendieron que una decisión responsable no depende exclusivamente de identificar un producto aparentemente favorable, sino de examinar necesidades, alternativas y consecuencias a lo largo del tiempo."}];
+function metrics(n,e,t){return {pcpm:Math.round(600*n/t-600*e/t)/10,precision:n?Math.round(1000*(n-e)/n)/10:null,raw:Math.round(600*n/t)/10};}
+function setupEvaluation(user,m,courses,students,enrollments,ticket){
+const root=$('evaluation'); const eligible=enrollments.filter(x=>x.activo&&!x.fecha_retiro&&students.some(st=>st.id===x.estudiante_id&&st.activo)&&courses.some(c=>c.id===x.curso_id));
+root.innerHTML=`<h2>Evaluar lectura</h2><p>Protocolo provisional: hasta 60 segundos. Detén antes si termina el texto. La grabación comienza junto al cronómetro.</p><label>Estudiante y curso<select id="evStudent"></select></label><label>Texto<select id="evText"></select></label><p id="evSequence" role="status"></p><div class="timer"><strong id="evTime">0.0 s</strong><div class="actions"><button id="evStart">Iniciar</button><button id="evStop" disabled>Detener</button></div></div><div class="actions"><button id="evLast">Última palabra</button><button id="evError">Marcar error</button><button id="evZero">Sin palabras leídas</button></div><article id="evWords"></article><p id="evMetrics"></p><p id="audioStatus" role="status"></p><audio id="audioPreview" controls hidden style="width:100%"></audio><button id="audioCloud" hidden>Escuchar audio desde Supabase</button><label>Calidad lectora (criterio profesional)<select id="evQuality"><option value="">Seleccionar</option>${['No lector','Silábica','Palabra a palabra','Unidades cortas','Fluida'].map(x=>`<option>${x}</option>`).join('')}</select></label><label>Observaciones<textarea id="evNotes" rows="3"></textarea></label><button id="evSave" disabled>Guardar evaluación en Supabase</button><p id="evStatus" role="status"></p><button id="evReset">Nueva evaluación</button>`;
+let words=[],last=null,errors=new Set(),mode='last',state='ready',start=0,elapsed=0,interval,saveId=null;
+let recorder=null,stream=null,blob=null,previewUrl=null,cloudUrl=null,recordingDone=null,committed=false,uploaded=false,linked=false,payload=null;
+function release(){if(recorder&&recorder.state!=='inactive')recorder.stop();stream?.getTracks().forEach(t=>t.stop());stream=null;}
+function clearAudio(){release();if(previewUrl)URL.revokeObjectURL(previewUrl);if(cloudUrl)URL.revokeObjectURL(cloudUrl);previewUrl=cloudUrl=null;blob=null;}
+cleanupAudio=clearAudio;
+const q=id=>root.querySelector('#'+id);const current=()=>eligible.find(x=>x.id===q('evStudent').value);const text=()=>bank.find(x=>x.id===q('evText').value);
+eligible.sort((a,b)=>students.findIndex(s=>s.id===a.estudiante_id)-students.findIndex(s=>s.id===b.estudiante_id));for(const x of eligible){const st=students.find(s=>s.id===x.estudiante_id),c=courses.find(c=>c.id===x.curso_id);q('evStudent').add(new Option(`${st.nombre} · ${c.nivel}° ${c.letra} · ${c.anio}`,x.id));}
+evaluationSafe=()=>['ready','saved'].includes(state);const lockPicker=rosterPicker(q('evStudent'),eligible.map(x=>{const st=students.find(s=>s.id===x.estudiante_id),c=courses.find(c=>c.id===x.curso_id);return {id:x.id,studentId:st.id,name:st.nombre,code:st.codigo,label:st.nombre+' · '+st.codigo+' · '+c.nivel+'° '+c.letra+' · '+c.anio,courses:[c.id]};}),courses,texts,()=>state==='ready');
+function draw(){lockPicker(state!=='ready');q('evWords').replaceChildren();words.forEach((w,i)=>{const n=i+1,b=document.createElement('button');b.type='button';b.className='word'+(last===n?' last':'')+(errors.has(n)?' err':'');b.textContent=w;b.disabled=!['running','stopped'].includes(state);b.onclick=()=>{if(mode==='last'){last=n;errors=new Set([...errors].filter(x=>x<=n));}else{if(last!==null&&n>last)return;errors.has(n)?errors.delete(n):errors.add(n);}draw();};q('evWords').append(b);});const t=elapsed||1;const v=metrics(last??0,errors.size,t);q('evMetrics').textContent=last===null?'Marca la última palabra alcanzada.':`Palabras: ${last} · Errores: ${errors.size} · PPM: ${v.raw} · PCPM: ${v.pcpm} · Precisión: ${v.precision===null?'No aplicable':v.precision+'%'}`;q('evSave').disabled=!(state==='retry'||(state==='stopped'&&last!==null&&q('evQuality').value&&elapsed&&current()&&blob));q('evReset').disabled=['saving','starting','finishing'].includes(state);q('evLast').setAttribute('aria-pressed',mode==='last');q('evError').setAttribute('aria-pressed',mode==='error');}
+function reset(){clearAudio();committed=uploaded=linked=false;payload=null;q('audioPreview').hidden=true;q('audioPreview').removeAttribute('src');q('audioCloud').hidden=true;q('audioStatus').textContent='';clearInterval(interval);state='ready';last=null;errors.clear();elapsed=0;saveId=null;mode='last';q('evTime').textContent='0.0 s';q('evStart').disabled=!current()||!text();q('evStop').disabled=true;q('evStudent').disabled=false;q('evText').disabled=false;q('evQuality').disabled=false;q('evNotes').disabled=false;q('evQuality').value='';q('evNotes').value='';q('evStatus').textContent='';words=(text()?.body||'').trim().split(/\s+/).filter(Boolean);draw();}
+let sequenceRun=0;
+async function texts(){const run=++sequenceRun,x=current(),c=courses.find(c=>c.id===x?.curso_id),list=bank.filter(t=>t.grade===c?.nivel).sort((a,b)=>a.id.localeCompare(b.id,'es',{numeric:true}));q('evText').replaceChildren();reset();q('evStart').disabled=true;q('evSequence').textContent='Consultando lecturas anteriores…';if(!x||!list.length){q('evSequence').textContent='No hay textos disponibles para esta selección.';return;}let counts=new Map(),verified=true;try{for(let offset=0;;offset+=500){const {data,error}=await client.from('evaluaciones').select('id,texto_lectura').eq('establecimiento_id',m.establecimiento_id).eq('estudiante_id',x.estudiante_id).order('id').range(offset,offset+499);if(run!==sequenceRun||ticket!==generation)return;if(error)throw error;for(const row of data)counts.set(row.texto_lectura,(counts.get(row.texto_lectura)||0)+1);if(data.length<500)break;}}catch{verified=false;}if(run!==sequenceRun||ticket!==generation)return;for(const [i,t] of list.entries()){const n=counts.get(t.title)||0;q('evText').add(new Option((i+1)+'. '+t.title+(verified?(n?' · Utilizado '+n+(n===1?' vez':' veces'):' · Sin uso registrado'):' · Historial no verificado'),t.id));}const next=list.find(t=>!counts.has(t.title))||list[0];q('evText').value=next.id;reset();q('evSequence').textContent=verified?(list.every(t=>counts.has(t.title))?'Todos los textos tienen registros previos. Puedes repetir una lectura.':'Sugerencia: primera lectura sin uso registrado. Puedes cambiarla.'):'No se pudo verificar el historial. Selección manual disponible.';}
+
+async function stop(){if(state!=='running')return;elapsed=Math.min(60,Math.max(.1,Math.round((performance.now()-start)/100)/10));clearInterval(interval);state='finishing';q('evTime').textContent=elapsed.toFixed(1)+' s';q('evStop').disabled=true;draw();release();await recordingDone;if(ticket!==generation)return;state='stopped';draw();}
+q('evStart').onclick=async()=>{if(state!=='ready'||!current()||!text())return;state='starting';q('evStart').disabled=true;q('evStudent').disabled=true;q('evText').disabled=true;draw();try{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('Grabación no disponible en este navegador');stream=await navigator.mediaDevices.getUserMedia({audio:true});if(ticket!==generation){release();return;}const mime=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg;codecs=opus'].find(x=>MediaRecorder.isTypeSupported(x));recorder=new MediaRecorder(stream,mime?{mimeType:mime}:{});const chunks=[];const rec=recorder;recordingDone=new Promise(resolve=>{rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};rec.onerror=()=>{q('audioStatus').textContent='Error de grabación. Inicia una nueva evaluación.';resolve();};rec.onstop=()=>{if(ticket!==generation){resolve();return;}const type=(rec.mimeType||chunks[0]?.type||'').split(';')[0];blob=new Blob(chunks,{type});if(!blob.size||blob.size>20971520||!['audio/webm','audio/mp4','audio/mpeg','audio/wav','audio/ogg','audio/x-m4a','audio/aac'].includes(type)){blob=null;q('audioStatus').textContent='Audio vacío, demasiado grande o formato no admitido. Repite la evaluación.';}else{previewUrl=URL.createObjectURL(blob);q('audioPreview').src=previewUrl;q('audioPreview').hidden=false;q('audioStatus').textContent='Audio listo para escuchar y guardar.';}resolve();};});rec.start();}catch(e){release();if(ticket!==generation)return;reset();q('audioStatus').textContent='No se pudo iniciar el micrófono: '+e.message;return;}state='running';q('audioStatus').textContent='Grabando…';start=performance.now();q('evStart').disabled=true;q('evStop').disabled=false;q('evStudent').disabled=true;q('evText').disabled=true;interval=setInterval(()=>{if(ticket!==generation){clearInterval(interval);return;}elapsed=Math.min(60,(performance.now()-start)/1000);q('evTime').textContent=elapsed.toFixed(1)+' s';if(elapsed>=60)stop();},100);draw();};q('evStop').onclick=stop;q('evLast').onclick=()=>{mode='last';draw();};q('evError').onclick=()=>{mode='error';draw();};q('evZero').onclick=()=>{if(['running','stopped'].includes(state)){last=0;errors.clear();draw();}};q('evQuality').onchange=draw;q('evStudent').onchange=texts;q('evText').onchange=reset;q('evReset').onclick=()=>{if(!['saving','starting','finishing'].includes(state)&&confirm('¿Iniciar una nueva evaluación? Se descartará la selección actual.'))reset();};
+q('evSave').onclick=async()=>{if(!['stopped','retry'].includes(state)||q('evSave').disabled||ticket!==generation)return;const x=current(),t=text(),v=metrics(last,errors.size,elapsed);state='saving';q('evQuality').disabled=true;q('evNotes').disabled=true;draw();saveId ||= crypto.randomUUID();payload ||= {id:saveId,establecimiento_id:m.establecimiento_id,estudiante_id:x.estudiante_id,curso_id:x.curso_id,evaluador_id:user.id,texto_lectura:t.title,duracion_segundos:elapsed,palabras_leidas:last,errores:errors.size,pcpm:v.pcpm,precision_lectora:v.precision,calidad_lectora:q('evQuality').value,observaciones:q('evNotes').value};const ext={'audio/webm':'webm','audio/mp4':'m4a','audio/ogg':'ogg','audio/mpeg':'mp3','audio/wav':'wav','audio/x-m4a':'m4a','audio/aac':'aac'}[blob.type];const path=m.establecimiento_id+'/'+saveId+'/lectura.'+ext;const bucket=client.storage.from('grabaciones-lectura');try{if(!committed){const {error}=await client.from('evaluaciones').insert(payload);if(error){const r=await client.from('evaluaciones').select('id').eq('id',saveId).maybeSingle();if(r.error||!r.data)throw error;}committed=true;}if(ticket!==generation)return;q('evStatus').textContent='Evaluación guardada. Subiendo audio…';if(!uploaded){const {error}=await bucket.upload(path,blob,{contentType:blob.type,upsert:false});if(error){const r=await bucket.download(path);if(r.error||!r.data||r.data.size!==blob.size)throw error;}uploaded=true;}if(ticket!==generation)return;if(!linked){const r=await client.from('grabaciones').select('id').eq('evaluacion_id',saveId).eq('ruta_archivo',path).maybeSingle();if(r.error)throw r.error;if(!r.data){const {error}=await client.from('grabaciones').insert({evaluacion_id:saveId,establecimiento_id:m.establecimiento_id,ruta_archivo:path,formato:blob.type,tamano_bytes:blob.size});if(error)throw error;}linked=true;}if(ticket!==generation)return;state='saved';q('evStatus').textContent='Evaluación y audio guardados. ID: '+saveId;q('audioCloud').hidden=false;q('audioCloud').onclick=async()=>{try{const {data,error}=await bucket.download(path);if(error)throw error;if(ticket!==generation)return;if(cloudUrl)URL.revokeObjectURL(cloudUrl);cloudUrl=URL.createObjectURL(data);q('audioPreview').src=cloudUrl;q('audioStatus').textContent='Audio recuperado desde Supabase. Presiona reproducir.';}catch(e){q('audioStatus').textContent='No se pudo recuperar el audio: '+e.message;}};}catch(e){if(ticket!==generation)return;state='retry';q('evStatus').textContent=(committed?'Evaluación guardada; audio pendiente. ':'Guardado no confirmado. ')+e.message+' · Reintenta sin cerrar esta página. ID: '+saveId;}draw();};texts();if(!eligible.length)q('evStatus').textContent='No hay estudiantes activos con matrícula vigente autorizada.';
+}
+
+
+function parseRoster(text){const rows=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/);if(rows.shift()?.trim().toLowerCase()!=='codigo;nombre;nivel;letra;anio')throw Error('Encabezado requerido: codigo;nombre;nivel;letra;anio');const seen=new Set();return rows.filter(x=>x.trim()).map((line,i)=>{const p=line.split(';').map(x=>x.trim());if(p.length!==5)throw Error('Fila '+(i+2)+': se requieren cinco campos sin punto y coma interno.');const [codigo,nombre,nivel,letra,anio]=p;const r={codigo,nombre,nivel:Number(nivel),letra:letra.toUpperCase(),anio:Number(anio)};if(!codigo||!nombre||codigo.length>80||nombre.length>200||!Number.isInteger(r.nivel)||r.nivel<1||r.nivel>8||! /^[A-Z]$/.test(r.letra)||!Number.isInteger(r.anio)||r.anio<2020||r.anio>2100)throw Error('Fila '+(i+2)+': datos inválidos.');const k=codigo+'|'+anio;if(seen.has(k))throw Error('Código repetido en el mismo año: '+codigo);seen.add(k);return r;});}
+function setupManagement(user,m,courses,students,enrollments,ticket){const root=$('management');if(!['administrador','coordinador'].includes(m.rol)){root.textContent='Gestión de matrículas reservada a administración y coordinación.';return;}const school=m.establecimiento_id;root.innerHTML=`<article><h3>Crear curso</h3><form id="mgCourse"><label>Nivel<select name="nivel" required><option value="">Seleccionar nivel</option><option value="1">1° básico</option><option value="2">2° básico</option><option value="3">3° básico</option><option value="4">4° básico</option><option value="5">5° básico</option><option value="6">6° básico</option><option value="7">7° básico</option><option value="8">8° básico</option></select></label><label>Letra<input name="letra" maxlength="1" pattern="[A-Za-z]" required></label><label>Año<input name="anio" type="number" min="2020" max="2100" value="2026" required></label><button>Crear curso</button><p id="mgCourseMsg" role="status" aria-live="polite"></p></form></article><article><h3>Incorporar o matricular estudiante</h3><form id="mgStudent"><label>Código permanente<input name="codigo" maxlength="80" required></label><label>Nombre<input name="nombre" maxlength="200" required></label><label>Curso<select name="curso" required>${courses.map(c=>`<option value="${esc(c.id)}">${c.nivel}° ${esc(c.letra)} · ${c.anio}</option>`).join('')}</select></label><button>Guardar matrícula</button><p id="mgStudentMsg" role="status" aria-live="polite"></p></form></article><article><h3>Editar nombre (conserva código e historial)</h3><form id="mgEdit"><label>Estudiante<select name="id" required>${students.map(s=>`<option value="${esc(s.id)}">${esc(s.codigo)} · ${esc(s.nombre)}</option>`).join('')}</select></label><label>Nuevo nombre<input name="nombre" maxlength="200" required></label><button>Actualizar nombre</button><p id="mgEditMsg" role="status" aria-live="polite"></p></form></article><article><h3>Carga masiva CSV</h3><p>Separador punto y coma. Cursos nuevos se crean automáticamente. No cambia nombres existentes ni traslada matrículas activas.</p><button id="mgTemplate" type="button">Descargar plantilla de prueba</button><label>Archivo CSV<input id="mgFile" type="file" accept=".csv,text/csv"></label><textarea id="mgCsv" rows="5" placeholder="codigo;nombre;nivel;letra;anio"></textarea><button id="mgCheck" type="button">Validar CSV</button><p id="mgPreview"></p><button id="mgImport" type="button" disabled>Confirmar importación</button></article><p id="mgStatus" role="status" aria-live="polite"></p><button id="mgReload">Actualizar panel y listas</button>`;
+rosterPicker($('mgEdit').querySelector('select'),rosterItems(students,enrollments),courses,()=>{});let status=$('mgStatus');let busy=false,preview=null;const valid=()=>ticket===generation;const check=()=>{if(!valid())throw Error('Sesión o establecimiento cambiado.');};const query=async p=>{check();const r=await p;if(r.error)throw r.error;check();return r.data;};const one=async(table,filters)=>{let q=client.from(table).select('*').eq('establecimiento_id',school);for(const [k,v] of Object.entries(filters))q=q.eq(k,v);return query(q.maybeSingle());};async function ensureCourse(r){const f={nivel:r.nivel,letra:r.letra,anio:r.anio};let c=await one('cursos',f);if(!c){await query(client.from('cursos').insert({...f,establecimiento_id:school}));c=await one('cursos',f);if(!c)throw Error('Curso guardado sin recuperación confirmada. Actualiza las listas.');}return c;}
+async function enroll(r){const c=await ensureCourse(r);let s=await one('estudiantes',{codigo:r.codigo});if(s&&(!s.activo||s.nombre!==r.nombre))throw Error('Código existente con nombre diferente o inactivo: '+r.codigo);if(!s){await query(client.from('estudiantes').insert({establecimiento_id:school,codigo:r.codigo,nombre:r.nombre,activo:true}));s=await one('estudiantes',{codigo:r.codigo});if(!s)throw Error('Estudiante guardado sin recuperación confirmada. Actualiza las listas.');}const ms=await query(client.from('matriculas').select('id,curso_id,activo,fecha_retiro,cursos(anio)').eq('establecimiento_id',school).eq('estudiante_id',s.id));if(ms.some(x=>x.curso_id===c.id)){if(ms.some(x=>x.curso_id===c.id&&x.activo&&!x.fecha_retiro))return 'existente';throw Error('Matrícula anterior inactiva; requiere revisión.');}if(ms.some(x=>x.activo&&!x.fecha_retiro&&Number(x.cursos?.anio)===r.anio))throw Error('Ya tiene matrícula activa en otro curso del año: '+r.codigo);await query(client.from('matriculas').insert({establecimiento_id:school,estudiante_id:s.id,curso_id:c.id,activo:true}));return 'nueva';}
+async function run(fn,target='mgStatus'){if(busy)return;status=$(target);status.style.color='#17365d';status.textContent='Procesando…';busy=true;root.querySelectorAll('button,input,select,textarea').forEach(x=>x.disabled=true);try{await fn();if(valid()){status.style.color='#18734a';if(evaluationSafe()&&!/Fallidas: [1-9]/.test(status.textContent)){const message=status.textContent.replace(/Actualiza panel y listas\.?/g,'').trim();await render(user,m,{target,message:message+' · Panel y listas actualizados.',color:'#18734a'});}}}catch(e){if(valid())status.style.color='#b42318';if(valid())status.textContent='Operación no completada: '+e.message+' · Puede haber registros parciales. Actualiza y reintenta.';}finally{busy=false;if(valid()){root.querySelectorAll('button,input,select,textarea').forEach(x=>x.disabled=false);$('mgImport').disabled=!preview;}}}
+$('mgCourse').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));run(async()=>{await ensureCourse({nivel:Number(f.nivel),letra:f.letra.toUpperCase(),anio:Number(f.anio)});status.textContent='Curso disponible correctamente. Actualiza panel y listas.';},'mgCourseMsg');};$('mgStudent').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),c=courses.find(x=>x.id===f.curso);if(!c)return;run(async()=>{const result=await enroll({...c,codigo:f.codigo.trim(),nombre:f.nombre.trim()});status.textContent='Matrícula '+result+'. Actualiza panel y listas.';},'mgStudentMsg');};$('mgEdit').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));if(!f.nombre.trim())return;run(async()=>{await query(client.from('estudiantes').update({nombre:f.nombre.trim()}).eq('establecimiento_id',school).eq('id',f.id).select('id').single());status.textContent='Nombre actualizado. Actualiza panel y listas.';},'mgEditMsg');};
+const invalidate=()=>{preview=null;$('mgImport').disabled=true;$('mgPreview').textContent='';};$('mgCsv').oninput=invalidate;$('mgFile').onchange=async()=>{invalidate();const f=$('mgFile').files[0];if(f&&f.size<=1000000){const t=await f.text();if(valid())$('mgCsv').value=t;}else $('mgStatus').textContent='Archivo demasiado grande o no seleccionado.';};$('mgTemplate').onclick=()=>{const u=URL.createObjectURL(new Blob(['codigo;nombre;nivel;letra;anio\nDEMO-001;Estudiante ficticio 001;1;A;2026\nDEMO-002;Estudiante ficticio 002;2;A;2026\n'],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download='lectovia_plantilla.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};$('mgCheck').onclick=()=>{invalidate();try{const rows=parseRoster($('mgCsv').value);if(!rows.length||rows.length>500)throw Error('Se permiten 1 a 500 filas.');preview=rows;$('mgPreview').textContent=rows.length+' filas válidas en formato; '+new Set(rows.map(r=>r.nivel+'|'+r.letra+'|'+r.anio)).size+' cursos. Conflictos de base de datos se comprueban al guardar.';$('mgImport').disabled=false;}catch(e){$('mgPreview').textContent=e.message;}};$('mgImport').onclick=()=>{if(!preview)return;const rows=preview;preview=null;run(async()=>{let ok=0,existing=0,errors=[];for(const r of rows){check();try{(await enroll(r))==='nueva'?ok++:existing++;}catch(e){errors.push(r.codigo+': '+e.message);}if(valid())status.textContent=`Procesadas ${ok+existing+errors.length}/${rows.length}`;}status.textContent=`Nuevas: ${ok}. Existentes: ${existing}. Fallidas: ${errors.length}. ${errors.join(' | ')}. Actualiza panel y listas.`;});};$('mgReload').onclick=()=>{if(evaluationSafe())render(user,m);else alert('Finaliza o reinicia la evaluación antes de actualizar.');};
+}
+
+function dashboardSummary(courses,students,enrollments,rows){
+ const ids=new Set(courses.map(c=>c.id)), active=new Set(students.filter(s=>s.activo===true).map(s=>s.id));
+ const pairs=new Set(enrollments.filter(e=>e.activo===true&&!e.fecha_retiro&&ids.has(e.curso_id)&&active.has(e.estudiante_id)).map(e=>e.estudiante_id+'|'+e.curso_id));
+ const roster=new Set([...pairs].map(p=>p.split('|')[0]));
+ const num=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
+ const valid=rows.filter(r=>pairs.has(r.estudiante_id+'|'+r.curso_id)&&num(r.duracion_segundos)&&Number(r.duracion_segundos)>0&&num(r.pcpm)&&Number(r.pcpm)>=0&&r.calidad_lectora);
+ const latest=new Map();for(const r of valid){const old=latest.get(r.estudiante_id);if(!old||Date.parse(r.fecha)>Date.parse(old.fecha)||(Date.parse(r.fecha)===Date.parse(old.fecha)&&r.id>old.id))latest.set(r.estudiante_id,r);}
+ const values=[...latest.values()], mean=k=>{const a=values.filter(r=>num(r[k]));return a.length?a.reduce((sum,r)=>sum+Number(r[k]),0)/a.length:null;};
+ return {total:roster.size,evaluated:values.length,pending:roster.size-values.length,coverage:roster.size?100*values.length/roster.size:null,pcpm:mean('pcpm'),precision:mean('precision_lectora'),values,attempts:valid.length};
+}
+function setupDashboard(m,courses,students,enrollments,ticket){
+ const root=$('dashboard');root.innerHTML=`<div class="dashHero"><h2>Panel ${m.rol==='docente'?'docente':'institucional'}</h2><p>${esc(m.establecimientos.nombre)} · Lectovía</p><small>Cada lectura, un paso adelante.</small></div><div class="dashFilters"><label>Año escolar<select id="dashYear"></select></label><label>Nivel<select id="dashLevel"></select></label><label>Curso<select id="dashCourse"></select></label></div><button id="dashRefresh">Actualizar indicadores</button><p id="dashStatus" role="status"></p><div id="dashResults"></div>`;
+ const q=id=>root.querySelector('#'+id), year=q('dashYear'), level=q('dashLevel'), course=q('dashCourse'), out=q('dashResults'), status=q('dashStatus');let rows=null,serial=0;
+ const years=[...new Set(courses.map(c=>c.anio))].sort((a,b)=>b-a);for(const y of years)year.add(new Option(y,y));
+ function filters(resetLevel){const cs=courses.filter(c=>String(c.anio)===year.value);if(resetLevel){level.replaceChildren(new Option('Todos los niveles',''));for(const n of [...new Set(cs.map(c=>c.nivel))].sort((a,b)=>a-b))level.add(new Option(n+'° básico',n));}course.replaceChildren(new Option('Todos los cursos',''));for(const c of cs.filter(c=>!level.value||String(c.nivel)===level.value).sort((a,b)=>a.nivel-b.nivel||a.letra.localeCompare(b.letra)))course.add(new Option(c.nivel+'° '+c.letra,c.id));}
+ const fmt=v=>v===null?'—':Number(v).toLocaleString('es-CL',{maximumFractionDigits:1});const pct=v=>v===null?'—':fmt(v)+' %';
+ const bar=(label,n,total)=>`<div class="dashRow"><div><span>${esc(label)}</span><b>${n} / ${total}</b></div><div class="dashTrack"><span style="width:${total?100*n/total:0}%"></span></div></div>`;
+ function draw(){if(rows===null)return;const cs=courses.filter(c=>String(c.anio)===year.value&&(!level.value||String(c.nivel)===level.value)&&(!course.value||c.id===course.value));const d=dashboardSummary(cs,students,enrollments,rows);const categories=['No lector','Silábica','Palabra a palabra','Unidades cortas','Fluida'];const other=d.values.filter(r=>!categories.includes(r.calidad_lectora)).length;const cards=[[d.total,'Estudiantes matriculados'],[d.evaluated,'Estudiantes evaluados'],[d.pending,'Pendientes'],[pct(d.coverage),'Cobertura'],[fmt(d.pcpm),'PCPM promedio'],[pct(d.precision),'Precisión promedio']];out.innerHTML=`<div class="dashCards">${cards.map(([v,l])=>`<article><strong>${v}</strong>${l}</article>`).join('')}</div><div class="dashCharts"><article><h3>Calidad lectora</h3>${categories.map(c=>bar(c,d.values.filter(r=>r.calidad_lectora===c).length,d.evaluated)).join('')}${other?bar('Otra categoría',other,d.evaluated):''}</article><article><h3>Cobertura por curso</h3>${cs.map(c=>{const x=dashboardSummary([c],students,enrollments,rows);return bar(c.nivel+'° '+c.letra,x.evaluated,x.total)}).join('')||'Sin cursos visibles.'}</article></div><h3>Seguimiento por curso</h3><div class="dashTableWrap"><table class="dashTable"><thead><tr><th>Curso</th><th>Matrícula</th><th>Evaluados</th><th>Pendientes</th><th>Cobertura</th><th>PCPM</th><th>Precisión</th></tr></thead><tbody>${cs.slice().sort((a,b)=>a.nivel-b.nivel||a.letra.localeCompare(b.letra)).map(c=>{const x=dashboardSummary([c],students,enrollments,rows);return `<tr><th>${esc(c.nivel+'° '+c.letra)}</th><td>${x.total}</td><td>${x.evaluated}</td><td>${x.pending}</td><td>${pct(x.coverage)}</td><td>${fmt(x.pcpm)}</td><td>${pct(x.precision)}</td></tr>`}).join('')}</tbody></table></div><p class="notice"><b>${d.attempts} evaluaciones con métricas en la selección.</b> Indicadores por estudiante: última evaluación con duración positiva, PCPM y categoría. Precisión promedio solo entre resultados con precisión registrada. Matrículas activas sin retiro; año según curso. Las pruebas técnicas sin métricas no cuentan. Datos ficticios: las velocidades extremas de prueba no representan desempeño pedagógico.</p>`;}
+ async function load(){const run=++serial;rows=null;out.replaceChildren();status.textContent='Consultando evaluaciones en Supabase…';try{let all=[];for(let offset=0;;offset+=500){const {data,error}=await client.from('evaluaciones').select('id,fecha,estudiante_id,curso_id,duracion_segundos,pcpm,precision_lectora,calidad_lectora').eq('establecimiento_id',m.establecimiento_id).order('id').range(offset,offset+499);if(ticket!==generation||run!==serial)return;if(error)throw error;all.push(...data);if(data.length<500)break;}rows=all;status.textContent='Indicadores actualizados · '+new Date().toLocaleString('es-CL');draw();}catch(e){if(ticket===generation&&run===serial)status.textContent='No se pudieron cargar los indicadores: '+e.message;}}
+ year.onchange=()=>{filters(true);draw()};level.onchange=()=>{filters(false);draw()};course.onchange=draw;q('dashRefresh').onclick=load;filters(true);load();
+}
+
+function setupHistory(m,students,courses,enrollments,ticket,reportOnly=false){
+ const root=$(reportOnly?'reports':'history'); root.innerHTML=`<h2>${reportOnly?'Informes individuales':'Ficha individual y seguimiento'}</h2><label>Estudiante<select id="${reportOnly?'report':'hist'}Student"></select></label><button id="${reportOnly?'report':'hist'}Refresh">${reportOnly?'Consultar evaluaciones':'Consultar historial'}</button><p id="${reportOnly?'report':'hist'}Status" role="status"></p><div id="${reportOnly?'report':'hist'}Results"></div>`;
+ const q=id=>root.querySelector('#'+id), sel=q((reportOnly?'report':'hist')+'Student'), out=q((reportOnly?'report':'hist')+'Results'), status=q((reportOnly?'report':'hist')+'Status');
+ let serial=0, audioUrl=null, activeAudio=null; const oldCleanup=cleanupAudio;
+ function clear(){out.querySelectorAll('audio').forEach(a=>{a.pause();a.removeAttribute('src');a.load();});if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=null;if(activeAudio){activeAudio.querySelector('audio').hidden=true;activeAudio.querySelector('[role=status]').textContent='';activeAudio.querySelector('button').disabled=false;activeAudio=null;}}
+ cleanupAudio=()=>{serial++;clear();oldCleanup();};
+ for(const st of students)sel.add(new Option(st.nombre+' · '+st.codigo,st.id));
+ const num=v=>v!==null&&v!==undefined&&Number.isFinite(Number(v));
+ const fmt=v=>num(v)?Number(v).toLocaleString('es-CL',{maximumFractionDigits:1}):'—';
+ const date=v=>new Date(v).toLocaleString('es-CL');
+ function chart(rows,key,title,max){const points=rows.map((r,i)=>({i,v:r[key]})).filter(p=>num(p.v));if(!points.length)return `<p>${title}: sin datos.</p>`;const top=max||Math.max(1,...points.map(p=>Number(p.v)))*1.1;const x=i=>rows.length===1?180:44+i*276/(rows.length-1);const y=v=>142-112*Number(v)/top;return `<div class="histChart"><h3>${title}</h3><svg viewBox="0 0 350 174" role="img" aria-label="${title}">${[0,.25,.5,.75,1].map(f=>`<line x1="44" x2="320" y1="${y(top*f)}" y2="${y(top*f)}" stroke="#dbe4ec"/><text x="39" y="${y(top*f)+4}" text-anchor="end" font-size="10">${fmt(top*f)}</text>`).join('')}<polyline fill="none" stroke="#168c92" stroke-width="2" points="${points.map(p=>`${x(p.i)},${y(p.v)}`).join(' ')}"/>${points.map(p=>`<circle cx="${x(p.i)}" cy="${y(p.v)}" r="4" fill="#174b79"><title>${esc(date(rows[p.i].fecha))}: ${fmt(p.v)}</title></circle>`).join('')}<text x="44" y="162" font-size="10">Primera</text><text x="320" y="162" text-anchor="end" font-size="10">Última</text></svg></div>`;}
+const QRLocal=(()=>{const modules={"./QR8bitByte":function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},"./QRBitBuffer":function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},"./QRErrorCorrectLevel":function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},"./QRMaskPattern":function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},"./QRMath":function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},"./QRMode":function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},"./QRPolynomial":function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},"./QRRSBlock":function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},"./QRUtil":function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},"./index":function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}},cache={};function require(n){if(!cache[n]){let m={exports:{}};cache[n]=m;modules[n](m,m.exports,require)}return cache[n].exports}return require("./index")})();
+
+
+const libraryLinks={"1|Grupos consonánticos": "https://drive.google.com/drive/folders/1cIjwN8bB1hI1qcwOWqJ9MnoSwPZiNzUb", "1|Unión de sílabas": "https://drive.google.com/drive/folders/1i0j8YDP0HeZoUOLpPdsFD6jIS3bJqoE-", "1|Precisión lectora": "https://drive.google.com/drive/folders/1JdMhrljDkZSzELaTF_f0PjbAUc9nnYMs", "1|Lectura repetida": "https://drive.google.com/drive/folders/1vFI8_Z4ELDtOC9qqrqDuDigzpuA8_4TA", "1|Entonación y expresividad": "https://drive.google.com/drive/folders/1aESZ4w5Qz3JCOqcYUWiOx-EF4uw4LkvJ", "1|Signos de puntuación": "https://drive.google.com/drive/folders/1wtIUSZmC9WiH8ly7btzF4gfXPp70M5b8", "1|Reconocimiento de palabras": "https://drive.google.com/drive/folders/1JiwMZyUNPXWcuSmazW0ItHwQjDiorkTi", "1|Fluidez lectora": "https://drive.google.com/drive/folders/1u2JcWCS4RufseYyq90cWHzjMVa4MfC0K", "2|Grupos consonánticos": "https://drive.google.com/drive/folders/1eRplJPs6KT0o-DA7KvoFCsntSKzZ61MJ", "2|Unión de sílabas": "https://drive.google.com/drive/folders/1bEX03bl605hEJMK5iRsuu2elAJ0VAbav", "2|Precisión lectora": "https://drive.google.com/drive/folders/17mxY_lPUl3am0DyP_ux2AFM8v_mJ2qgo", "2|Lectura repetida": "https://drive.google.com/drive/folders/18iQNAbPMb6mR3FlfLRcmOdiJm-QejINt", "2|Entonación y expresividad": "https://drive.google.com/drive/folders/1Zy6nxOV_mzoDsETvv2Xvc_envcB7RN10", "2|Signos de puntuación": "https://drive.google.com/drive/folders/1vQngQL-Ym6W7JqsLc45p_06Akse8GKdn", "2|Reconocimiento de palabras": "https://drive.google.com/drive/folders/1pLC6caVgTjX-D9WpoY3RMQ9zR5ZasoTu", "2|Fluidez lectora": "https://drive.google.com/drive/folders/1-ULgGbXly-cF4qE8P4wDbHdqLUwNQ0eI", "3|Grupos consonánticos": "https://drive.google.com/drive/folders/1pVmBfa8Ti5h2PYtLC9WC-Rhp9jUtw7ZJ", "3|Unión de sílabas": "https://drive.google.com/drive/folders/1Dr1ocxpeeZhPjQfaKoyjIAwllk_nb8dY", "3|Precisión lectora": "https://drive.google.com/drive/folders/1wP56O0TnSbrWccPbHCWLNNUqFmKu9R3s", "3|Lectura repetida": "https://drive.google.com/drive/folders/1Em7C_QPLpYyOs-ng5XI1lQ8XOI4ppTIi", "3|Entonación y expresividad": "https://drive.google.com/drive/folders/1m85IVZIc8M-f0DVucbCdJnaarhNzbKkU", "3|Signos de puntuación": "https://drive.google.com/drive/folders/1dBSlIy-klnNdYWVRgwlj7Ufg6CK-oosr", "3|Reconocimiento de palabras": "https://drive.google.com/drive/folders/1qxM3dCPLdPz-t5jVg0L09Psp3wwglwoD", "3|Fluidez lectora": "https://drive.google.com/drive/folders/1F5mRtU5aY640Xl1ocExfc6uZc2k6PmTR", "4|Grupos consonánticos": "https://drive.google.com/drive/folders/11tDCmGhsmq1CgXiYlRc01wfCKWc-rPDI", "4|Unión de sílabas": "https://drive.google.com/drive/folders/16Yhowc31B81lkb76ZgEU2It_9014mNZx", "4|Precisión lectora": "https://drive.google.com/drive/folders/1sn39uIMsHL_3indWAaIphDb2Rb98l_rl", "4|Lectura repetida": "https://drive.google.com/drive/folders/1sU2Rz8b8rplz-LWVl_RU5halQ-Yb0blT", "4|Entonación y expresividad": "https://drive.google.com/drive/folders/1NQUcIP87yHBMl8JRpglcfdV59cSCPjvT", "4|Signos de puntuación": "https://drive.google.com/drive/folders/1NeZlhr0m0eYceoMTQqxmAMDpvonbog4R", "4|Reconocimiento de palabras": "https://drive.google.com/drive/folders/1eL_q6sUub82empcitZhDO3q-UQMaTRNE", "4|Fluidez lectora": "https://drive.google.com/drive/folders/1LLS-DeZEDS-gpgD8ksaWUq2ypc5denKP"};
+function libraryQR(url){const q=new QRLocal(-1,1);q.addData(url);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+4} ${r+4}h1v1h-1z`;return `<svg viewBox="0 0 ${n+8} ${n+8}" xmlns="http://www.w3.org/2000/svg" aria-label="Código QR"><rect width="100%" height="100%" fill="white"/><path d="${d}" fill="black"/></svg>`;}
+ function reportPanel(st,courseNames,rows,measured){
+ const activities=['Grupos consonánticos','Unión de sílabas','Precisión lectora','Lectura repetida','Entonación y expresividad','Signos de puntuación','Reconocimiento de palabras','Fluidez lectora'];
+ const panel=document.createElement('article');panel.innerHTML=`<h3>Informe pedagógico individual</h3><p>Selecciona las evaluaciones válidas y personaliza las orientaciones. Los datos de este entorno son ficticios.</p><details><summary>Evaluaciones incluidas (${measured.length})</summary>${measured.map((r,i)=>`<label><input style="width:auto" type="checkbox" data-report-row="${i}" ${Number(r.duracion_segundos)>=30?'checked':''}> ${esc(date(r.fecha))} · ${fmt(r.pcpm)} PCPM · ${fmt(r.duracion_segundos)} s</label>`).join('')}<small>Por defecto se desmarcan lecturas inferiores a 30 segundos como precaución de prueba; el docente puede incluirlas. No es un criterio normativo.</small></details><label>Observación docente<textarea data-note rows="3" maxlength="500"></textarea></label><label>Meta de aprendizaje<textarea data-goal rows="2" maxlength="250"></textarea></label><h4>Actividades sugeridas</h4><label>Nivel del material<select data-library-grade><option value="">Sin material vinculado</option>${[1,2,3,4].map(g=>`<option value="${g}">${g}° básico</option>`).join('')}</select></label><small>Biblioteca disponible de 1° a 4° básico. Puedes elegir un nivel de reforzamiento distinto al curso actual.</small>${activities.map((a,i)=>`<label><input type="checkbox" style="width:auto" data-act="${i}"> ${a}</label>`).join('')}<label>Orientaciones para el hogar<textarea data-home rows="3" maxlength="500">Acompañar la lectura en un ambiente tranquilo, respetando el ritmo del estudiante. Registrar avances y compartir dudas con el docente.</textarea></label><button type="button" data-print>Generar informe / PDF</button><p role="status"></p>`;
+ const grades=[...new Set(courseNames.map(c=>parseInt(c,10)).filter(g=>g>=1&&g<=4))];panel.querySelector('[data-library-grade]').value=grades.length===1?String(grades[0]):'';
+ panel.querySelector('[data-note]').value=String(measured.at(-1)?.observaciones||'').slice(0,500);
+ panel.querySelector('[data-print]').onclick=()=>{const selected=[...panel.querySelectorAll('[data-report-row]:checked')].map(el=>measured[Number(el.dataset.reportRow)]);const msg=panel.querySelector('[role=status]');if(!selected.length){msg.textContent='Selecciona al menos una evaluación.';return;}const last=selected.at(-1),first=selected[0];const chosen=[...panel.querySelectorAll('[data-act]:checked')].map(el=>activities[Number(el.dataset.act)]);const grade=panel.querySelector('[data-library-grade]').value;const resources=chosen.map(a=>({a,url:libraryLinks[grade+'|'+a]})).filter(x=>x.url);const qrCards=resources.map(({a,url})=>`<div class="qrCard"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${libraryQR(url)}<span>${esc(a)}</span></a></div>`).join('');const val=k=>esc(panel.querySelector(k).value.trim()||'Por definir con el docente.');const school=esc(m.establecimientos?.nombre||'Establecimiento');const header=(n)=>`<header><b>${identityLogo()}Lectovía</b><span>${school}</span><small>Cada lectura, un paso adelante.</small></header><p class="demo">DOCUMENTO DE PRUEBA · DATOS FICTICIOS</p>`;const win=window.open('','_blank');if(!win){msg.textContent='Permite ventanas emergentes para generar el informe.';return;}win.opener=null;win.document.write(`<!doctype html><html lang="es"><meta charset="utf-8"><title>Informe Lectovía</title><style>@page{size:A4;margin:16mm}*{box-sizing:border-box}body{font:11pt system-ui;color:#17365d;margin:0}header{border-bottom:2px solid #168c92;padding-bottom:8px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}header b{font-size:22pt}header small{width:100%}h1{font-size:18pt;margin:12px 0}h2,h3{font-size:12pt;margin:10px 0 5px}p{margin:6px 0;overflow-wrap:anywhere;white-space:pre-wrap}.demo{font-size:9pt;color:#7c3030}.page{position:relative;break-after:page;page-break-after:always}.page:last-of-type{break-after:auto;page-break-after:auto}footer{border-top:1px solid #ccc;margin-top:8px;padding-top:5px;font-size:9pt}.metrics,.charts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metrics div{border:1px solid #cbd5df;padding:8px}.metrics b{display:block;font-size:16pt}.charts{grid-template-columns:1fr 1fr}.histChart svg{width:100%;height:auto}table{width:100%;border-collapse:collapse;font-size:9pt}td,th{padding:4px;border-bottom:1px solid #ddd;text-align:left}section.note{border:1px solid #dbe4ec;padding:9px;margin:10px 0}li{margin:4px 0}.qrGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}.qrCard{text-align:center;break-inside:avoid;font-size:8pt}.qrCard svg{display:block;width:26mm;height:26mm;margin:auto}.qrCard a{color:inherit;text-decoration:none}.qrCard span{display:block}.page.family{font-size:10pt}.family section.note{padding:5px;margin:5px 0}.family h2{margin:4px 0}.family p{margin:4px 0}button{padding:12px;margin:12px}@media print{button{display:none}}@media screen{body{max-width:178mm;margin:auto;padding:12px}}.dashTableWrap{overflow-x:auto;max-width:100%;margin:12px 0}.dashTable{border-collapse:collapse;width:100%;min-width:620px;font-size:.9rem}.dashTable th,.dashTable td{padding:10px;border-bottom:1px solid #dbe4ec;text-align:right;white-space:nowrap}.dashTable th:first-child{text-align:left}.dashTable thead th{background:#17345b;color:white}.dashTable tbody tr:nth-child(even){background:rgba(0,140,149,.05)}</style><button onclick="window.print()">Imprimir / guardar PDF</button><div class="page">${header(1)}<h1>Informe de dominio lector</h1><p><b>Estudiante:</b> ${esc(st?.nombre||'—')}<br><b>Código:</b> ${esc(st?.codigo||'—')} · <b>Curso actual:</b> ${esc(courseNames.join(', ')||'—')}<br><b>Fecha del informe:</b> ${esc(new Date().toLocaleDateString('es-CL'))}</p><h2>Última evaluación seleccionada</h2><p>${esc(date(last.fecha))} · ${esc(last.texto_lectura||'—')}</p><div class="metrics"><div><b>${fmt(last.pcpm)}</b>PCPM</div><div><b>${fmt(last.precision_lectora)} %</b>Precisión</div><div><b>${esc(last.calidad_lectora||'—')}</b>Calidad</div></div><p>${fmt(last.palabras_leidas)} palabras · ${fmt(last.errores)} errores · ${fmt(last.duracion_segundos)} s</p><div class="charts">${chart(selected,'pcpm','Velocidad (PCPM)')}${chart(selected,'precision_lectora','Precisión (%)',100)}</div><p>Variación primera a última: ${fmt(Number(last.pcpm)-Number(first.pcpm))} PCPM · ${fmt(Number(last.precision_lectora)-Number(first.precision_lectora))} puntos porcentuales.</p><h2>Historial seleccionado (${Math.min(8,selected.length)} de ${selected.length})</h2><table><thead><tr><th>Fecha</th><th>PCPM</th><th>Precisión</th><th>Calidad</th></tr></thead><tbody>${selected.slice(-8).map(r=>`<tr><td>${esc(date(r.fecha))}</td><td>${fmt(r.pcpm)}</td><td>${fmt(r.precision_lectora)} %</td><td>${esc(r.calidad_lectora||'—')}</td></tr>`).join('')}</tbody></table><p style="font-size:9pt">PCPM: palabras correctas por minuto. Precisión: porcentaje de palabras leídas correctamente. Calidad: categoría asignada por el docente. Las mediciones breves pueden alterar la velocidad.</p><footer>Lectovía · 1 / 2</footer></div><div class="page family">${header(2)}<h1>Orientaciones y apoyo familiar</h1><p><b>Estudiante:</b> ${esc(st?.nombre||'—')}</p><section class="note"><h2>Observación docente</h2><p>${val('[data-note]')}</p></section><section class="note"><h2>Meta de aprendizaje</h2><p>${val('[data-goal]')}</p></section><section class="note"><h2>Actividades sugeridas</h2>${chosen.length?`<ul>${chosen.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:'<p>Por definir con el docente.</p>'}</section><section class="note"><h2>Orientaciones para el hogar</h2><p>${val('[data-home]')}</p></section>${resources.length?`<h2>Biblioteca pedagógica · ${grade}° básico</h2><p>Escanea el código o abre el enlace del material seleccionado.</p><div class="qrGrid">${qrCards}</div>`:chosen.length?'<p>Sin recursos QR vinculados para esta selección.</p>':''}<p>Las orientaciones son seleccionadas por el docente. Este informe no establece diagnósticos ni niveles normativos.</p>${identityStamps()}<footer>Lectovía · 2 / 2</footer></div></html>`);win.document.close();msg.textContent='Informe abierto. Utiliza Imprimir / guardar PDF.';};return panel;
+ }
+ async function load(){const run=++serial;clear();out.replaceChildren();const student=sel.value;if(!student){status.textContent='No hay estudiantes visibles.';return;}status.textContent='Consultando Supabase…';const valid=()=>ticket===generation&&run===serial;
+ try{let rows=[];for(let offset=0;;offset+=500){const {data,error}=await client.from('evaluaciones').select('id,fecha,curso_id,texto_lectura,duracion_segundos,palabras_leidas,errores,pcpm,precision_lectora,calidad_lectora,observaciones,grabaciones(id,ruta_archivo,formato)').eq('establecimiento_id',m.establecimiento_id).eq('estudiante_id',student).order('fecha').order('id').range(offset,offset+499);if(!valid())return;if(error)throw error;rows.push(...data);if(data.length<500)break;}
+ status.textContent=rows.length+' evaluaciones visibles · datos ficticios';const st=students.find(x=>x.id===student);const courseNames=enrollments.filter(x=>x.estudiante_id===student&&x.activo&&!x.fecha_retiro).map(x=>courses.find(c=>c.id===x.curso_id)).filter(Boolean).map(c=>`${c.nivel}° ${c.letra} · ${c.anio}`);const profile=`<div class="profileHead"><h3>${esc(st?.nombre||'Estudiante')}</h3><p>Código: ${esc(st?.codigo||'—')}</p><p>Curso: ${esc(courseNames.join(', ')||'Sin matrícula activa visible')}</p><p>Evaluaciones registradas: ${rows.length}</p></div>`;if(!rows.length){out.innerHTML=profile+'<p>Aún no hay evaluaciones visibles para este estudiante.</p>';return;}
+ const measured=rows.filter(r=>num(r.pcpm)&&num(r.precision_lectora));const first=measured[0],last=measured.at(-1);const delta=(a,b)=>num(a)&&num(b)?(Number(b)-Number(a)>0?'+':'')+fmt(Number(b)-Number(a)):'—';
+ out.innerHTML=`${profile}<p class="notice">Resultados de prueba, no interpretación pedagógica. Las lecturas breves pueden producir velocidades extremas. Las pruebas técnicas sin métricas se excluyen de los gráficos.</p>${last?`<div class="stats"><article><strong>${fmt(last.pcpm)}</strong>Último PCPM</article><article><strong>${fmt(last.precision_lectora)} %</strong>Última precisión</article><article><strong>${esc(last.calidad_lectora||'—')}</strong>Última calidad</article></div><p>Primera a última: ${delta(first.pcpm,last.pcpm)} PCPM · ${delta(first.precision_lectora,last.precision_lectora)} puntos porcentuales.</p><div class="profileCharts">${chart(measured,'pcpm','Velocidad lectora (PCPM)')}${chart(measured,'precision_lectora','Precisión (%)',100)}</div>`:''}<h3>Evaluaciones anteriores</h3>${rows.slice().reverse().map(r=>`<article class="histEntry"><b>${esc(r.texto_lectura||'Sin texto')}</b><div>${esc(date(r.fecha))} · ${fmt(r.duracion_segundos)} s</div><div>${fmt(r.pcpm)} PCPM · ${fmt(r.precision_lectora)} % · ${esc(r.calidad_lectora||'Sin categoría')}</div><div>${fmt(r.palabras_leidas)} palabras · ${fmt(r.errores)} errores</div><p>${esc(r.observaciones||'')}</p>${(r.grabaciones||[]).map(g=>`<div class="histAudio"><button type="button" data-audio="${esc(g.id)}">Escuchar grabación</button><div role="status"></div><audio controls preload="none" hidden></audio></div>`).join('')||'<small>Sin audio registrado</small>'}</article>`).join('')}`;
+ if(reportOnly){out.innerHTML=profile;if(measured.length)out.append(reportPanel(st,courseNames,rows,measured));else out.insertAdjacentHTML('beforeend','<p>No hay evaluaciones con métricas para generar un informe.</p>');return;}
+ let playSerial=0;out.querySelectorAll('[data-audio]').forEach(btn=>btn.onclick=async()=>{const play=++playSerial;clear();const panel=btn.closest('.histAudio'),player=panel.querySelector('audio'),msg=panel.querySelector('[role=status]');activeAudio=panel;btn.disabled=true;player.hidden=true;msg.textContent='Recuperando audio…';const g=rows.flatMap(r=>r.grabaciones||[]).find(g=>g.id===btn.dataset.audio);try{const {data,error}=await client.storage.from('grabaciones-lectura').download(g.ruta_archivo);if(!valid()||play!==playSerial)return;if(error)throw error;audioUrl=URL.createObjectURL(data);player.src=audioUrl;player.hidden=false;msg.textContent='Audio recuperado. Presiona reproducir.';btn.disabled=false;}catch(e){if(valid()&&play===playSerial){msg.textContent='No se pudo recuperar el audio: '+e.message;btn.disabled=false;}}});
+ }catch(e){if(valid())status.textContent='Error al consultar historial: '+e.message;}}
+ rosterPicker(sel,rosterItems(students,enrollments),courses,load);sel.onchange=load;q((reportOnly?'report':'hist')+'Refresh').onclick=load;load();
+}
+
+
+function setupCourseReports(m,courses,students,enrollments,ticket){
+ const root=$('reports'), individual=document.createElement('div');while(root.firstChild)individual.append(root.firstChild);
+ const group=document.createElement('section');group.hidden=true;root.append(individual,group);
+ const tabs=document.createElement('div');tabs.className='mgTabs';tabs.innerHTML='<button type="button" aria-pressed="true">Individual</button><button type="button" aria-pressed="false">Por curso</button>';root.prepend(tabs);
+ const [a,b]=tabs.children;function toggle(v){individual.hidden=v;group.hidden=!v;a.setAttribute('aria-pressed',String(!v));b.setAttribute('aria-pressed',String(v));}a.onclick=()=>toggle(false);b.onclick=()=>toggle(true);
+ group.innerHTML='<h2>Informe por curso</h2><label>Curso y año escolar<select></select></label><button type="button">Consultar resultados</button><p role="status"></p><div></div>';
+ const sel=group.querySelector('select'),button=group.querySelector('button'),status=group.querySelector('p'),out=group.lastElementChild;
+ for(const c of courses)sel.add(new Option(c.nivel+'° '+c.letra+' · '+c.anio,c.id));
+ const fmt=v=>v===null||v===undefined?'—':Number(v).toLocaleString('es-CL',{maximumFractionDigits:1});
+ let serial=0;sel.onchange=()=>{serial++;out.replaceChildren();status.textContent='Consulta el curso seleccionado.';button.disabled=false;};
+ button.disabled=!courses.length;if(!courses.length)status.textContent='No hay cursos autorizados.';
+ button.onclick=async()=>{const run=++serial,c=courses.find(x=>x.id===sel.value);if(!c)return;button.disabled=true;out.replaceChildren();status.textContent='Consultando resultados…';try{
+ let rows=[];for(let offset=0;;offset+=500){const {data,error}=await client.from('evaluaciones').select('id,fecha,estudiante_id,curso_id,duracion_segundos,pcpm,precision_lectora,calidad_lectora').eq('establecimiento_id',m.establecimiento_id).eq('curso_id',c.id).order('id').range(offset,offset+499);if(ticket!==generation||run!==serial)return;if(error)throw error;rows.push(...data);if(data.length<500)break;}
+ const d=dashboardSummary([c],students,enrollments,rows),latest=new Map(d.values.map(x=>[x.estudiante_id,x])),ids=new Set(enrollments.filter(e=>e.curso_id===c.id&&e.activo===true&&!e.fecha_retiro).map(e=>e.estudiante_id));
+ const roster=students.filter(x=>x.activo===true&&ids.has(x.id)).sort((a,b)=>a.codigo.localeCompare(b.codigo,'es',{numeric:true})||a.nombre.localeCompare(b.nombre,'es'));
+ const cats=['No lector','Silábica','Palabra a palabra','Unidades cortas','Fluida'];const other=d.values.filter(x=>!cats.includes(x.calidad_lectora)).length;
+ const heading=esc(m.establecimientos.nombre)+' · '+esc(c.nivel+'° '+c.letra+' · '+c.anio);
+ const body='<header>'+identityLogo()+'<strong>Lectovía</strong></header><h2>'+heading+'</h2><p>Informe de dominio lector · Datos ficticios</p><p>Matrícula: '+d.total+' · Evaluados: '+d.evaluated+' · Pendientes: '+d.pending+' · Cobertura: '+fmt(d.coverage)+' %</p><p>PCPM promedio: '+fmt(d.pcpm)+' · Precisión promedio: '+fmt(d.precision)+' %</p><p>'+cats.map(k=>esc(k)+': '+d.values.filter(x=>x.calidad_lectora===k).length).join(' · ')+(other?' · Otra: '+other:'')+'</p><table><thead><tr><th>Código</th><th>Estudiante</th><th>PCPM</th><th>Precisión</th><th>Calidad / estado</th></tr></thead><tbody>'+roster.map(st=>{const v=latest.get(st.id);return '<tr><td>'+esc(st.codigo)+'</td><td>'+esc(st.nombre)+'</td><td>'+fmt(v?.pcpm)+'</td><td>'+(v?.precision_lectora==null?'—':fmt(v.precision_lectora)+' %')+'</td><td>'+esc(v?.calidad_lectora||'Pendiente')+'</td></tr>';}).join('')+'</tbody></table><p>Última evaluación con métricas por estudiante en el curso. Sin umbrales normativos. Las pruebas breves pueden generar velocidades extremas.</p>';
+ out.innerHTML='<div class="stats">'+[[d.total,'Matriculados'],[d.evaluated,'Evaluados'],[d.pending,'Pendientes'],[fmt(d.coverage)+' %','Cobertura'],[fmt(d.pcpm),'PCPM promedio'],[fmt(d.precision)+' %','Precisión promedio']].map(([v,l])=>'<article><strong>'+v+'</strong>'+l+'</article>').join('')+'</div><div class="tableWrap courseReportTable">'+body+'</div>';const print=document.createElement('button');print.textContent='Imprimir / guardar PDF';out.prepend(print);print.onclick=()=>{if(ticket!==generation||run!==serial)return;const w=window.open('','_blank');if(!w){status.textContent='Permite ventanas emergentes para imprimir.';return;}w.document.write('<!doctype html><html lang="es"><meta charset="utf-8"><title>Lectovía — Informe de curso</title><style>@page{size:A4;margin:15mm}body{font:12px Arial;color:#173957}table{width:100%;border-collapse:collapse}thead{display:table-header-group}tr{break-inside:avoid}th,td{padding:6px;border-bottom:1px solid #ccd5df;text-align:left}th{background:#edf3f7}.dashTableWrap{overflow-x:auto;max-width:100%;margin:12px 0}.dashTable{border-collapse:collapse;width:100%;min-width:620px;font-size:.9rem}.dashTable th,.dashTable td{padding:10px;border-bottom:1px solid #dbe4ec;text-align:right;white-space:nowrap}.dashTable th:first-child{text-align:left}.dashTable thead th{background:#17345b;color:white}.dashTable tbody tr:nth-child(even){background:rgba(0,140,149,.05)}</style><body>'+body+'</body></html>');w.document.close();w.opener=null;w.focus();w.print();};status.textContent='Resultados actualizados.';
+ }catch(e){if(ticket===generation&&run===serial)status.textContent='No se pudo consultar: '+e.message;}finally{if(ticket===generation&&run===serial)button.disabled=false;}};
+}
+
+
+let identityKey='';
+function identityRead(){try{return JSON.parse(localStorage.getItem(identityKey)||'{}')||{};}catch{return {};}}
+function identityImage(v){return typeof v==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v)?v:'';}
+function identityLogo(){const v=identityImage(identityRead().logo);return v?'<img alt="Insignia institucional" style="max-width:18mm;max-height:18mm;object-fit:contain;vertical-align:middle;margin-right:8px" src="'+v+'">':'';}
+function identityStamps(){const d=identityRead();const imgs=[d.stamp1,d.stamp2,d.stamp3].map(identityImage).filter(Boolean);return imgs.length?'<div style="display:flex;justify-content:center;gap:12px;break-inside:avoid;margin:8px 0">'+imgs.map(v=>'<img alt="Timbre institucional" style="max-width:28mm;max-height:22mm;object-fit:contain" src="'+v+'">').join('')+'</div>':'';}
+function setupIdentity(user,m,ticket){
+ identityKey='lectovia-identity-v1:'+user.id+':'+m.establecimiento_id;
+ const root=$('identity');root.innerHTML='<h2>Identidad institucional</h2><p>'+esc(m.establecimientos.nombre)+'</p><p class="notice">Configuración de prueba guardada únicamente en este navegador y cuenta. No se sincroniza entre dispositivos. Usa imágenes institucionales autorizadas, no firmas personales.</p>';
+ if(!['administrador','coordinador'].includes(m.rol)){root.insertAdjacentHTML('beforeend','<p>Configuración reservada a administración y coordinación.</p>');return;}
+ const key=identityKey;
+ const demo=document.createElement('button');demo.textContent='Cargar tres timbres ficticios de prueba';root.append(demo);demo.onclick=()=>{try{const d=identityRead();for(const [i,lines] of [['1',['VICERRECTORÍA','ACADÉMICA']],['2',['COORDINACIÓN','PRIMER CICLO']],['3',['EDUCACIÓN','DIFERENCIAL']]]){const c=document.createElement('canvas');c.width=c.height=360;const x=c.getContext('2d');x.strokeStyle=x.fillStyle='#244c83';x.lineWidth=5;for(const rad of [165,151]){x.beginPath();x.arc(180,180,rad,0,Math.PI*2);x.stroke();}x.textAlign='center';x.font='bold 22px sans-serif';x.fillText('LECTOVÍA · DEMO',180,108);x.font='bold 24px sans-serif';lines.forEach((l,j)=>x.fillText(l,180,160+j*32));x.font='bold 21px sans-serif';x.fillText('MUESTRA SIN VALIDEZ',180,250);d['stamp'+i]=c.toDataURL('image/png');}localStorage.setItem(key,JSON.stringify(d));setupIdentity(user,m,ticket);}catch(e){alert('No se pudieron guardar las muestras: '+e.message);}};
+
+ for(const [field,label] of [['logo','Insignia'],['stamp1','Timbre 1'],['stamp2','Timbre 2'],['stamp3','Timbre 3']]){
+ const card=document.createElement('article');card.innerHTML='<h3>'+label+'</h3><img alt="Vista previa" style="max-width:120px;max-height:100px;object-fit:contain" hidden><label>Seleccionar imagen PNG, JPG o WebP<input type="file" accept="image/png,image/jpeg,image/webp"></label><button type="button">Quitar imagen</button><p role="status"></p>';root.append(card);
+ const img=card.querySelector('img'),input=card.querySelector('input'),msg=card.querySelector('p');let serial=0;const draw=()=>{const v=identityImage(identityRead()[field]);img.hidden=!v;if(v)img.src=v;else img.removeAttribute('src');};draw();
+ const save=v=>{if(ticket!==generation||identityKey!==key)return;try{const d=identityRead();if(v)d[field]=v;else delete d[field];localStorage.setItem(key,JSON.stringify(d));draw();msg.textContent='Configuración guardada en este dispositivo.';}catch(e){msg.textContent='No se pudo guardar: '+e.message;}};
+ input.onchange=()=>{const run=++serial,f=input.files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>2*1024*1024){msg.textContent='Selecciona una imagen válida de hasta 2 MB.';return;}const reader=new FileReader();reader.onload=()=>{if(run!==serial||ticket!==generation)return;const im=new Image();im.onload=()=>{if(run!==serial||ticket!==generation)return;const scale=Math.min(1,480/Math.max(im.width,im.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(im.width*scale));canvas.height=Math.max(1,Math.round(im.height*scale));canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);save(canvas.toDataURL('image/png'));};im.onerror=()=>msg.textContent='Imagen no válida.';im.src=reader.result;};reader.onerror=()=>msg.textContent='No se pudo leer la imagen.';reader.readAsDataURL(f);};card.querySelector('button').onclick=()=>{serial++;input.value='';save('');};
+ }
+}
+
+async function show(){const ticket=++generation;const {data:{user},error}=await client.auth.getUser();if(ticket!==generation)return;if(error||!user)throw Error(error?.message||'Sesión no válida');const {data,error:err}=await client.from('usuarios_establecimientos').select('establecimiento_id,rol,establecimientos(id,nombre,activo)').eq('usuario_id',user.id);if(ticket!==generation)return;if(err)throw err;memberships=(data||[]).filter(m=>m.establecimientos?.activo===true&&['administrador','coordinador','docente'].includes(m.rol));if(!memberships.length)throw Error('No se encontró un establecimiento activo visible para esta cuenta. Revisar permisos de lectura.');const sel=$('schoolChoice');sel.replaceChildren();for(const m of memberships){const o=document.createElement('option');o.value=m.establecimiento_id;o.textContent=m.establecimientos.nombre;sel.append(o)}sel.hidden=memberships.length<2;sel.onchange=()=>render(user,memberships.find(m=>m.establecimiento_id===sel.value));render(user,memberships[0]);$('status').textContent='';}
+try{const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');client=createClient('https://ipjqtofzyvhccjkglsuc.supabase.co','sb_publishable_HqJp24rQLnZZPRqwgbAOeg_ZIYsYk7A',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'lectovia-auth-0146'}});client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT')lock();});$('form').onsubmit=async e=>{e.preventDefault();$('submit').disabled=true;try{const {error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('pw').value});if(error)throw error;await show();}catch(e){lock();$('status').textContent='No se pudo ingresar: '+e.message;}finally{$('pw').value='';$('submit').disabled=false;}};$('logout').onclick=async()=>{lock();$('submit').disabled=true;try{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;$('status').textContent='Sesión cerrada.';}catch(e){$('status').textContent='Interfaz cerrada. No se confirmó el cierre de sesión: '+e.message;}finally{$('submit').disabled=false;}};try{const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session)await show();else $('status').textContent='';}catch(e){lock();$('status').textContent='No se pudo recuperar el acceso: '+e.message;}$('submit').disabled=false;}catch(e){$('status').textContent='No se pudo cargar la conexión: '+e.message;}
+</script></html>
