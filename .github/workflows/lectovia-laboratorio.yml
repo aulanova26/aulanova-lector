@@ -20,5 +20,7 @@ jobs:
           node desarrollo-1.0/administracion.test.mjs
           node desarrollo-1.0/panel-dominio.test.mjs
           node desarrollo-1.0/institucion-dominio.test.mjs
+          node desarrollo-1.0/evaluador-dominio.test.mjs
+          node desarrollo-1.0/evaluador-interfaz.test.mjs
       - name: PostgreSQL 17 aislado, datos ficticios
         run: bash desarrollo-1.0/ejecutar-laboratorio.sh
