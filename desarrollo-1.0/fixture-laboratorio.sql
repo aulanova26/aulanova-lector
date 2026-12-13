@@ -24,16 +24,16 @@ CREATE TABLE public.evaluaciones(id uuid PRIMARY KEY, establecimiento_id uuid NO
  FOREIGN KEY(estudiante_id,establecimiento_id) REFERENCES public.estudiantes(id,establecimiento_id),
  FOREIGN KEY(curso_id,establecimiento_id) REFERENCES public.cursos(id,establecimiento_id));
 -- Simulan la lógica de pertenencia observada; no prueban las funciones desplegadas.
-CREATE FUNCTION privado.rol_establecimiento(p_est uuid) RETURNS text
+CREATE FUNCTION privado.rol_establecimiento(p_establecimiento uuid) RETURNS text
  LANGUAGE sql STABLE SECURITY DEFINER SET search_path='' AS $$
  SELECT ue.rol FROM public.usuarios_establecimientos ue JOIN public.establecimientos e ON e.id=ue.establecimiento_id
- WHERE ue.usuario_id=auth.uid() AND ue.establecimiento_id=p_est AND e.activo IS TRUE $$;
-CREATE FUNCTION privado.puede_acceder_curso(p_est uuid,p_curso uuid) RETURNS boolean
+ WHERE ue.usuario_id=auth.uid() AND ue.establecimiento_id=p_establecimiento AND e.activo IS TRUE $$;
+CREATE FUNCTION privado.puede_acceder_curso(p_establecimiento uuid,p_curso uuid) RETURNS boolean
  LANGUAGE sql STABLE SECURITY DEFINER SET search_path='' AS $$
- SELECT EXISTS(SELECT 1 FROM public.cursos c WHERE c.id=p_curso AND c.establecimiento_id=p_est AND
- (privado.rol_establecimiento(p_est) IN ('administrador','coordinador') OR
- (privado.rol_establecimiento(p_est)='docente' AND EXISTS(SELECT 1 FROM public.docentes_cursos d
- WHERE d.usuario_id=auth.uid() AND d.establecimiento_id=p_est AND d.curso_id=p_curso)))) $$;
+ SELECT EXISTS(SELECT 1 FROM public.cursos c WHERE c.id=p_curso AND c.establecimiento_id=p_establecimiento AND
+ (privado.rol_establecimiento(p_establecimiento) IN ('administrador','coordinador') OR
+ (privado.rol_establecimiento(p_establecimiento)='docente' AND EXISTS(SELECT 1 FROM public.docentes_cursos d
+ WHERE d.usuario_id=auth.uid() AND d.establecimiento_id=p_establecimiento AND d.curso_id=p_curso)))) $$;
 GRANT USAGE ON SCHEMA public,privado,auth TO authenticated;
 REVOKE ALL ON FUNCTION privado.rol_establecimiento(uuid),privado.puede_acceder_curso(uuid,uuid) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION privado.rol_establecimiento(uuid),privado.puede_acceder_curso(uuid,uuid) TO authenticated;
