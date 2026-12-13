@@ -1,0 +1,8 @@
+# Administración general — propuesta B
+Tres tablas propuestas: licencias, identidad y auditoría. Se mantienen los registros anteriores. Un colegio tiene una licencia activa a la vez; fechas inclusivas; cupos cuentan estudiantes únicos con matrícula vigente, no número de evaluaciones. Tarifa CLP por estudiante por vigencia contractual; precio fundador y normal son parámetros, no tarifas obligatorias. Sin facturación ni cobro automático. Las fechas, cupos y transiciones son reglas de diseño pendientes de aceptación.
+
+El administrador de Lectovía podrá gestionar establecimientos y licencias desde un backend con autenticación reforzada, permisos explícitos y registro de operaciones. No otorgar acceso a expedientes escolares por defecto. El administrador institucional solo lee la licencia de su colegio; los miembros leen identidad institucional. El registro de auditoría no se publica al navegador. Sin privilegios nuevos de escritura para usuarios autenticados.
+
+No se implementa todavía control de cupos transaccional ni bloqueo de acceso por licencia. El módulo JS es cálculo y validación de dominio, no autorización. El backend deberá evitar altas simultáneas por encima del límite, manejar renovaciones atómicamente y permitir lectura/exportación de datos de acuerdo con contrato y obligaciones legales. Definir política de suspensión sin destruir datos. Logo en bucket privado separado, pendiente de crear. No usar URLs públicas para expedientes. Falta autorización de administradores globales, endpoints, revocación, retención y pruebas RLS.
+
+Prueba reproducible: node desarrollo-1.0/administracion.test.mjs. Propuesta SQL B pendiente de ejecutar en PostgreSQL local; no aplicar remotamente.
