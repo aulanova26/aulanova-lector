@@ -1,0 +1,14 @@
+# Administración institucional delegada — 1.0
+Propuesta funcional. Un administrador central habilita el primer administrador institucional; el colegio invita coordinadores, docentes y evaluadores. El administrador puede delegar gestión de docentes/evaluadores en coordinadores concretos y revocarla. Los coordinadores delegados no pueden promover usuarios, crear administradores, gestionar otros coordinadores ni modificar su propia delegación. Un evaluador puede pertenecer al equipo PIE/diferencial, ser psicopedagogo u otro profesional autorizado. Tiene cursos asignados, acceso de evaluación y permiso explícito de informes; docente tiene informes de cursos asignados. El alcance por estudiante individual queda pendiente. La coordinación tiene alcance institucional; la delegación se refiere a gestión de cuentas, no a contratación.
+
+## Flujo de producción pendiente
+1. Administrador/coordinador delegado autenticado, MFA para gestión; backend comprueba membresía activa y rol actual, colegio activo, permiso de delegación, destinatario, rol y pertenencia de todos los cursos. Nunca confiar en rol o colegio enviados por el navegador.
+2. Crear invitación de un solo uso, con caducidad y estado pendiente; email verificado y vínculo explícito a colegio. Invitaciones de nuevas cuentas pueden usar Auth Admin inviteUserByEmail exclusivamente desde backend. Para una cuenta existente, enviar invitación de membresía separada; no revelar pertenencia a otros colegios.
+3. Aceptación por destinatario autenticado y verificado; activar membresía y asignaciones de manera atómica e idempotente. No permitir acceso antes de aceptación. No enviar claves compartidas. No copiar claves service_role al cliente. Registrar operaciones, limitar frecuencia y tratar fallos de correo.
+4. Revocación por colegio, no borrado de cuenta global ni de evaluaciones. Comprobar membresía activa en cada operación y política de datos/storage; invalidar acceso a recursos sensibles y sesiones cuando proceda.
+5. Migrar el CHECK actual de roles y las funciones privadas; introducir estado y delegación por membresía, invitaciones privadas, permiso de informes y asignaciones de evaluadores. Revisar políticas de tablas, Storage, exportación y RPC; no aplicar a proyecto remoto sin pruebas. Mantener bloqueo de autoescalada y de acceso cruzado.
+
+Referencias: https://supabase.com/docs/reference/javascript/auth-admin-inviteuserbyemail y https://supabase.com/docs/guides/auth/auth-mfa
+
+## Prototipo
+Datos ficticios en memoria, correos @example.invalid, sin red, envío ni autenticación. El cambio de actor y la aceptación simulada son controles exclusivos de laboratorio. No representan operaciones autorizadas reales. Ejecutar node desarrollo-1.0/institucion-dominio.test.mjs. La lógica de dominio no reemplaza políticas ni pruebas de backend. El alcance de descarga de datos de evaluaciones e informes debe definirse antes de producción.
