@@ -1,0 +1,24 @@
+name: Lectovia 1.0 - laboratorio PostgreSQL
+on:
+  push:
+    branches: ['develop/lectovia-1.0']
+    paths: ['desarrollo-1.0/**', '.github/workflows/lectovia-laboratorio.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Pruebas de dominio
+        run: |
+          node desarrollo-1.0/evaluacion.test.mjs
+          node desarrollo-1.0/administracion.test.mjs
+          node desarrollo-1.0/panel-dominio.test.mjs
+          node desarrollo-1.0/institucion-dominio.test.mjs
+      - name: PostgreSQL 17 aislado, datos ficticios
+        run: bash desarrollo-1.0/ejecutar-laboratorio.sh
