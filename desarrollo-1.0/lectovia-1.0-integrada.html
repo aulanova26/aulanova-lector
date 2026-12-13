@@ -1,0 +1,297 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lectovía 1.0 · Aplicación integrada</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f7fa;color:#183349;font:15px system-ui,sans-serif}header{background:#0b3d6e;color:white;padding:24px max(18px,calc((100vw - 1050px)/2))}h1{margin:0;font-size:25px}header p{margin:5px 0 0}main{max-width:1050px;margin:auto;padding:18px}.notice{border-left:4px solid #00a7b5;background:#e5f7f8;padding:14px;border-radius:6px;line-height:1.5}.panel{background:white;border:1px solid #dce5ee;border-radius:12px;padding:18px;margin:14px 0}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 5px}p{margin:8px 0}label{display:block;margin:10px 0;font-weight:600}input:not([type=checkbox]),select{display:block;width:100%;padding:10px;border:1px solid #b8c9d6;border-radius:7px;margin-top:4px;font:inherit;background:white;color:#183349}input[type=checkbox]{width:18px;height:18px;margin-right:7px;vertical-align:middle;accent-color:#0b3d6e}button{padding:10px 14px;border-radius:7px;border:1px solid #0b3d6e;background:#0b3d6e;color:white;font:inherit;cursor:pointer;min-height:42px}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #00a7b5;outline-offset:2px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.user{padding:13px 0;border-bottom:1px solid #dce5ee;overflow-wrap:anywhere}.user small{color:#557083}.user details{margin:12px 0}.ok{color:#216329}.error{background:#fff0f0;color:#a12525;padding:10px;border-radius:6px}#status{min-height:24px}fieldset{border:1px solid #dce5ee;border-radius:6px;margin:12px 0}footer{font-size:12px;color:#557083;padding:16px 0}[hidden]{display:none!important}@media(max-width:700px){.grid{grid-template-columns:1fr}main{padding:12px}.panel{padding:14px}}
+
+*{box-sizing:border-box}body{margin:0;background:#f3f7fa;color:#183349;font:15px system-ui,sans-serif}header{background:#0b3d6e;color:white;padding:22px max(16px,calc((100vw - 1120px)/2))}h1{font-size:26px;margin:0}header p{margin:4px 0 0}main{max-width:1120px;margin:auto;padding:18px}.notice{background:#e5f7f8;border-left:4px solid #00a7b5;padding:14px;border-radius:6px;line-height:1.5}.panel{background:white;border:1px solid #dce5ee;border-radius:12px;padding:18px;margin:14px 0}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:10px 0}label{display:block;font-weight:600;font-size:13px;margin-bottom:10px}select,textarea{width:100%;display:block;font:inherit;background:white;color:#183349;border:1px solid #b8c9d6;border-radius:7px;padding:10px;margin-top:5px}textarea{min-height:80px;resize:vertical}button{min-height:40px;background:#0b3d6e;color:white;border:1px solid #0b3d6e;border-radius:7px;padding:9px 13px;font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.55;cursor:default}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #00a7b5;outline-offset:2px}.secondary{background:white;color:#0b3d6e}button[aria-pressed=true]{background:#00a7b5;color:#07354a;border-color:#007d88}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}.metric{background:#f0f6fa;padding:12px;border-radius:7px}.metric small{display:block;color:#526a7b}.metric strong{display:block;font-size:22px;color:#0b3d6e;overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.words{display:flex;flex-wrap:wrap;gap:6px;line-height:1.7;margin-top:12px}.word{font-size:17px;font-weight:400;min-height:37px;background:#fff;color:#183349;border:1px solid #c7d7e2;padding:5px 9px}.word:disabled{opacity:1}.word.marked{background:#fbe0e0;color:#9c2222;border-color:#c74545;text-decoration:underline}.word.last{outline:3px solid #008a96;outline-offset:1px}.phase{color:#526a7b}.ok{color:#216329}.error{color:#a12525;background:#fff0f0;padding:10px;border-radius:6px}.historyItem{border-bottom:1px solid #dce5ee;padding:10px 0}.historyItem p{margin:5px 0}.historyItem small{color:#526a7b}.report:not(:empty){border:1px solid #dce5ee;padding:16px;margin-top:12px;border-radius:6px}footer{color:#526a7b;font-size:12px;padding:16px 0}@media(max-width:660px){main{padding:12px}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:14px}.word{font-size:16px}}@media print{body{background:white}header,main>*:not(#histPanel),#histPanel>*:not(#report),#report button{display:none!important}#histPanel,#report{border:none!important;margin:0!important;padding:0!important}}
+
+#identity{max-width:650px}#nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#shellStatus{min-height:25px}#sessionLabel{font-weight:650}#workspace .panel:first-child{margin-top:0}#createSchool button{align-self:end}#workspace input:not([type=checkbox]),#workspace select{width:100%}@media print{header,main>*:not(#workspace),#workspace>*:not(#histPanel),#histPanel>*:not(#report),#report button{display:none!important}#workspace,#histPanel,#report{display:block!important;border:0;padding:0;margin:0}}</style></head><body><header><h1>Lectovía 1.0</h1><p>Cada lectura, un paso adelante.</p></header><main><div class="notice"><strong>Laboratorio integrado · Exclusivamente datos ficticios.</strong> El selector simula identidades; no hay autenticación real ni conexión a Supabase. Los cambios se conservan al navegar dentro de esta página y se pierden al recargar. Sin grabaciones ni envíos de correos.</div><section class="panel" id="sessionPanel"><label>Seleccionar identidad de prueba<select id="identity"></select></label><p id="sessionLabel"></p><div class="actions"><button id="logout" type="button">Cerrar sesión ficticia</button><button id="resetAll" type="button" class="secondary">Reiniciar laboratorio</button></div></section><nav id="nav" aria-label="Áreas autorizadas"></nav><p id="shellStatus" role="status" aria-live="polite"></p><div id="workspace"></div><footer>Lectovía · Versión de desarrollo, no apta para datos reales.</footer></main><template id="centralTemplate"><section class="panel"><h2>Administración general</h2><p id="centralMetrics"></p><label>Establecimiento<select id="schoolSelect"></select></label><p id="centralDetails"></p><div id="centralActions" class="actions"></div><h3>Responsable institucional</h3><div id="responsibleStatus"></div><form id="responsibleForm"><label>Nombre ficticio<input name="nombre" maxlength="100" required></label><label>Correo de prueba<input name="email" type="email" placeholder="responsable@example.invalid" required></label><button>Invitar responsable</button></form></section><section class="panel"><h2>Nuevo colegio ficticio</h2><form id="createSchool" class="grid"><label>Nombre<input name="nombre" maxlength="100" required></label><label>Comuna<input name="comuna" maxlength="100" required></label><label>Cupos<input name="cupos" type="number" min="1" step="1" value="640" required></label><label>Tarifa CLP<input name="tarifa" type="number" min="0" step="1" value="2500" required></label><label>Inicio<input name="inicio" type="date" value="2027-03-01" required></label><label>Fin<input name="fin" type="date" value="2027-12-31" required></label><button>Crear colegio y licencia en borrador</button></form><small>Los nuevos establecimientos quedan sin cursos hasta incorporar matrícula y cursos en una futura etapa.</small></section></template><template id="institutionTemplate"><section class="panel"><label hidden>Perfil<select id="actor"></select></label><h2 id="heading"></h2><p id="profile"></p><button id="reset" type="button" hidden>Reiniciar</button></section><p id="status" role="status" aria-live="polite"></p><section class="panel"><h2>Cursos autorizados</h2><ul id="courses"></ul><small>Esta vista muestra el alcance de evaluación e informes; no contiene fichas de estudiantes.</small></section><div id="management" hidden><div class="grid"><section class="panel"><h2>Invitar profesionales</h2><p id="readonly" hidden>La gestión de usuarios no está delegada a este perfil.</p><form id="invite"><label>Nombre ficticio<input id="name" maxlength="100" required></label><label>Correo de prueba<input id="email" type="email" placeholder="profesional@example.invalid" required></label><label>Perfil<select id="role"></select></label><fieldset id="courseFields"><legend>Cursos asignados</legend><div id="inviteCourses"></div></fieldset><label id="reportField"><input id="reports" type="checkbox">Autorizar informes de cursos asignados</label><button>Crear invitación simulada</button></form></section><section class="panel"><h2>Equipo del establecimiento</h2><div id="users"></div></section></div><section class="panel"><h2>Registro de operaciones</h2><ol id="events"></ol></section></div></template><template id="evaluationTemplate"><section class="panel"><h2>Preparar evaluación</h2><div class="grid"><label hidden>Perfil<select id="actor"></select></label><label>Curso autorizado<select id="course"></select></label><label>Estudiante<select id="student"></select></label><label>Período<select id="period"><option value="marzo">Marzo</option><option value="julio">Julio</option><option value="noviembre">Noviembre</option><option value="adicional">Adicional</option></select></label></div></section><section class="panel"><h2 id="title"></h2><p id="phase" class="phase"></p><div class="metrics"><div class="metric"><small>Tiempo</small><strong id="clock"></strong></div><div class="metric"><small>Palabras</small><strong id="wordCount"></strong></div><div class="metric"><small>Errores</small><strong id="errorCount"></strong></div><div class="metric"><small>PCPM</small><strong id="pcpm"></strong></div><div class="metric"><small>Precisión</small><strong id="precision"></strong></div></div><div class="actions"><button id="start" type="button">Iniciar</button><button id="stop" type="button" class="secondary">Detener</button><button id="reset" type="button" class="secondary">Nueva evaluación</button></div><p>Selecciona el modo y pulsa una palabra. Puedes corregir las marcas después de detener. El cronómetro se detiene a los 60 segundos.</p><div class="actions"><button id="modeLast" type="button" class="secondary">Última palabra</button><button id="modeError" type="button" class="secondary">Marcar error</button><button id="noReader" type="button" class="secondary">No lector (0 palabras)</button></div><div id="words" class="words"></div></section><section class="panel"><h2>Calidad lectora y prosodia</h2><label>Calidad lectora<select id="quality"></select></label><div id="prosody" class="grid"></div><label>Observaciones docentes (solo ficticias)<textarea id="notes" maxlength="1000"></textarea></label><button id="save" type="button">Guardar evaluación</button><p id="status" role="status" aria-live="polite"></p></section><section id="histPanel" class="panel"><h2>Historial del estudiante</h2><div id="history"></div><button id="showReport" type="button">Ver informe de prueba</button><p id="reportHint"></p><div id="report" class="report"></div></section></template><script>// Capa de dominio para administración; no sustituye autorización del servidor.
+const fechaValida = s => typeof s==='string' && /^\d{4}-\d{2}-\d{2}$/.test(s)
+  && Number.isFinite(Date.parse(s+'T00:00:00Z'))
+  && new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
+function validarLicencia(l) {
+  if(!l || typeof l!=='object' || typeof l.establecimientoId!=='string' || !l.establecimientoId.trim()
+    || !fechaValida(l.inicio) || !fechaValida(l.fin) || l.fin<l.inicio
+    || !Number.isSafeInteger(l.cupos) || l.cupos<=0
+    || !Number.isSafeInteger(l.tarifaClp) || l.tarifaClp<0
+    || !['borrador','activa','suspendida','cerrada'].includes(l.estado)
+    || !Number.isSafeInteger(l.cupos*l.tarifaClp)) throw new RangeError('Licencia inválida');
+  return {...l};
+}
+function resumenLicencia(licencia, matriculados, hoy) {
+  const l=validarLicencia(licencia);
+  if(!Number.isSafeInteger(matriculados)||matriculados<0||!fechaValida(hoy))
+    throw new RangeError('Parámetros inválidos');
+  const vigente=l.estado==='activa' && hoy>=l.inicio && hoy<=l.fin;
+  return {vigente,cuposDisponibles:Math.max(0,l.cupos-matriculados),
+    exceso:Math.max(0,matriculados-l.cupos),totalClp:l.cupos*l.tarifaClp,
+    puedeAgregar:vigente && matriculados<l.cupos};
+}
+function transicionLicencia(actual,destino) {
+  const transiciones={borrador:['activa','cerrada'],activa:['suspendida','cerrada'],
+    suspendida:['activa','cerrada'],cerrada:[]};
+  if(!Object.hasOwn(transiciones,actual)||!transiciones[actual].includes(destino))
+    throw new RangeError('Transición no permitida');
+  return destino;
+}
+
+const roles=['administrador','coordinador','docente'];
+const clean=v=>{const t=String(v??'').trim();if(!t||t.length>100)throw Error('Texto requerido, máximo 100 caracteres');return t};
+function crearEstado(){return {seq:4,userSeq:4,eventos:[],colegios:[
+ {id:'F001',nombre:'Colegio ficticio Norte',comuna:'Ovalle',matriculados:580,licencia:{establecimientoId:'F001',inicio:'2027-03-01',fin:'2027-12-31',cupos:640,tarifaClp:2500,estado:'activa'},usuarios:[{id:'U1',nombre:'Administrador de prueba',rol:'administrador',activo:true},{id:'U2',nombre:'Docente de prueba',rol:'docente',activo:true}]},
+ {id:'F002',nombre:'Colegio ficticio Valle',comuna:'Ovalle',matriculados:210,licencia:{establecimientoId:'F002',inicio:'2027-03-01',fin:'2027-12-31',cupos:320,tarifaClp:2500,estado:'activa'},usuarios:[{id:'U3',nombre:'Coordinación de prueba',rol:'coordinador',activo:true}]},
+ {id:'F003',nombre:'Colegio ficticio Sur',comuna:'Monte Patria',matriculados:0,licencia:{establecimientoId:'F003',inicio:'2027-03-01',fin:'2027-12-31',cupos:240,tarifaClp:4500,estado:'borrador'},usuarios:[]}]}}
+function obtener(s,id){const c=s.colegios.find(c=>c.id===id);if(!c)throw Error('Colegio no encontrado');return c}
+function evento(s,c,accion){s.eventos.unshift({colegio:c.nombre,accion,fecha:new Date().toISOString()})}
+function agregarColegio(s,d){const nombre=clean(d.nombre),comuna=clean(d.comuna);if(s.colegios.some(c=>c.nombre.toLowerCase()===nombre.toLowerCase()&&c.comuna.toLowerCase()===comuna.toLowerCase()))throw Error('Colegio duplicado');const id='F'+String(s.seq).padStart(3,'0');const licencia=validarLicencia({establecimientoId:id,inicio:d.inicio,fin:d.fin,cupos:d.cupos,tarifaClp:d.tarifaClp,estado:'borrador'});const c={id,nombre,comuna,matriculados:0,licencia,usuarios:[]};s.seq++;s.colegios.push(c);evento(s,c,'Colegio creado');return id}
+function editarLicencia(s,id,d){const c=obtener(s,id);if(c.licencia.estado!=='borrador')throw Error('Solo se editan borradores');c.licencia=validarLicencia({...c.licencia,cupos:d.cupos,tarifaClp:d.tarifaClp,inicio:d.inicio,fin:d.fin});evento(s,c,'Borrador editado')}
+function cambiarEstado(s,id,destino,hoy){const c=obtener(s,id);transicionLicencia(c.licencia.estado,destino);const candidato={...c.licencia,estado:destino};if(destino==='activa'&&(!resumenLicencia(candidato,c.matriculados,hoy).vigente||c.matriculados>c.licencia.cupos))throw Error('Revisa vigencia y cupos');c.licencia=candidato;evento(s,c,'Licencia: '+destino)}
+function ajustarMatricula(s,id,n,hoy){const c=obtener(s,id);if(!Number.isSafeInteger(n)||n<0)throw Error('Cantidad inválida');const r=resumenLicencia(c.licencia,c.matriculados,hoy);if(n>c.matriculados&&(!r.vigente||n>c.licencia.cupos))throw Error('No se permite aumentar: revisa vigencia y cupos');c.matriculados=n;evento(s,c,'Matrícula simulada actualizada')}
+function agregarUsuario(s,id,nombre,rol){const c=obtener(s,id);nombre=clean(nombre);if(!roles.includes(rol))throw Error('Rol inválido');if(c.usuarios.some(u=>u.nombre.toLowerCase()===nombre.toLowerCase()))throw Error('Usuario ficticio duplicado');c.usuarios.push({id:'U'+s.userSeq++,nombre,rol,activo:true});evento(s,c,'Usuario ficticio asignado')}
+function alternarUsuario(s,id,uid){const c=obtener(s,id),u=c.usuarios.find(x=>x.id===uid);if(!u)throw Error('Usuario no encontrado');if(u.activo&&u.rol==='administrador'&&c.usuarios.filter(x=>x.activo&&x.rol==='administrador').length===1)throw Error('No se puede desactivar el último administrador');u.activo=!u.activo;evento(s,c,'Usuario ficticio '+(u.activo?'habilitado':'deshabilitado'))}
+function resumenGlobal(s,hoy){return s.colegios.reduce((a,c)=>{const r=resumenLicencia(c.licencia,c.matriculados,hoy);a.colegios++;a.matriculados+=c.matriculados;if(r.vigente){a.vigentes++;a.cupos+=c.licencia.cupos;a.valor+=r.totalClp}return a},{colegios:0,vigentes:0,matriculados:0,cupos:0,valor:0})}
+
+// Simulación institucional: nunca constituye autorización del servidor.
+const perfiles=['administrador','coordinador','docente','evaluador'];
+const operadores=['docente','evaluador'];
+const limpio=(s,max=100)=>{if(typeof s!=='string'||!s.trim()||s.trim().length>max)throw Error('Texto inválido');return s.trim()};
+function crearInstituciones(){
+ const usuarios=[
+ {id:'A1',colegio:'A',nombre:'Administración A',rol:'administrador',estado:'activo',delegado:false,cursos:[],informes:false},
+ {id:'A2',colegio:'A',nombre:'Coordinación A',rol:'coordinador',estado:'activo',delegado:true,cursos:[],informes:false},
+ {id:'A3',colegio:'A',nombre:'Docente A',rol:'docente',estado:'activo',delegado:false,cursos:['A4'],informes:true},
+ {id:'A4',colegio:'A',nombre:'Equipo diferencial A',rol:'evaluador',estado:'activo',delegado:false,cursos:['A4','A5'],informes:false},
+ {id:'B1',colegio:'B',nombre:'Administración B',rol:'administrador',estado:'activo',delegado:false,cursos:[],informes:false}];
+ usuarios.forEach(u=>u.email=u.id.toLowerCase()+'@example.invalid');
+ return {seq:1,usuarios,cursos:[{id:'A4',colegio:'A',nombre:'4° básico A'},{id:'A5',colegio:'A',nombre:'5° básico A'},{id:'B4',colegio:'B',nombre:'4° básico B'}],eventos:[]};
+}
+function actor(s,id){const u=s.usuarios.find(u=>u.id===id&&u.estado==='activo');if(!u)throw Error('Acceso inactivo');return u}
+function objetivo(s,a,id){const u=s.usuarios.find(u=>u.id===id&&u.colegio===a.colegio);if(!u)throw Error('Perfil no disponible');return u}
+const gestiona=(a,rol)=>a.rol==='administrador'?['coordinador',...operadores].includes(rol):a.rol==='coordinador'&&a.delegado&&operadores.includes(rol);
+function exige(a,rol){if(!gestiona(a,rol))throw Error('No autorizado para gestionar este perfil')}
+function asignaciones(s,a,rol,cursos,informes){
+ if(!Array.isArray(cursos)||new Set(cursos).size!==cursos.length||cursos.some(id=>!s.cursos.some(c=>c.id===id&&c.colegio===a.colegio)))throw Error('Cursos no válidos para este colegio');
+ if(operadores.includes(rol)&&!cursos.length)throw Error('Asigna al menos un curso');
+ if(rol==='coordinador'&&(cursos.length||informes))throw Error('Coordinación tiene alcance institucional');
+ if(typeof informes!=='boolean'||(rol==='docente'&&!informes))throw Error('Permiso de informes inválido');
+ return {cursos:[...cursos],informes};
+}
+function registro(s,a,u,accion){s.eventos.unshift({colegio:a.colegio,actor:a.id,objetivo:u.id,accion,fecha:new Date().toISOString()})}
+function rolesPermitidos(s,id){const a=actor(s,id);return perfiles.filter(r=>gestiona(a,r))}
+function listarUsuarios(s,id){const a=actor(s,id);if(!['administrador','coordinador'].includes(a.rol))throw Error('Sin acceso a gestión de usuarios');return s.usuarios.filter(u=>u.colegio===a.colegio).map(u=>({...u,cursos:[...u.cursos]}))}
+function cursosVisibles(s,id){const a=actor(s,id);return s.cursos.filter(c=>c.colegio===a.colegio&&(!operadores.includes(a.rol)||a.cursos.includes(c.id))).map(c=>({...c}))}
+function puedeEvaluar(s,id,curso){return cursosVisibles(s,id).some(c=>c.id===curso)}
+function puedeInforme(s,id,curso){const a=actor(s,id);return puedeEvaluar(s,id,curso)&&(!operadores.includes(a.rol)||a.informes)}
+function invitar(s,id,d){const a=actor(s,id);exige(a,d.rol);const nombre=limpio(d.nombre),email=limpio(d.email,180).toLowerCase();if(!/^[a-z0-9._+-]+@example\.invalid$/.test(email))throw Error('Usa un correo ficticio @example.invalid');if(s.usuarios.some(u=>u.colegio===a.colegio&&u.email===email&&u.estado!=='revocado'))throw Error('Ya existe perfil o invitación');const permisos=asignaciones(s,a,d.rol,d.cursos,d.informes);const u={id:'I'+s.seq++,colegio:a.colegio,nombre,email,rol:d.rol,estado:'pendiente',delegado:false,...permisos};s.usuarios.push(u);registro(s,a,u,'Invitación simulada');return u.id}
+function editarAcceso(s,id,uid,d){const a=actor(s,id),u=objetivo(s,a,uid);exige(a,u.rol);if(u.estado==='revocado')throw Error('Perfil revocado');Object.assign(u,asignaciones(s,a,u.rol,d.cursos,d.informes));registro(s,a,u,'Accesos actualizados')}
+function delegar(s,id,uid,valor){const a=actor(s,id),u=objetivo(s,a,uid);if(a.rol!=='administrador'||u.rol!=='coordinador'||u.estado!=='activo'||typeof valor!=='boolean')throw Error('Delegación no permitida');u.delegado=valor;registro(s,a,u,'Delegación actualizada')}
+function revocar(s,id,uid){const a=actor(s,id),u=objetivo(s,a,uid);exige(a,u.rol);if(u.estado==='revocado')throw Error('Ya revocado');u.estado='revocado';u.delegado=false;registro(s,a,u,'Acceso institucional revocado')}
+function eventosVisibles(s,id){const a=actor(s,id);if(!['administrador','coordinador'].includes(a.rol))throw Error('Sin acceso a auditoría');return s.eventos.filter(e=>e.colegio===a.colegio).map(e=>({...e}))}
+// Solo el laboratorio puede representar aceptación; en producción la realiza el destinatario autenticado.
+function simularAceptacion(s,uid){const u=s.usuarios.find(x=>x.id===uid&&x.estado==='pendiente');if(!u)throw Error('Invitación no pendiente');u.estado='activo';s.eventos.unshift({colegio:u.colegio,actor:u.id,objetivo:u.id,accion:'Aceptación ficticia',fecha:new Date().toISOString()})}
+
+// Lectovia 1.0 — núcleo de evaluación independiente de la interfaz y de la nube.
+const PROSODIA = Object.freeze(['entonacion','pausas','ritmo','enfasis','expresividad']);
+const round1 = n => Math.round(n * 10) / 10;
+function calcularMetricas({palabras, errores, segundos}) {
+  if (!Number.isSafeInteger(palabras) || palabras < 0 ||
+      !Number.isSafeInteger(errores) || errores < 0 || errores > palabras ||
+      !Number.isFinite(segundos) || segundos <= 0 || segundos > 60)
+    throw new RangeError('Medición inválida');
+  const correctas = palabras - errores;
+  return Object.freeze({correctas, pcpm: round1(correctas * 60 / segundos),
+    precision: palabras === 0 ? null : round1(correctas * 100 / palabras),
+    ppm: round1(palabras * 60 / segundos)});
+}
+function validarProsodia(valor) {
+  if (valor === null) return null;
+  if (!valor || typeof valor !== 'object' || Array.isArray(valor) ||
+      ![Object.prototype, null].includes(Object.getPrototypeOf(valor)))
+    throw new TypeError('Prosodia inválida');
+  const claves = Object.keys(valor);
+  if (claves.some(k => !PROSODIA.includes(k))) throw new RangeError('Criterio desconocido');
+  const resultado = {};
+  for (const k of PROSODIA) {
+    const v = Object.hasOwn(valor,k) ? valor[k] : null;
+    if (v !== null && ![1,2,3].includes(v)) throw new RangeError('Nivel de prosodia inválido');
+    resultado[k] = v;
+  }
+  return Object.freeze(resultado);
+}
+
+const textosPrueba=[
+ {id:'T4',cursoNivel:4,titulo:'El pequeño huerto',texto:'En el patio del colegio crecía un pequeño huerto. Cada mañana, los niños regaban la tierra y observaban las hojas nuevas. Una abeja visitaba las flores mientras el viento movía las ramas. Al final de la semana, todos compartieron lo que habían aprendido sobre el cuidado de las plantas.'},
+ {id:'T5',cursoNivel:5,titulo:'El camino del agua',texto:'Después de una tarde de lluvia, un grupo de estudiantes salió a observar el paisaje. Descubrieron pequeñas corrientes que descendían por la ladera y se reunían cerca del camino. La profesora explicó que el agua transforma el suelo y alimenta a las plantas. Los estudiantes anotaron sus observaciones para compartirlas durante la siguiente clase.'}];
+function crearTrabajo(){return {seq:1,estudiantes:[{id:'E1',curso:'A4',nombre:'Estudiante A-01'},{id:'E2',curso:'A4',nombre:'Estudiante A-02'},{id:'E3',curso:'A5',nombre:'Estudiante A-03'},{id:'E4',curso:'B4',nombre:'Estudiante B-01'}],registros:[]}}
+function estudiantesVisibles(inst,w,actor,curso){if(!puedeEvaluar(inst,actor,curso))throw Error('Curso no autorizado');return w.estudiantes.filter(s=>s.curso===curso).map(s=>({...s}))}
+function textoCurso(inst,actor,curso){if(!puedeEvaluar(inst,actor,curso))throw Error('Curso no autorizado');const c=cursosVisibles(inst,actor).find(x=>x.id===curso);return textosPrueba.find(t=>c.nombre.startsWith(String(t.cursoNivel)+'°'))}
+function guardarEvaluacion(inst,w,actor,d){
+ const st=estudiantesVisibles(inst,w,actor,d.curso).find(x=>x.id===d.estudiante);
+ if(!st)throw Error('Estudiante no autorizado');
+ const t=textoCurso(inst,actor,d.curso);if(!t||d.texto!==t.id)throw Error('Instrumento no válido');
+ const palabras=t.texto.trim().split(/\s+/).length;
+ if(!Number.isSafeInteger(d.ultima)||d.ultima<0||d.ultima>palabras||!Array.isArray(d.marcas)||new Set(d.marcas).size!==d.marcas.length||d.marcas.some(n=>!Number.isSafeInteger(n)||n<1||n>d.ultima))throw Error('Marcas de lectura inválidas');
+ if(!['marzo','julio','noviembre','adicional'].includes(d.periodo)||!['No lector','Silábica','Palabra a palabra','Unidades cortas','Fluida'].includes(d.calidad))throw Error('Completa período y calidad lectora');
+ if((d.ultima===0)!==(d.calidad==='No lector'))throw Error('Revisa calidad y última palabra');
+ const metricas=calcularMetricas({palabras:d.ultima,errores:d.marcas.length,segundos:d.segundos});
+ const prosodia=validarProsodia(d.prosodia);const r={id:'EV'+w.seq++,actor,curso:d.curso,estudiante:st.id,texto:t.id,periodo:d.periodo,calidad:d.calidad,segundos:d.segundos,ultima:d.ultima,marcas:[...d.marcas],metricas,prosodia,modalidad:'sin_audio',observaciones:String(d.observaciones??'').slice(0,1000)};w.registros.push(r);return {...r,marcas:[...r.marcas]};
+}
+function historial(inst,w,actor,curso,estudiante){if(!estudiantesVisibles(inst,w,actor,curso).some(s=>s.id===estudiante))throw Error('Estudiante no autorizado');return w.registros.filter(r=>r.curso===curso&&r.estudiante===estudiante).map(r=>({...r,marcas:[...r.marcas]}))}
+function informe(inst,w,actor,curso,estudiante){if(!puedeInforme(inst,actor,curso))throw Error('Informe no autorizado');return historial(inst,w,actor,curso,estudiante)}
+
+// Orquestación de laboratorio: un solo estado en memoria, nunca autorización de producción.
+function crearAplicacion(){
+ const comercial=crearEstado(),inst=crearInstituciones(),trabajo=crearTrabajo();
+ comercial.colegios[0].id='A';comercial.colegios[0].licencia.establecimientoId='A';
+ comercial.colegios[1].id='B';comercial.colegios[1].licencia.establecimientoId='B';
+ comercial.colegios[2].id='C';comercial.colegios[2].licencia.establecimientoId='C';
+ // Los recuentos iniciales se ajustan a los estudiantes realmente simulados.
+ for(const c of comercial.colegios){c.matriculados=trabajo.estudiantes.filter(e=>inst.cursos.some(k=>k.id===e.curso&&k.colegio===c.id)).length;delete c.usuarios}
+ return {comercial,inst,trabajo,sesion:null,fecha:'2027-03-15'};
+}
+function entrar(app,id){
+ if(id==='central'){app.sesion={id:'central',rol:'central'};return}
+ const u=app.inst.usuarios.find(x=>x.id===id&&x.estado==='activo');
+ if(!u)throw Error('Perfil inactivo o inexistente');
+ app.sesion={id:u.id,rol:u.rol,colegio:u.colegio};
+}
+function salir(app){app.sesion=null}
+function sesionActual(app){
+ if(!app.sesion)throw Error('Selecciona una identidad de laboratorio');
+ if(app.sesion.rol==='central')return app.sesion;
+ const u=app.inst.usuarios.find(x=>x.id===app.sesion.id&&x.colegio===app.sesion.colegio&&x.estado==='activo');
+ if(!u){salir(app);throw Error('Membresía revocada')}
+ return {id:u.id,rol:u.rol,colegio:u.colegio};
+}
+function areas(app){
+ const a=sesionActual(app);
+ return a.rol==='central'?['central']:['administrador','coordinador'].includes(a.rol)?['institucional','evaluacion']:['evaluacion'];
+}
+function exigirArea(app,area){if(!areas(app).includes(area))throw Error('Área no autorizada');return sesionActual(app)}
+function crearColegioIntegrado(app,d){exigirArea(app,'central');return agregarColegio(app.comercial,d)}
+function habilitarResponsable(app,id,nombre,email){
+ exigirArea(app,'central');
+ if(!app.comercial.colegios.some(c=>c.id===id))throw Error('Colegio inexistente');
+ if(app.inst.usuarios.some(u=>u.colegio===id&&u.rol==='administrador'&&u.estado!=='revocado'))throw Error('Ya existe responsable institucional');
+ nombre=String(nombre??'').trim();email=String(email??'').trim().toLowerCase();
+ if(!nombre||nombre.length>100||!/^[a-z0-9._+-]+@example\.invalid$/.test(email))throw Error('Nombre y correo ficticio requeridos');
+ const u={id:'R'+app.inst.seq++,colegio:id,nombre,email,rol:'administrador',estado:'pendiente',delegado:false,cursos:[],informes:false};
+ app.inst.usuarios.push(u);app.inst.eventos.unshift({colegio:id,actor:'central',objetivo:u.id,accion:'Responsable inicial invitado',fecha:new Date().toISOString()});return u.id
+}
+function estadoLicenciaIntegrado(app,id,estado){exigirArea(app,'central');cambiarEstado(app.comercial,id,estado,app.fecha)}
+function equipoIntegrado(app){const a=exigirArea(app,'institucional');return listarUsuarios(app.inst,a.id)}
+function invitarIntegrado(app,d){const a=exigirArea(app,'institucional');return invitar(app.inst,a.id,d)}
+function editarIntegrado(app,id,d){const a=exigirArea(app,'institucional');editarAcceso(app.inst,a.id,id,d)}
+function revocarIntegrado(app,id){const a=exigirArea(app,'institucional');revocar(app.inst,a.id,id)}
+function delegarIntegrado(app,id,v){const a=exigirArea(app,'institucional');delegar(app.inst,a.id,id,v)}
+function aceptarLaboratorio(app,id){const a=sesionActual(app),u=app.inst.usuarios.find(x=>x.id===id);if(!u||u.estado!=='pendiente'||(a.rol==='central'?u.rol!=='administrador':a.colegio!==u.colegio||!rolesPermitidos(app.inst,a.id).includes(u.rol)))throw Error('Aceptación simulada no autorizada');simularAceptacion(app.inst,id)}
+function cursosIntegrados(app){const a=exigirArea(app,'evaluacion');return cursosVisibles(app.inst,a.id)}
+function guardarIntegrado(app,d){const a=exigirArea(app,'evaluacion'),c=app.comercial.colegios.find(x=>x.id===a.colegio);
+ // Decisión provisional: suspensión bloquea nuevas evaluaciones, no destruye ni oculta el historial.
+ if(!c||!resumenLicencia(c.licencia,c.matriculados,app.fecha).vigente)throw Error('Licencia no vigente: no se pueden guardar nuevas evaluaciones');
+ return guardarEvaluacion(app.inst,app.trabajo,a.id,d)
+}
+function historialIntegrado(app,curso,estudiante){const a=exigirArea(app,'evaluacion');return historial(app.inst,app.trabajo,a.id,curso,estudiante)}
+function informeIntegrado(app,curso,estudiante){const a=exigirArea(app,'evaluacion');return informe(app.inst,app.trabajo,a.id,curso,estudiante)}
+
+
+let app=crearAplicacion(),activeArea=null,leave=()=>true;
+const by=id=>document.getElementById(id);
+const node=(t,txt)=>{const e=document.createElement(t);if(txt!==undefined)e.textContent=txt;return e};
+const choice=(v,t)=>{const e=node('option',t);e.value=v;return e};
+const roleLabel=r=>({central:'Administración Lectovía',administrador:'Administrador institucional',coordinador:'Coordinador',docente:'Profesor',evaluador:'Evaluador designado'}[r]||r);
+function refreshIdentities(){const current=app.sesion?.id||'';by('identity').replaceChildren(choice('','Elegir perfil de prueba'),choice('central','Lectovía · Administrador general'),...app.inst.usuarios.filter(u=>u.estado==='activo').map(u=>choice(u.id,(app.comercial.colegios.find(c=>c.id===u.colegio)?.nombre||u.colegio)+' · '+u.nombre)));by('identity').value=current}
+function status(t,bad=false){by('shellStatus').textContent=t;by('shellStatus').className=bad?'error':'ok'}
+function showArea(area){exigirArea(app,area);if(!leave())return false;by('workspace').replaceChildren();activeArea=area;leave=()=>true;for(const x of by('nav').children)x.setAttribute('aria-pressed',String(x.dataset.area===area));if(area==='central')mountCentral();else if(area==='institucional')mountInstitution();else mountEvaluation();return true}
+function sessionNav(){refreshIdentities();by('nav').replaceChildren();by('workspace').replaceChildren();activeArea=null;leave=()=>true;if(!app.sesion){by('sessionLabel').textContent='Sin sesión de prueba';by('logout').disabled=true;return}const a=sesionActual(app);by('sessionLabel').textContent=roleLabel(a.rol)+(a.colegio?' · '+(app.comercial.colegios.find(c=>c.id===a.colegio)?.nombre||a.colegio):'');by('logout').disabled=false;for(const area of areas(app)){const t={central:'Administración general',institucional:'Gestión institucional',evaluacion:'Evaluación lectora'}[area],btn=node('button',t);btn.type='button';btn.dataset.area=area;btn.onclick=()=>{try{showArea(area)}catch(e){status(e.message,true)}};by('nav').append(btn)}showArea(areas(app)[0]);}
+by('identity').onchange=()=>{const next=by('identity').value;if(!leave()){refreshIdentities();return}try{if(next)entrar(app,next);else salir(app);sessionNav();status('Sesión ficticia seleccionada.')}catch(e){status(e.message,true);refreshIdentities()}};
+by('logout').onclick=()=>{if(!leave())return;salir(app);sessionNav();status('Sesión ficticia cerrada.')};
+by('resetAll').onclick=()=>{if(!confirm('¿Reiniciar todo el laboratorio? Se perderán los cambios.'))return;if(!leave())return;app=crearAplicacion();sessionNav();status('Laboratorio reiniciado.')};
+function mountCentral(){
+ exigirArea(app,'central');const root=by('workspace');root.innerHTML=document.getElementById('centralTemplate').innerHTML;
+ const $=id=>document.getElementById(id);let selected=app.comercial.colegios[0].id;
+ function action(fn){try{exigirArea(app,'central');fn();draw();refreshIdentities();status('Operación de laboratorio registrada.')}catch(e){status(e.message,true)}}
+ function button(t,f){const x=node('button',t);x.type='button';x.onclick=()=>action(f);return x}
+ function draw(){const sum=resumenGlobal(app.comercial,app.fecha);$('centralMetrics').textContent=sum.colegios+' colegios · '+sum.vigentes+' licencias vigentes · '+sum.matriculados+' estudiantes ficticios · $'+sum.valor.toLocaleString('es-CL')+' en contratos vigentes';
+ $('schoolSelect').replaceChildren(...app.comercial.colegios.map(c=>choice(c.id,c.nombre)));$('schoolSelect').value=selected;const c=app.comercial.colegios.find(x=>x.id===selected),l=c.licencia;const rs=app.inst.usuarios.filter(u=>u.colegio===c.id&&u.rol==='administrador'&&u.estado!=='revocado');
+ $('centralDetails').textContent=c.nombre+' · '+c.comuna+' · Licencia '+l.estado+' · '+c.matriculados+'/'+l.cupos+' cupos · '+l.inicio+' a '+l.fin;
+ const trans={borrador:['activa','cerrada'],activa:['suspendida','cerrada'],suspendida:['activa','cerrada'],cerrada:[]};$('centralActions').replaceChildren(...trans[l.estado].map(s=>button({activa:'Activar licencia',suspendida:'Suspender licencia',cerrada:'Cerrar licencia'}[s],()=>{if(s==='cerrada'&&!confirm('¿Cerrar licencia ficticia?'))return;estadoLicenciaIntegrado(app,c.id,s)})));
+ $('responsibleForm').hidden=rs.length>0;$('responsibleStatus').replaceChildren();for(const u of rs){$('responsibleStatus').append(node('p',u.nombre+' · '+u.estado));if(u.estado==='pendiente')$('responsibleStatus').append(button('Simular aceptación',()=>aceptarLaboratorio(app,u.id)))}if(!rs.length)$('responsibleStatus').append(node('p','Sin responsable institucional.'));
+ }
+ $('schoolSelect').onchange=()=>{selected=$('schoolSelect').value;draw()};
+ $('createSchool').onsubmit=e=>{e.preventDefault();const f=e.currentTarget,d=Object.fromEntries(new FormData(f));action(()=>{selected=crearColegioIntegrado(app,{nombre:d.nombre,comuna:d.comuna,inicio:d.inicio,fin:d.fin,cupos:Number(d.cupos),tarifaClp:Number(d.tarifa)});f.reset()})};
+ $('responsibleForm').onsubmit=e=>{e.preventDefault();const f=e.currentTarget,d=Object.fromEntries(new FormData(f));action(()=>{habilitarResponsable(app,selected,d.nombre,d.email);f.reset()})};draw()
+}
+function mountInstitution(){by('workspace').innerHTML=by('institutionTemplate').innerHTML;
+let s=app.inst,current=exigirArea(app,'institucional').id;
+const $=id=>document.getElementById(id);
+const E=(t,txt)=>{const e=document.createElement(t);if(txt!==undefined)e.textContent=txt;return e};
+const roleName=r=>({administrador:'Administrador institucional',coordinador:'Coordinador académico',docente:'Profesor',evaluador:'Evaluador designado / PIE'}[r]||r);
+const msg=(t,err=false)=>{$('status').textContent=t;$('status').className=err?'error':'ok'};
+function run(f){try{exigirArea(app,'institucional');f();draw();refreshIdentities();msg('Operación simulada registrada.')}catch(e){msg(e.message,true)}}
+function btn(t,f){const e=E('button',t);e.type='button';e.onclick=()=>run(f);return e}
+function opt(v,t){const e=E('option',t);e.value=v;return e}
+function checkList(host,cs,chosen=[]){host.replaceChildren();for(const c of cs){const label=E('label'),input=E('input');input.type='checkbox';input.value=c.id;input.checked=chosen.includes(c.id);label.append(input,E('span',c.nombre));host.append(label)}}
+const checked=host=>[...host.querySelectorAll('input:checked')].map(x=>x.value);
+function roleForm(){const r=$('role').value;$('courseFields').hidden=r==='coordinador';$('reportField').hidden=r!=='evaluador';$('reports').checked=r==='docente';}
+function draw(){
+ const a=s.usuarios.find(u=>u.id===current&&u.estado==='activo');if(!a)throw Error('Sesión no disponible');
+ $('actor').replaceChildren(...s.usuarios.filter(u=>u.estado==='activo').map(u=>opt(u.id,'Colegio '+u.colegio+' · '+u.nombre)));$('actor').value=current;
+ $('heading').textContent='Colegio ficticio '+a.colegio;$('profile').textContent=roleName(a.rol)+(a.delegado?' · Gestión delegada':'');
+ const cs=cursosVisibles(s,current);$('courses').replaceChildren(...cs.map(c=>E('li',c.nombre+' · '+(puedeInforme(s,current,c.id)?'Evaluación e informes':'Evaluación'))));
+ const manager=['administrador','coordinador'].includes(a.rol), permitted=rolesPermitidos(s,current);
+ $('management').hidden=!manager;$('invite').hidden=!permitted.length;$('readonly').hidden=!manager||!!permitted.length;
+ if(!manager)return;
+ $('role').replaceChildren(...permitted.map(r=>opt(r,roleName(r))));checkList($('inviteCourses'),cs);roleForm();
+ $('users').replaceChildren();for(const u of listarUsuarios(s,current)){
+ const item=E('article');item.className='user';item.append(E('h3',u.nombre),E('p',roleName(u.rol)+' · '+u.estado),E('small',u.email));
+ if(u.cursos.length)item.append(E('p','Cursos: '+u.cursos.map(id=>s.cursos.find(c=>c.id===id)?.nombre||id).join(', ')));
+ if(u.rol==='coordinador')item.append(E('p','Gestión de usuarios: '+(u.delegado?'delegada':'no delegada')));
+ const bar=E('div');bar.className='actions';
+ if(permitted.includes(u.rol)&&u.estado!=='revocado'){
+ if(u.rol!=='coordinador'){const details=E('details'),summary=E('summary','Editar cursos y permisos'),host=E('div');checkList(host,cs,u.cursos);const label=E('label'),rep=E('input');rep.type='checkbox';rep.checked=u.informes;rep.disabled=u.rol==='docente';label.append(rep,E('span','Permitir informes'));details.append(summary,host,label,btn('Guardar permisos',()=>editarIntegrado(app,u.id,{cursos:checked(host),informes:rep.checked})));item.append(details)}
+ if(u.estado==='pendiente')bar.append(btn('Simular aceptación',()=>aceptarLaboratorio(app,u.id)));
+ bar.append(btn('Revocar acceso',()=>{if(confirm('¿Revocar esta membresía ficticia?'))revocarIntegrado(app,u.id)}));
+ }
+ if(a.rol==='administrador'&&u.rol==='coordinador'&&u.estado==='activo')bar.append(btn(u.delegado?'Retirar delegación':'Delegar gestión',()=>delegarIntegrado(app,u.id,!u.delegado)));
+ item.append(bar);$('users').append(item)
+ }
+ $('events').replaceChildren(...eventosVisibles(s,current).map(e=>E('li',e.accion+' · '+e.actor+' → '+e.objetivo)));
+ if(!$('events').children.length)$('events').append(E('li','Sin operaciones de sesión.'));
+}
+
+$('role').onchange=roleForm;
+$('invite').onsubmit=e=>{e.preventDefault();run(()=>{const r=$('role').value;invitarIntegrado(app,{nombre:$('name').value,email:$('email').value,rol:r,cursos:r==='coordinador'?[]:checked($('inviteCourses')),informes:r==='docente'||(r==='evaluador'&&$('reports').checked)});$('name').value='';$('email').value=''})};
+
+draw();
+
+}
+function mountEvaluation(){by('workspace').innerHTML=by('evaluationTemplate').innerHTML;
+let inst=app.inst,work=app.trabajo,current=exigirArea(app,'evaluacion').id,phase='ready',started=0,seconds=0,timer=null,last=null,marks=new Set(),mode='last',text=null;
+const $=id=>document.getElementById(id),E=(tag,txt)=>{const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;return x};
+const opt=(v,t)=>{const x=E('option',t);x.value=v;return x};
+const fmt=n=>n===null?'—':Number(n).toLocaleString('es-CL',{maximumFractionDigits:1});
+const labels={entonacion:'Entonación',pausas:'Pausas',ritmo:'Ritmo',enfasis:'Énfasis',expresividad:'Expresividad'};
+const qNames=['No lector','Silábica','Palabra a palabra','Unidades cortas','Fluida'];
+function msg(t,bad=false){$('status').textContent=t;$('status').className=bad?'error':'ok'}
+function clearClock(){if(timer!==null){clearInterval(timer);timer=null}}
+function resetEval(){clearClock();phase='ready';started=0;seconds=0;last=null;marks=new Set();mode='last';$('quality').value='';$('notes').value='';for(const k of PROSODIA)$('p-'+k).value='';$('report').replaceChildren();render();}
+function syncActor(){const cs=cursosIntegrados(app);$('course').replaceChildren(...cs.map(c=>opt(c.id,c.nombre)));$('course').value=cs[0]?.id||'';syncCourse()}
+function syncCourse(){const c=$('course').value;const list=c?estudiantesVisibles(inst,work,current,c):[];$('student').replaceChildren(...list.map(s=>opt(s.id,s.nombre)));$('student').value=list[0]?.id||'';text=c?textoCurso(inst,current,c):null;resetEval();historyView()}
+function updateMetrics(){const m=seconds>0&&last!==null?calcularMetricas({palabras:last,errores:[...marks].filter(n=>n<=last).length,segundos:seconds}):null;$('clock').textContent=seconds.toFixed(1)+' s';$('wordCount').textContent=last===null?'—':String(last);$('errorCount').textContent=String(marks.size);$('pcpm').textContent=m?fmt(m.pcpm):'—';$('precision').textContent=m&&m.precision!==null?fmt(m.precision)+' %':'—';}
+function drawWords(){const host=$('words');host.replaceChildren();for(const [i,w] of (text?.texto.trim().split(/\s+/)||[]).entries()){const n=i+1,x=E('button',w);x.type='button';x.className='word'+(marks.has(n)?' marked':'')+(last===n?' last':'');x.disabled=!['running','stopped'].includes(phase);x.setAttribute('aria-label',n+' '+w+(marks.has(n)?', error marcado':'')+(last===n?', última palabra':''));x.onclick=()=>markWord(n);host.append(x)}}
+function markWord(n){if(!['running','stopped'].includes(phase))return;if(mode==='last'){last=n;marks=new Set([...marks].filter(x=>x<=n));if($('quality').value==='No lector')$('quality').value=''}else{if(last!==null&&n>last){msg('El error debe estar dentro de las palabras leídas.',true);return}if(marks.has(n))marks.delete(n);else marks.add(n)}render();}
+function render(){const locked=phase!=='ready';for(const id of ['actor','course','student','period'])$(id).disabled=locked;$('start').disabled=phase!=='ready'||!text||!$('student').value;$('stop').disabled=phase!=='running';$('reset').disabled=phase==='ready';for(const id of ['modeLast','modeError','noReader'])$(id).disabled=!['running','stopped'].includes(phase);$('modeLast').setAttribute('aria-pressed',String(mode==='last'));$('modeError').setAttribute('aria-pressed',String(mode==='error'));$('quality').disabled=phase!=='stopped';$('notes').disabled=phase!=='stopped';for(const k of PROSODIA)$('p-'+k).disabled=phase!=='stopped';$('save').disabled=phase!=='stopped'||last===null||!$('quality').value||seconds<=0;$('title').textContent=text?.titulo||'Sin instrumento';$('phase').textContent=({ready:'Preparado',running:'Evaluando',stopped:'Completar evaluación',saved:'Guardado en sesión'})[phase];drawWords();updateMetrics();}
+function elapsed(){return Math.min(60,Math.max(0,(performance.now()-started)/1000))}
+function tick(){if(phase!=='running')return;seconds=elapsed();if(seconds>=60)stopEval();else updateMetrics()}
+function startEval(){if(phase!=='ready'||!text||!$('student').value)return;if(!puedeEvaluar(inst,current,$('course').value)){msg('Curso no autorizado.',true);return}const a=exigirArea(app,'evaluacion'),school=app.comercial.colegios.find(c=>c.id===a.colegio);if(!school||!resumenLicencia(school.licencia,school.matriculados,app.fecha).vigente){msg('Licencia no vigente. El historial sigue disponible.',true);return}phase='running';started=performance.now();timer=setInterval(tick,100);render();msg('Cronómetro iniciado. Marca la última palabra y los errores.')}
+function stopEval(){if(phase!=='running')return;seconds=elapsed();clearClock();phase='stopped';render();msg('Completa la última palabra, calidad lectora y prosodia.')}
+function saveEval(){if(phase!=='stopped'||last===null)return;try{const pros=Object.fromEntries(PROSODIA.map(k=>[k,$('p-'+k).value===''?null:Number($('p-'+k).value)]));const r=guardarIntegrado(app,{curso:$('course').value,estudiante:$('student').value,texto:text.id,periodo:$('period').value,calidad:$('quality').value,ultima:last,marcas:[...marks],segundos:seconds,prosodia:pros,observaciones:$('notes').value});phase='saved';render();historyView();msg('Evaluación '+r.id+' guardada en memoria. Selecciona Nueva evaluación para continuar.')}catch(e){msg(e.message,true)}}
+function historyView(){const host=$('history');host.replaceChildren();$('report').replaceChildren();const c=$('course').value,st=$('student').value;if(!c||!st){$('showReport').disabled=true;return}const rs=historialIntegrado(app,c,st);$('showReport').disabled=!rs.length||!puedeInforme(inst,current,c);$('reportHint').textContent=puedeInforme(inst,current,c)?'Informe habilitado cuando existan evaluaciones.':'Este perfil no está autorizado para generar informes.';if(!rs.length){host.append(E('p','Aún no hay evaluaciones de sesión.'));return}for(const r of rs.slice().reverse()){const a=E('article');a.className='historyItem';a.append(E('strong',r.periodo+' · '+r.calidad),E('p',fmt(r.metricas.pcpm)+' PCPM · Precisión '+(r.metricas.precision===null?'No aplica':fmt(r.metricas.precision)+' %')+' · '+fmt(r.segundos)+' s'),E('small','Prosodia: '+PROSODIA.map(k=>labels[k]+' '+(r.prosodia?.[k]??'—')).join(' · ')));host.append(a)}}
+function reportView(){try{const rs=informeIntegrado(app,$('course').value,$('student').value);const host=$('report');host.replaceChildren();host.append(E('h2','Informe de prueba · Lectovía'),E('p',$('student').options[$('student').selectedIndex]?.textContent||'Estudiante ficticio'),E('p','Datos sintéticos. Sin validez institucional.'));for(const r of rs){host.append(E('h3',r.periodo+' · '+r.calidad),E('p',fmt(r.metricas.pcpm)+' PCPM · Precisión '+(r.metricas.precision===null?'No aplica':fmt(r.metricas.precision)+' %')),E('p','Prosodia: '+PROSODIA.map(k=>labels[k]+' '+(r.prosodia?.[k]??'—')).join(' · ')),E('p',r.observaciones||'Sin observaciones.'))}const btn=E('button','Imprimir informe');btn.type='button';btn.onclick=()=>{if(puedeInforme(inst,current,$('course').value))window.print();else msg('Informe no autorizado.',true)};host.append(btn)}catch(e){msg(e.message,true)}}
+$('actor').replaceChildren(...inst.usuarios.filter(u=>u.estado==='activo').map(u=>opt(u.id,'Colegio '+u.colegio+' · '+u.nombre)));$('actor').value=current;
+for(const k of PROSODIA){const label=E('label',labels[k]),s=E('select');s.id='p-'+k;s.append(opt('','No observado'),opt('1','1 · Inicial'),opt('2','2 · En desarrollo'),opt('3','3 · Logrado'));label.append(s);$('prosody').append(label)}
+$('quality').replaceChildren(opt('','Seleccionar calidad'),...qNames.map(q=>opt(q,q)));
+$('course').onchange=syncCourse;$('student').onchange=()=>{resetEval();historyView()};$('start').onclick=startEval;$('stop').onclick=stopEval;$('modeLast').onclick=()=>{mode='last';render()};$('modeError').onclick=()=>{mode='error';render()};$('noReader').onclick=()=>{last=0;marks.clear();$('quality').value='No lector';render()};$('quality').onchange=render;$('save').onclick=saveEval;$('reset').onclick=()=>{if(phase==='saved'||confirm('¿Descartar la evaluación sin guardar?')){resetEval();historyView();msg('Nueva evaluación preparada.')}};$('showReport').onclick=reportView;syncActor();
+
+leave=()=>{if(['running','stopped'].includes(phase)&&!confirm('¿Salir y descartar esta evaluación sin guardar?'))return false;clearClock();return true};
+}
+sessionNav();
+</script></body></html>
