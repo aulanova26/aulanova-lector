@@ -1,0 +1,18 @@
+import {validarLicencia,resumenLicencia,transicionLicencia} from './administracion.mjs';
+let n=0;const eq=(a,b)=>{if(!Object.is(a,b))throw Error('Esperado '+b+' obtenido '+a);n++;};
+const bad=f=>{let e=false;try{f()}catch{e=true}eq(e,true)};
+const l={establecimientoId:'colegio-ficticio',inicio:'2027-03-01',fin:'2027-12-31',cupos:640,tarifaClp:2500,estado:'activa'};
+const r=(m=0,h='2027-03-01',changes={})=>resumenLicencia({...l,...changes},m,h);
+eq(r(0).totalClp,1600000);eq(r(500).cuposDisponibles,140);eq(r(640).puedeAgregar,false);
+eq(r(641).exceso,1);eq(r(641).cuposDisponibles,0);eq(r(639).puedeAgregar,true);
+eq(r(0,'2027-02-28').vigente,false);eq(r(0,'2027-12-31').vigente,true);eq(r(0,'2028-01-01').vigente,false);
+eq(r(0,'2027-04-01',{estado:'suspendida'}).vigente,false);
+eq(r(0,'2027-04-01',{estado:'borrador'}).puedeAgregar,false);
+bad(()=>r(-1));bad(()=>r(1.5));bad(()=>r(0,'2027-02-30'));
+bad(()=>validarLicencia({...l,cupos:0}));bad(()=>validarLicencia({...l,tarifaClp:-1}));
+bad(()=>validarLicencia({...l,fin:'2026-01-01'}));bad(()=>validarLicencia({...l,estado:'otro'}));
+bad(()=>validarLicencia({...l,cupos:Number.MAX_SAFE_INTEGER}));
+eq(transicionLicencia('borrador','activa'),'activa');eq(transicionLicencia('activa','suspendida'),'suspendida');
+eq(transicionLicencia('suspendida','activa'),'activa');eq(transicionLicencia('activa','cerrada'),'cerrada');
+bad(()=>transicionLicencia('cerrada','activa'));bad(()=>transicionLicencia('borrador','suspendida'));
+console.log(n+' pruebas de administración superadas');
