@@ -12,7 +12,7 @@ for i in $(seq 1 60); do
   sleep 1
 done
 run_sql() { docker exec -i "$name" psql -X -v ON_ERROR_STOP=1 -U postgres -d postgres < "$1"; }
-for file in fixture-laboratorio.sql propuesta-esquema-A.sql pruebas-catalogo-A.sql propuesta-esquema-B.sql pruebas-integracion-laboratorio.sql propuesta-esquema-C.sql pruebas-institucion-postgresql.sql; do
+for file in fixture-laboratorio.sql propuesta-esquema-A.sql pruebas-catalogo-A.sql propuesta-esquema-B.sql pruebas-integracion-laboratorio.sql propuesta-esquema-C.sql pruebas-institucion-postgresql.sql fixture-escritura.sql propuesta-esquema-D.sql pruebas-escritura-postgresql.sql; do
   echo "Ejecutando $file"
   run_sql "$file"
 done
