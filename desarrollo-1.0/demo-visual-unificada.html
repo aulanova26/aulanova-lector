@@ -1890,5 +1890,5 @@ syncActor();actualizarRed();renderRecursos();
 
 leave=()=>{if((['running','stopped'].includes(phase)||audioState==='requesting')&&!confirm('¿Salir y descartar esta evaluación sin guardar?'))return false;mounted=false;limpiarAudio();clearClock();window.removeEventListener('online',actualizarRed);window.removeEventListener('offline',actualizarRed);return true};
 }
-const vista=new URLSearchParams(window.location.search).get('vista');const fixedProfile=({admin:'central',institucional:'A1',evaluacion:'A3',evaluador:'A4'})[vista]||null;const inicioDemo=fixedProfile||'A1';entrar(app,inicioDemo);sessionNav();if(['A3','A4'].includes(fixedProfile))showArea('evaluacion');
+const vista=new URLSearchParams(window.location.search).get('vista');const fixedProfile=new Map([['admin','central'],['institucional','A1'],['evaluacion','A3'],['evaluador','A4']]).get(vista)||null;const inicioDemo=fixedProfile||'A1';entrar(app,inicioDemo);sessionNav();if(['A3','A4'].includes(fixedProfile))showArea('evaluacion');
 </script></body></html>
