@@ -1,0 +1,1893 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lectovía 1.0 · Demo institucional</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f7fa;color:#183349;font:15px system-ui,sans-serif}header{background:#0b3d6e;color:white;padding:24px max(18px,calc((100vw - 1050px)/2))}h1{margin:0;font-size:25px}header p{margin:5px 0 0}main{max-width:1050px;margin:auto;padding:18px}.notice{border-left:4px solid #00a7b5;background:#e5f7f8;padding:14px;border-radius:6px;line-height:1.5}.panel{background:white;border:1px solid #dce5ee;border-radius:12px;padding:18px;margin:14px 0}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 5px}p{margin:8px 0}label{display:block;margin:10px 0;font-weight:600}input:not([type=checkbox]),select{display:block;width:100%;padding:10px;border:1px solid #b8c9d6;border-radius:7px;margin-top:4px;font:inherit;background:white;color:#183349}input[type=checkbox]{width:18px;height:18px;margin-right:7px;vertical-align:middle;accent-color:#0b3d6e}button{padding:10px 14px;border-radius:7px;border:1px solid #0b3d6e;background:#0b3d6e;color:white;font:inherit;cursor:pointer;min-height:42px}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #00a7b5;outline-offset:2px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.user{padding:13px 0;border-bottom:1px solid #dce5ee;overflow-wrap:anywhere}.user small{color:#557083}.user details{margin:12px 0}.ok{color:#216329}.error{background:#fff0f0;color:#a12525;padding:10px;border-radius:6px}#status{min-height:24px}fieldset{border:1px solid #dce5ee;border-radius:6px;margin:12px 0}footer{font-size:12px;color:#557083;padding:16px 0}[hidden]{display:none!important}@media(max-width:700px){.grid{grid-template-columns:1fr}main{padding:12px}.panel{padding:14px}}
+
+*{box-sizing:border-box}body{margin:0;background:#f3f7fa;color:#183349;font:15px system-ui,sans-serif}header{background:#0b3d6e;color:white;padding:22px max(16px,calc((100vw - 1120px)/2))}h1{font-size:26px;margin:0}header p{margin:4px 0 0}main{max-width:1120px;margin:auto;padding:18px}.notice{background:#e5f7f8;border-left:4px solid #00a7b5;padding:14px;border-radius:6px;line-height:1.5}.panel{background:white;border:1px solid #dce5ee;border-radius:12px;padding:18px;margin:14px 0}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:10px 0}label{display:block;font-weight:600;font-size:13px;margin-bottom:10px}select,textarea{width:100%;display:block;font:inherit;background:white;color:#183349;border:1px solid #b8c9d6;border-radius:7px;padding:10px;margin-top:5px}textarea{min-height:80px;resize:vertical}button{min-height:40px;background:#0b3d6e;color:white;border:1px solid #0b3d6e;border-radius:7px;padding:9px 13px;font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.55;cursor:default}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #00a7b5;outline-offset:2px}.secondary{background:white;color:#0b3d6e}button[aria-pressed=true]{background:#00a7b5;color:#07354a;border-color:#007d88}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}.metric{background:#f0f6fa;padding:12px;border-radius:7px}.metric small{display:block;color:#526a7b}.metric strong{display:block;font-size:22px;color:#0b3d6e;overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.words{display:flex;flex-wrap:wrap;gap:6px;line-height:1.7;margin-top:12px}.word{font-size:17px;font-weight:400;min-height:37px;background:#fff;color:#183349;border:1px solid #c7d7e2;padding:5px 9px}.word:disabled{opacity:1}.word.marked{background:#fbe0e0;color:#9c2222;border-color:#c74545;text-decoration:underline}.word.last{outline:3px solid #008a96;outline-offset:1px}.phase{color:#526a7b}.ok{color:#216329}.error{color:#a12525;background:#fff0f0;padding:10px;border-radius:6px}.historyItem{border-bottom:1px solid #dce5ee;padding:10px 0}.historyItem p{margin:5px 0}.historyItem small{color:#526a7b}.report:not(:empty){border:1px solid #dce5ee;padding:16px;margin-top:12px;border-radius:6px}footer{color:#526a7b;font-size:12px;padding:16px 0}@media(max-width:660px){main{padding:12px}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:14px}.word{font-size:16px}}@media print{body{background:white}header,main>*:not(#histPanel),#histPanel>*:not(#report),#report button{display:none!important}#histPanel,#report{border:none!important;margin:0!important;padding:0!important}}
+
+#identity{max-width:650px}#nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#shellStatus{min-height:25px}#sessionLabel{font-weight:650}#workspace .panel:first-child{margin-top:0}#createSchool button{align-self:end}#workspace input:not([type=checkbox]),#workspace select{width:100%}@media print{header,main>*:not(#workspace),#workspace>*:not(#histPanel),#histPanel>*:not(#report),#report button{display:none!important}#workspace,#histPanel,#report{display:block!important;border:0;padding:0;margin:0}}.qrResource{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:12px 0;break-inside:avoid}.qrImage{width:145px;height:145px}.qrImage svg{display:block;width:100%;height:100%}#resourcesList label{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-weight:400}#resourcesList a,.qrResource a{color:#0b3d6e}#report table{width:100%;border-collapse:collapse;font-size:13px}#report th,#report td{border-bottom:1px solid #cbd5e1;padding:8px;text-align:left}.demoTag{font-size:12px;padding:5px 9px;border:1px solid #b5dce5;border-radius:18px;vertical-align:middle;letter-spacing:1px}.demoMetrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}.demoMetrics .metric strong{font-size:clamp(17px,2.5vw,25px)}.schoolCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}.schoolCard{background:white;color:#183349;border:1px solid #b8c9d6;text-align:left;padding:13px}.schoolCard strong,.schoolCard span,.schoolCard small{display:block;margin:4px 0}.schoolCard small{font-weight:400}.schoolCard[aria-pressed=true]{background:#e5f7f8;color:#183349;border:2px solid #00a7b5}@media(max-width:800px){.demoMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.schoolCards{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;color:#16354d;background:#f1f6f7;font:15px/1.5 system-ui,sans-serif}header{display:flex;align-items:center;justify-content:space-between;gap:16px;background:white;padding:14px 26px;border-bottom:1px solid #d9e5e9}header img{width:220px;max-width:48%;height:auto}header small{color:#006873;font-weight:700} .shell{display:grid;grid-template-columns:225px minmax(0,1fr);min-height:calc(100vh - 80px)}aside{background:#0b3d6e;padding:22px 14px;color:white}aside p{font-size:12px;color:#cfebf1;margin:0 8px 14px}aside button{width:100%;display:block;text-align:left;background:transparent;border:0;color:white;margin:4px 0}aside button.active{background:#006873;box-shadow:inset 3px 0 #7cb518}main{max-width:1250px;width:100%;padding:26px;min-width:0;margin:auto;align-self:start}.hero{padding:25px;background:linear-gradient(120deg,#0b3d6e,#006873);color:white;border-radius:18px;margin:0 0 18px}.hero h1{font-size:clamp(24px,3vw,36px);margin:0 0 6px;line-height:1.2}.hero p{margin:0;color:#e5f6f5}.eyebrow{font-size:12px;letter-spacing:1.6px;font-weight:700;color:#bfeee5}.notice{background:#e6f3f1;border-left:4px solid #00818a;padding:12px 16px;border-radius:9px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid #d8e5e8;border-radius:14px;padding:18px;margin:12px 0;min-width:0}.grid .card{margin:0}.metric strong{display:block;font-size:30px;color:#0b3d6e;line-height:1.3}.muted,small{color:#506777}h2,h3{line-height:1.25;color:#0b3d6e;margin:0 0 12px}h3{font-size:17px}p{margin:8px 0 12px}button,select,input,textarea{font:inherit;border-radius:8px;padding:10px 12px;border:1px solid #b8cbd3;max-width:100%;min-width:0}button{background:#0b3d6e;color:white;border-color:#0b3d6e;cursor:pointer;font-weight:600}button.alt{background:white;color:#0b3d6e}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #00a7b5;outline-offset:2px}select,input,textarea{width:100%;background:white;color:#16354d}textarea{min-height:85px}label{display:block;font-weight:600;margin:7px 0}label small{font-weight:400}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:10px;border-bottom:1px solid #dce7eb;white-space:nowrap}th{color:#45616f;background:#f3f8f8}td button{padding:6px 10px;font-size:13px}.pill{background:#e5f3f1;color:#005963;border-radius:16px;padding:4px 9px;display:inline-block;font-size:12px;font-weight:700}.bar{height:12px;background:#e7eef0;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#00818a}.barrow{margin:12px 0}.barrow div:first-child{display:flex;justify-content:space-between;gap:8px}.report{background:white;padding:22px;border:1px solid #d8e5e8;border-radius:12px}.report img.logo{width:190px}.qr{width:145px;max-width:100%;height:auto}.resource{display:grid;grid-template-columns:100px 1fr;gap:12px;align-items:start}.resource img{width:100px}.words{background:#f7faf9;border:1px solid #e0ebed;padding:15px;line-height:2;font-size:18px}.word{display:inline-block;background:#fff;color:#16354d;border:1px solid #d5e2e6;padding:3px 6px;font-weight:400;margin:2px}.word[data-mark="1"]{background:#fae7e2;border-color:#b44d3c}.word[data-mark="2"]{background:#fff1d0;border-color:#a77911}.word[data-mark="3"]{background:#e2e6f9;border-color:#555a9e}.word[data-mark="4"]{background:#d5f0e0;border-color:#2b8153}.status{font-weight:600;color:#006873}.bad{color:#a33324}.hide,[hidden]{display:none!important}footer{padding:15px 0;color:#506777;font-size:12px}.report table{font-size:12px}.report td,.report th{white-space:normal}.report .resource{break-inside:avoid}.evalgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}audio{width:100%;max-width:100%}.trend{width:100%;height:auto}.tiny{font-size:12px}.badge{color:#0b3d6e;background:#e9f1f6;padding:6px 12px;border-radius:10px}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:white;padding:8px;z-index:9}@media(max-width:800px){header{padding:10px 14px}.shell{display:block}aside{padding:8px;display:flex;gap:4px;overflow:auto}aside p{display:none}aside button{white-space:nowrap;width:auto;margin:0;font-size:13px}main{padding:12px}.two{grid-template-columns:1fr}.evalgrid{grid-template-columns:1fr 1fr}.hero{padding:18px}.card{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric strong{font-size:25px}.resource{grid-template-columns:85px 1fr}.resource img{width:85px}}@media(max-width:390px){.evalgrid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric strong{font-size:22px}}@media print{header,aside,.no-print,.hero,footer,.notice{display:none!important}.shell{display:block}main{padding:0;max-width:none}.report{border:0;padding:0}.card{break-inside:avoid}.tablewrap{overflow:visible}body{background:white;color:black;font:11pt/1.35 Arial}.report td,.report th{padding:6px}.report img.qr{width:100px}.report .resource{grid-template-columns:100px 1fr}}
+
+/* Demo 1.1: grouped navigation, responsive cards, accessible controls. */
+header{padding:16px 28px;min-height:82px;gap:14px}header img{width:210px;max-width:48%;height:auto}.head-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}.demo-label{color:#006873;font-size:11px;font-weight:800;letter-spacing:.08em;background:#e9f6f4;padding:6px 10px;border-radius:999px}.return-link{color:#0b3d6e;text-underline-offset:3px;font-weight:650;font-size:14px}.shell{grid-template-columns:270px minmax(0,1fr)}aside{padding:24px 14px;background:linear-gradient(160deg,#0b3d6e,#082f53);display:block;overflow:visible}.school{display:flex;gap:10px;align-items:center;padding:8px 7px 20px;border-bottom:1px solid #ffffff27;margin-bottom:15px}.school-icon{display:grid;place-items:center;background:#d9f4ef;color:#006873;width:40px;height:40px;border-radius:10px;font-weight:800;flex:none}.school strong,.school small{display:block}.school small{font-size:11px;color:#c6e4ed}.nav-group{font-size:10px;letter-spacing:.09em;color:#b9d7e3;font-weight:700;padding:15px 9px 5px}.module-button{display:flex;align-items:center;gap:10px;white-space:normal;line-height:1.3;min-height:62px;border:1px solid transparent!important;border-radius:10px;padding:9px!important;margin:4px 0!important}.module-button:hover{background:#ffffff13}.module-button.active{border-color:#74cbd3!important;background:#006873;box-shadow:inset 3px 0 #7cb518}.nav-num{display:grid;place-items:center;min-width:32px;height:32px;border-radius:8px;background:#ffffff15;font-size:12px;font-weight:750}.nav-name,.nav-desc{display:block}.nav-name{font-weight:750;font-size:14px}.nav-desc{font-size:11px;color:#cce6eb;margin-top:4px;font-weight:400}.module-toggle{display:none}.hero{margin-bottom:24px;padding:28px 30px}.hero .eyebrow{margin-bottom:10px}.hero h1{margin-bottom:8px}.hero p{max-width:60ch}.grid{gap:14px}.metric strong{font-size:clamp(20px,2.5vw,29px);overflow-wrap:anywhere}.metric{min-height:102px}.metric small{display:block}.card{box-shadow:0 4px 16px #0b3d6e08}.prosody-title{margin-top:20px}.bar{display:block;width:100%;appearance:none;border:0;border-radius:8px;overflow:hidden}.bar::-webkit-progress-bar{background:#e7eef0;border-radius:8px}.bar::-webkit-progress-value{background:#00818a;border-radius:8px}.bar::-moz-progress-bar{background:#00818a;border-radius:8px}main{margin:0 auto;padding:30px;outline:none}button,select,input{min-height:44px}.word,td button{min-height:36px}.report .logo{max-width:100%}.badge{overflow-wrap:anywhere}footer{margin-top:15px;border-top:1px solid #d8e5e8} 
+@media(max-width:1000px){.shell{grid-template-columns:230px minmax(0,1fr)}main{padding:22px}.module-button{gap:8px}.nav-name{font-size:13px}.nav-desc{font-size:10px}}
+@media(max-width:800px){header{padding:12px 16px;min-height:70px}.head-actions{gap:4px;flex-direction:column;align-items:flex-end}.demo-label{font-size:9px;padding:4px 7px}.return-link{font-size:12px}.shell{display:block}aside{display:block;padding:13px 14px;overflow:visible}.school{display:none}.module-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#ffffff13!important;border:1px solid #ffffff38!important;width:100%;margin:0!important;text-align:left!important}.module-toggle small,.module-toggle strong{display:block}.module-toggle small{font-size:10px;color:#c6e4ed;margin-bottom:3px;letter-spacing:.07em}.module-toggle strong{font-size:15px}.chevron{font-size:22px}.module-toggle[aria-expanded=true] .chevron{transform:rotate(180deg)}#moduleMenu{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:10px}#moduleMenu.open{display:grid}.nav-group{grid-column:1/-1;padding:8px 3px 0}.module-button{width:100%!important;margin:0!important;min-height:65px;background:#ffffff0c;border-color:#ffffff25!important;padding:8px!important}.nav-name{font-size:12px;overflow-wrap:anywhere}.nav-num{min-width:24px;height:27px;font-size:11px}.nav-desc{font-size:10px}.hero{padding:21px 18px;margin-bottom:18px}.hero .eyebrow{font-size:10px;letter-spacing:.08em}.hero h1{font-size:26px}.hero p{font-size:14px}.grid{gap:10px}.metric{min-height:100px}.metric strong{font-size:22px}.metric small{font-size:12px}main{padding:16px}.card{padding:14px}.notice{font-size:13px}.tablewrap{max-width:100%}.resource{grid-template-columns:80px 1fr}.resource img{width:80px}}
+@media(max-width:350px){.nav-num{display:none}.metric strong{font-size:19px}.hero h1{font-size:23px}main{padding:12px}.module-button{min-height:62px}}
+@media print{.head-actions,.module-toggle{display:none!important}main{padding:0}.report .bar{print-color-adjust:exact}}
+/* Demo 1.2: adult local recording, synchronized print reader copy. */
+.recording-box{padding:16px;border:1px solid #c9dedf;background:#f5faf9;border-radius:12px;margin:16px 0}.record-consent{display:flex;align-items:center;gap:9px;font-weight:500}.record-consent input{width:20px;min-height:20px;flex:none}.clock-display{font-size:20px;font-variant-numeric:tabular-nums;align-self:center}button:disabled{opacity:.55;cursor:not-allowed}.actions button[aria-pressed=true]{background:#006873;color:white;border-color:#006873}.word.last-word{outline:3px solid #007c83;outline-offset:1px;font-weight:750;text-decoration:underline}.mark-legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;font-size:12px}.mark-legend span{padding:4px 7px;border-radius:6px}.mark-legend span:nth-child(1){background:#fae7e2}.mark-legend span:nth-child(2){background:#fff1d0}.mark-legend span:nth-child(3){background:#e2e6f9}.mark-legend span:nth-child(4){background:#d5f0e0}#reading-print{display:none}@media print{body.print-reading> :not(#reading-print){display:none!important}body.print-reading #reading-print{display:block!important;color:#16354d;padding:8mm 9mm;font-family:Arial,sans-serif}.sheet-brand{display:flex;justify-content:space-between;align-items:center;border-bottom:2pt solid #0b3d6e;padding-bottom:5mm;gap:10mm}.sheet-brand img{width:62mm;height:auto}.sheet-brand span{font-size:9pt;font-weight:bold;color:#006873;text-align:right}.sheet-id{font-size:10pt;color:#506777;margin:10mm 0 4mm}.sheet-text{font-size:20pt;line-height:1.65;color:#101820;margin:8mm 0 12mm;white-space:normal}.sheet-foot{border-top:1pt solid #b8cbd3;padding-top:4mm;font-size:10pt;color:#506777}#reading-print h1{font-size:28pt;line-height:1.2;margin:0;color:#0b3d6e}}
+
+@page reading-sheet{size:A4;margin:10mm}@media print{body.print-reading #reading-print{page:reading-sheet;padding:6mm 7mm}#reading-print.long-reading .sheet-text{font-size:18pt;line-height:1.5;margin:7mm 0 8mm}.sheet-id{margin:7mm 0 3mm}}
+
+/* Demo 1.3: selección explícita y recursos de informe */
+.quality-step{background:#f1f8f7;border:1px solid #c6dedd;padding:18px;border-radius:12px;margin:22px 0}.quality-step label{max-width:540px}.qr-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:8px}.qr-choice{display:flex;align-items:center;gap:10px;border:1px solid #d6e3e8;background:#f7faf9;border-radius:9px;padding:10px;margin:0;cursor:pointer}.qr-choice input{width:20px;height:20px;min-height:0;flex:none;accent-color:#006873}.qr-download{display:inline-block;margin-top:6px;color:#006873;font-weight:600;text-underline-offset:3px}button:disabled{opacity:.55;cursor:not-allowed}.report .resource{grid-template-columns:100px minmax(0,1fr)}@media(max-width:390px){.qr-picker{grid-template-columns:1fr}.report .resource{grid-template-columns:1fr}.quality-step{padding:13px}}
+
+/* Extensiones integradas: preservan los componentes de la demo de referencia. */
+header{background:white;color:#0b3d6e;padding:16px 28px}main{max-width:1250px}.panel{background:white;border:1px solid #d8e5e8;border-radius:14px;padding:18px;margin:12px 0;box-shadow:0 4px 16px #0b3d6e08}#nav{display:block;margin:0}#nav .module-button{width:100%;color:white;background:transparent}#nav .module-button.active{background:#006873}#nav .module-button:hover{background:#ffffff13}#nav .module-button.active:hover{background:#006873}.session{margin:12px 0}.session summary{cursor:pointer;color:#0b3d6e;font-weight:650}.session #sessionLabel{font-weight:400}.demoMetrics{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.schoolCards{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}.metric{background:#fff;border:1px solid #d8e5e8;border-radius:14px;padding:15px;min-height:100px;box-shadow:0 4px 16px #0b3d6e08}.metric strong{font-size:clamp(20px,2.5vw,29px)}.grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.metrics{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}.words{display:flex;gap:3px;flex-wrap:wrap;border-radius:10px}.word{margin:2px;padding:4px 7px}.word.marked{background:#fae7e2;border-color:#b44d3c}.word.last{outline:3px solid #007c83;outline-offset:1px;font-weight:750}.word:disabled{opacity:1}.recording-box label{font-weight:500}input[type=checkbox]{width:20px;height:20px;min-height:0;flex:none}.qrResource{padding:12px;border:1px solid #d8e5e8;border-radius:10px}.qrImage{width:145px}.section-label{font-size:11px;font-weight:750;letter-spacing:.1em;color:#006873;margin-bottom:5px}.hero p{margin:0}.profile-metrics{margin-bottom:15px}.dashboard-filter{max-width:420px}.trend{max-width:680px;display:block;margin:auto}.tablewrap td,.tablewrap th{white-space:normal}.secondary{background:white;color:#0b3d6e}.quality-step{margin:15px 0}.library-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.library-grid .card{margin:0}.historyItem small{display:block}.hero .eyebrow{color:#bfeee5}#shellStatus:empty{display:none}.hero{margin-top:0}.roster-button{width:100%;text-align:left}.page-actions{margin-top:12px}.small-note{font-size:12px;color:#506777}.no-print{display:block}
+@media(max-width:800px){#nav{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:10px}#nav.open{display:grid}#nav .nav-group{grid-column:1/-1}header{padding:12px 16px}.grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.schoolCards{grid-template-columns:1fr}.panel{padding:14px}.demoMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{header,aside,.no-print,.hero,.notice,#sessionPanel,#shellStatus,footer{display:none!important}.shell{display:block}main{display:block!important;padding:0!important}#workspace{display:block!important}#workspace>*:not(#histPanel){display:none!important}#histPanel>#report{display:block!important}#histPanel>*:not(#report){display:none!important}#report button{display:none!important}body.print-summary #workspace>*{display:block!important}body.print-summary #workspace button,body.print-summary #workspace select,body.print-summary #workspace label{display:none!important}}
+#printArea{display:none}@media print{body.print-isolated>*:not(#printArea){display:none!important}body.print-isolated #printArea{display:block!important;padding:10mm;color:#16354d}#printArea .print-logo{width:65mm;height:auto}#printArea table{width:100%;font-size:11pt}#printArea .card{box-shadow:none}#printArea .qrResource{break-inside:avoid}#printArea h1{font-size:20pt;margin:8mm 0 4mm}}</style></head><body><a class="skip" href="#main">Saltar al contenido</a><header><img alt="Lectovía, cada lectura un paso adelante" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22240%22%20viewBox%3D%220%200%20900%20240%22%3E%3Cg%20transform%3D%22translate(5%205)%22%3E%3Cpath%20d%3D%22M22%2042%20Q85%2021%20150%2079%20Q104%208%2034%2012%20Z%22%20fill%3D%22%2300A7B5%22%2F%3E%3Cpath%20d%3D%22M150%2079%20Q213%2021%20278%2042%20L266%2012%20Q196%208%20150%2079%20Z%22%20fill%3D%22%2300A7B5%22%2F%3E%3Cpath%20d%3D%22M12%2053%20Q79%2032%20150%2086%20C190%2096%20206%20109%20183%20120%20C136%20141%2066%20145%2024%20201%20Z%22%20fill%3D%22%230B3D6E%22%2F%3E%3Cpath%20d%3D%22M154%2086%20Q223%2032%20288%2053%20L276%20204%20Q226%20193%20190%20211%20C132%20181%20183%20151%20210%20133%20C251%20104%20200%2092%20154%2086%20Z%22%20fill%3D%22%230B3D6E%22%2F%3E%3Cpath%20d%3D%22M150%2089%20C208%20105%20213%20114%20173%20130%20C112%20151%2053%20166%2029%20210%20Q84%20197%20133%20220%20C82%20180%20142%20155%20180%20135%20C227%20110%20195%2097%20150%2089%20Z%22%20fill%3D%22%237CB518%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(320.0%20133)%20scale(0.052734375%20-0.052734375)%22%20d%3D%22M135%200H1083V253H440V1490H135Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(381.06640625%20133)%20scale(0.052734375%20-0.052734375)%22%20d%3D%22M633%20-22C893%20-22%201071%2099%201126%20285L854%20336C822%20250%20743%20204%20638%20204C487%20204%20385%20298%20378%20481H1143V565C1143%20947%20910%201132%20618%201132C291%201132%2081%20898%2081%20553C81%20200%20291%20-22%20633%20-22ZM380%20669C392%20807%20478%20906%20621%20906C760%20906%20839%20815%20854%20669Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(445.40234375%20133)%20scale(0.052734375%20-0.052734375)%22%20d%3D%22M628%20-22C896%20-22%201085%20123%201127%20358L848%20409C824%20288%20747%20214%20631%20214C471%20214%20387%20355%20387%20555C387%20757%20471%20896%20631%20896C747%20896%20821%20824%20846%20708L1125%20760C1083%20990%20893%201132%20628%201132C291%201132%2081%20900%2081%20554C81%20210%20291%20-22%20628%20-22Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(508.947265625%20133)%20scale(0.052734375%20-0.052734375)%22%20d%3D%22M683%201118H474V1384H174V1118H20V889H174V301C174%2096%20296%20-16%20520%20-16C580%20-16%20647%20-9%20714%2011L671%20236C649%20230%20599%20223%20576%20223C503%20223%20474%20256%20474%20327V889H683Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(548.498046875%20133)%20scale(0.052734375%20-0.052734375)%22%20d%3D%22M628%20-22C964%20-22%201175%20210%201175%20554C1175%20900%20964%201132%20628%201132C291%201132%2081%20900%2081%20554C81%20210%20291%20-22%20628%20-22ZM628%20214C468%20214%20387%20360%20387%20555C387%20753%20468%20896%20628%20896C788%20896%20870%20752%20870%20555C870%20360%20788%20214%20628%20214Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(614.732421875%20133)%20scale(0.052734375%20-0.052734375)%22%20d%3D%22M443%200H784L1197%201118H882L696%20538C665%20437%20641%20337%20618%20233C594%20337%20569%20438%20538%20538L350%201118H31Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(679.490234375%20133)%20scale(0.052734375%20-0.052734375)%22%20d%3D%22M128%200H428V1118H128ZM169%201260H379L586%201571H308Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(708.7578125%20133)%20scale(0.052734375%20-0.052734375)%22%20d%3D%22M440%20-22C605%20-22%20713%2051%20767%20155H777V0H1061V753C1061%201024%20827%201132%20587%201132C337%201132%20157%201021%20100%20827L375%20781C399%20853%20470%20910%20586%20910C698%20910%20761%20856%20761%20761V756C761%20683%20682%20675%20490%20656C270%20635%2068%20563%2068%20313C68%2092%20227%20-22%20440%20-22ZM525%20189C426%20189%20356%20234%20356%20321C356%20411%20430%20454%20541%20470C607%20479%20726%20495%20763%20521V400C763%20282%20665%20189%20525%20189Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(324.0%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M698%20-20C997%20-20%201267%20166%201370%20469H1179C1104%20267%20907%20156%20705%20156C481%20156%20323%20304%20323%20585C323%20954%20549%201334%20922%201334C1113%201334%201262%201223%201270%201021H1460C1458%201329%201235%201510%20929%201510C444%201510%20139%201050%20139%20580C139%20206%20359%20-20%20698%20-20Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(351.00927734375%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M481%20-24C693%20-24%20788%20107%20838%20173H859L831%200H1006L1191%201118H1010L981%20939H966C938%201000%20891%201132%20675%201132C397%201132%20163%20912%20104%20557C45%20202%20202%20-24%20481%20-24ZM537%20137C326%20137%20248%20324%20287%20559C325%20788%20460%20971%20675%20971C879%20971%20961%20807%20920%20559C879%20311%20741%20137%20537%20137Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(373.71875%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M492%20-24C700%20-24%20792%20103%20840%20173H859L829%200H1004L1251%201490H1070L978%20934H966C937%20996%20885%201132%20663%201132C306%201132%2094%20777%2094%20425C94%20147%20248%20-24%20492%20-24ZM524%20137C355%20137%20276%20261%20276%20435C276%20688%20418%20971%20684%20971C851%20971%20931%20861%20931%20686C931%20432%20792%20137%20524%20137Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(396.39208984375%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M481%20-24C693%20-24%20788%20107%20838%20173H859L831%200H1006L1191%201118H1010L981%20939H966C938%201000%20891%201132%20675%201132C397%201132%20163%20912%20104%20557C45%20202%20202%20-24%20481%20-24ZM537%20137C326%20137%20248%20324%20287%20559C325%20788%20460%20971%20675%20971C879%20971%20961%20807%20920%20559C879%20311%20741%20137%20537%20137Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(419.1015625%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(429.5078125%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M492%201490H312L65%200H245Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(438.46875%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M535%20-24C756%20-24%20947%2085%201030%20261L863%20308C806%20201%20688%20135%20546%20135C341%20135%20267%20264%20267%20428C267%20447%20268%20467%20270%20487C823%20493%201060%20593%201060%20837C1060%201023%20920%201142%20704%201142C366%201142%2094%20819%2094%20427C94%20144%20259%20-24%20535%20-24ZM294%20623C344%20805%20466%20982%20686%20982C802%20982%20880%20926%20880%20841C880%20680%20741%20627%20294%20623Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(459.76904296875%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M528%20-24C745%20-24%20935%2093%201027%20290L861%20348C809%20227%20687%20137%20532%20137C350%20137%20274%20268%20274%20435C274%20683%20421%20971%20693%20971C836%20971%20917%20893%20931%20779L1107%20818C1078%201012%20919%201132%20697%201132C322%201132%2094%20787%2094%20433C94%20156%20258%20-24%20528%20-24Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(480.9248046875%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M691%201118H462L506%201384H326L282%201118H113L88%20964H256L142%20276C112%2095%20206%20-14%20402%20-14C451%20-14%20502%20-6%20538%206L527%20158C496%20152%20456%20146%20433%20146C341%20146%20308%20187%20325%20290L437%20964H666Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(493.0654296875%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M443%20-14C590%20-14%20722%2047%20822%20209L787%200H961L1146%201118H965L855%20448C823%20253%20680%20148%20523%20148C366%20148%20289%20252%20317%20423L431%201118H251L134%20408C87%20123%20219%20-14%20443%20-14Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(514.9619140625%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M66%200H246L362%20700C387%20851%20523%20960%20684%20960C728%20960%20774%20953%20790%20950L820%201131C799%201132%20756%201134%20730%201134C597%201134%20468%201059%20409%20946H397L425%201118H251Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(528.9091796875%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M481%20-24C693%20-24%20788%20107%20838%20173H859L831%200H1006L1191%201118H1010L981%20939H966C938%201000%20891%201132%20675%201132C397%201132%20163%20912%20104%20557C45%20202%20202%20-24%20481%20-24ZM537%20137C326%20137%20248%20324%20287%20559C325%20788%20460%20971%20675%20971C879%20971%20961%20807%20920%20559C879%20311%20741%20137%20537%20137Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(551.61865234375%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M-23%20-359H115L365%20208H159Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(562.259765625%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(572.666015625%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M443%20-14C590%20-14%20722%2047%20822%20209L787%200H961L1146%201118H965L855%20448C823%20253%20680%20148%20523%20148C366%20148%20289%20252%20317%20423L431%201118H251L134%20408C87%20123%20219%20-14%20443%20-14Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(594.5625%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M356%20664C388%20855%20533%20970%20698%20970C848%20970%20926%20875%20897%20701L780%200H960L1077%20704C1124%20987%20990%201132%20758%201132C611%201132%20488%201073%20392%20921L424%201118H251L65%200H245Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(616.44091796875%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(626.84716796875%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M-4%20-418H176L275%20178H292C318%20116%20373%20-24%20592%20-24C949%20-24%201160%20337%201160%20685C1160%20962%201005%201132%20759%201132C547%201132%20451%201007%20404%20939H395L425%201118H251ZM568%20137C405%20137%20324%20252%20324%20429C324%20687%20460%20971%20729%20971C901%20971%20979%20850%20979%20680C979%20433%20835%20137%20568%20137Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(649.5205078125%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M481%20-24C693%20-24%20788%20107%20838%20173H859L831%200H1006L1191%201118H1010L981%20939H966C938%201000%20891%201132%20675%201132C397%201132%20163%20912%20104%20557C45%20202%20202%20-24%20481%20-24ZM537%20137C326%20137%20248%20324%20287%20559C325%20788%20460%20971%20675%20971C879%20971%20961%20807%20920%20559C879%20311%20741%20137%20537%20137Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(672.22998046875%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M451%20-24C708%20-24%20904%20113%20936%20303C962%20462%20879%20568%20684%20616L522%20656C396%20687%20351%20728%20364%20805C380%20904%20498%20979%20636%20979C775%20979%20822%20907%20840%20827L1005%20857C1003%20871%201000%20885%20996%20899C960%201035%20853%201132%20639%201132C407%201132%20215%201004%20184%20818C157%20655%20242%20550%20437%20502L616%20458C721%20432%20762%20386%20751%20315C734%20217%20615%20134%20454%20134C325%20134%20246%20183%20235%20306L61%20277C61%20268%2062%20259%2063%20250C83%2074%20227%20-24%20451%20-24Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(691.74169921875%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M528%20-24C899%20-24%201133%20315%201133%20674C1133%20954%20967%201132%20697%201132C323%201132%2094%20788%2094%20433C94%20156%20258%20-24%20528%20-24ZM532%20137C351%20137%20274%20267%20274%20435C274%20683%20421%20971%20692%20971C875%20971%20952%20840%20952%20670C952%20424%20807%20137%20532%20137Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(713.9453125%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(724.3515625%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M481%20-24C693%20-24%20788%20107%20838%20173H859L831%200H1006L1191%201118H1010L981%20939H966C938%201000%20891%201132%20675%201132C397%201132%20163%20912%20104%20557C45%20202%20202%20-24%20481%20-24ZM537%20137C326%20137%20248%20324%20287%20559C325%20788%20460%20971%20675%20971C879%20971%20961%20807%20920%20559C879%20311%20741%20137%20537%20137Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(747.06103515625%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M492%20-24C700%20-24%20792%20103%20840%20173H859L829%200H1004L1251%201490H1070L978%20934H966C937%20996%20885%201132%20663%201132C306%201132%2094%20777%2094%20425C94%20147%20248%20-24%20492%20-24ZM524%20137C355%20137%20276%20261%20276%20435C276%20688%20418%20971%20684%20971C851%20971%20931%20861%20931%20686C931%20432%20792%20137%20524%20137Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(769.734375%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M535%20-24C756%20-24%20947%2085%201030%20261L863%20308C806%20201%20688%20135%20546%20135C341%20135%20267%20264%20267%20428C267%20447%20268%20467%20270%20487C823%20493%201060%20593%201060%20837C1060%201023%20920%201142%20704%201142C366%201142%2094%20819%2094%20427C94%20144%20259%20-24%20535%20-24ZM294%20623C344%20805%20466%20982%20686%20982C802%20982%20880%20926%20880%20841C880%20680%20741%20627%20294%20623Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(791.03466796875%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M492%201490H312L65%200H245Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(799.99560546875%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M481%20-24C693%20-24%20788%20107%20838%20173H859L831%200H1006L1191%201118H1010L981%20939H966C938%201000%20891%201132%20675%201132C397%201132%20163%20912%20104%20557C45%20202%20202%20-24%20481%20-24ZM537%20137C326%20137%20248%20324%20287%20559C325%20788%20460%20971%20675%20971C879%20971%20961%20807%20920%20559C879%20311%20741%20137%20537%20137Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(822.705078125%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M356%20664C388%20855%20533%20970%20698%20970C848%20970%20926%20875%20897%20701L780%200H960L1077%20704C1124%20987%20990%201132%20758%201132C611%201132%20488%201073%20392%20921L424%201118H251L65%200H245Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(844.58349609375%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M691%201118H462L506%201384H326L282%201118H113L88%20964H256L142%20276C112%2095%20206%20-14%20402%20-14C451%20-14%20502%20-6%20538%206L527%20158C496%20152%20456%20146%20433%20146C341%20146%20308%20187%20325%20290L437%20964H666Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(856.72412109375%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M535%20-24C756%20-24%20947%2085%201030%20261L863%20308C806%20201%20688%20135%20546%20135C341%20135%20267%20264%20267%20428C267%20447%20268%20467%20270%20487C823%20493%201060%20593%201060%20837C1060%201023%20920%201142%20704%201142C366%201142%2094%20819%2094%20427C94%20144%20259%20-24%20535%20-24ZM294%20623C344%20805%20466%20982%20686%20982C802%20982%20880%20926%20880%20841C880%20680%20741%20627%20294%20623Z%22%2F%3E%3Cpath%20fill%3D%22%230B3D6E%22%20transform%3D%22translate(878.0244140625%20184)%20scale(0.01806640625%20-0.01806640625)%22%20d%3D%22M210%20-13C281%20-13%20344%2044%20354%20113C365%20189%20313%20256%20232%20256C166%20256%20101%20204%2089%20134C75%2052%20133%20-13%20210%20-13Z%22%2F%3E%3C%2Fsvg%3E" width="900" height="240"><div class="head-actions"><span class="demo-label">DEMO INTEGRADA · 2027</span><a class="return-link" href="https://lectovia-web.aulanova-co.workers.dev/">Sitio Lectovía</a></div></header><div class="shell"><aside aria-label="Módulos"><div class="school"><span class="school-icon">LV</span><div><strong id="schoolName">Lectovía</strong><small id="schoolRole">Perfil de demostración</small></div></div><button id="moduleToggle" class="module-toggle" aria-controls="nav" aria-expanded="false"><span><small>MÓDULO ACTUAL</small><strong id="currentModule">Inicio</strong></span><span class="chevron">⌄</span></button><nav id="nav" aria-label="Módulos autorizados"></nav></aside><main id="main" tabindex="-1"><div class="notice"><strong>Demostración pública · Solo datos ficticios.</strong> Sin autenticación ni conexión a Supabase. 16 textos preliminares de muestra y 32 recursos; no ingreses información real. Los cambios se pierden al recargar. Audio opcional de voz adulta propia, sin subida.</div><details class="card session" id="sessionPanel"><summary>Perfil de demostración · <span id="sessionLabel"></span></summary><label>Simular identidad<select id="identity"></select></label><div class="actions"><button id="logout" type="button">Cerrar sesión ficticia</button><button id="resetAll" type="button" class="secondary">Reiniciar laboratorio</button></div></details><p id="shellStatus" role="status" aria-live="polite"></p><div id="workspace"></div><footer>Lectovía · Prototipo autónomo con datos sintéticos · No conectado a Supabase.</footer></main></div><template id="centralTemplate"><section class="hero"><div class="eyebrow">ADMINISTRACIÓN CENTRAL · 2027</div><h1>Administración general</h1><p>Establecimientos, licencias y responsables institucionales de Lectovía.</p></section><section class="panel"><h2>Resumen comercial</h2><div id="centralMetrics" class="demoMetrics"></div><h3>Establecimientos y licencias</h3><div id="centralSchoolCards" class="schoolCards"></div><label>Establecimiento<select id="schoolSelect"></select></label><p id="centralDetails"></p><div id="centralActions" class="actions"></div><h3>Responsable institucional</h3><div id="responsibleStatus"></div><form id="responsibleForm"><label>Nombre ficticio<input name="nombre" maxlength="100" required></label><label>Correo de prueba<input name="email" type="email" placeholder="responsable@example.invalid" required></label><button>Invitar responsable</button></form></section><section class="panel"><h2>Nuevo colegio ficticio</h2><form id="createSchool" class="grid"><label>Nombre<input name="nombre" maxlength="100" required></label><label>Comuna<input name="comuna" maxlength="100" required></label><label>Cupos<input name="cupos" type="number" min="1" step="1" value="640" required></label><label>Tarifa CLP<input name="tarifa" type="number" min="0" step="1" value="2500" required></label><label>Inicio<input name="inicio" type="date" value="2027-03-01" required></label><label>Fin<input name="fin" type="date" value="2027-12-31" required></label><button>Crear colegio y licencia en borrador</button></form><small>Los nuevos establecimientos quedan sin cursos hasta incorporar matrícula y cursos en una futura etapa.</small></section></template><template id="institutionTemplate"><section class="hero"><div class="eyebrow">GESTIÓN INSTITUCIONAL · 2027</div><h1>Profesionales y permisos</h1><p>Invita y organiza el equipo de evaluación de tu establecimiento.</p></section><section class="panel"><label hidden>Perfil<select id="actor"></select></label><h2 id="heading"></h2><p id="profile"></p><button id="reset" type="button" hidden>Reiniciar</button></section><p id="status" role="status" aria-live="polite"></p><section class="panel"><h2>Cursos autorizados</h2><ul id="courses"></ul><small>Esta vista muestra el alcance de evaluación e informes; no contiene fichas de estudiantes.</small></section><div id="management" hidden><div class="grid"><section class="panel"><h2>Invitar profesionales</h2><p id="readonly" hidden>La gestión de usuarios no está delegada a este perfil.</p><form id="invite"><label>Nombre ficticio<input id="name" maxlength="100" required></label><label>Correo de prueba<input id="email" type="email" placeholder="profesional@example.invalid" required></label><label>Perfil<select id="role"></select></label><fieldset id="courseFields"><legend>Cursos asignados</legend><div id="inviteCourses"></div></fieldset><label id="reportField"><input id="reports" type="checkbox">Autorizar informes de cursos asignados</label><button>Crear invitación simulada</button></form></section><section class="panel"><h2>Equipo del establecimiento</h2><div id="users"></div></section></div><section class="panel"><h2>Registro de operaciones</h2><ol id="events"></ol></section></div></template><template id="evaluationTemplate"><section class="hero"><div class="eyebrow">EVALUACIÓN Y SEGUIMIENTO · 2027</div><h1>Evaluar lectura</h1><p>Registro de lectura oral, calidad lectora, prosodia y apoyos pedagógicos.</p></section><section class="panel"><h2>Preparar evaluación</h2><div class="grid"><label hidden>Perfil<select id="actor"></select></label><label>Curso autorizado<select id="course"></select></label><label>Estudiante<select id="student"></select></label><label>Instrumento preliminar<select id="instrument"></select></label><p id="instrumentMeta"></p><label>Período<select id="period"><option value="marzo">Marzo</option><option value="julio">Julio</option><option value="noviembre">Noviembre</option><option value="adicional">Adicional</option></select></label></div></section><section class="panel"><h2 id="title"></h2><div class="recording-box"><label><input id="audioOpt" type="checkbox"> Grabar mi propia voz de prueba</label><label><input id="audioConsent" type="checkbox"> Autorizo esta captura de prueba y confirmo que no participan menores</label><p id="audioStatus">Sin audio.</p><audio id="audioPreview" controls hidden></audio><button id="discardAudio" type="button" class="secondary" hidden>Descartar audio y continuar sin grabación</button></div><label><input id="offlineSim" type="checkbox"> Simular caída de conexión</label><p id="netStatus" role="status"></p><div id="pendingStatus"></div><button id="retrySync" type="button" class="secondary">Reintentar sincronización simulada</button><h3>1. Registrar la lectura</h3><p id="phase" class="phase"></p><div class="metrics"><div class="metric"><small>Tiempo</small><strong id="clock"></strong></div><div class="metric"><small>Palabras</small><strong id="wordCount"></strong></div><div class="metric"><small>Errores</small><strong id="errorCount"></strong></div><div class="metric"><small>PCPM</small><strong id="pcpm"></strong></div><div class="metric"><small>Precisión</small><strong id="precision"></strong></div></div><div class="actions"><button id="start" type="button">Iniciar</button><button id="stop" type="button" class="secondary">Detener</button><button id="reset" type="button" class="secondary">Nueva evaluación</button></div><p>Selecciona el modo y pulsa una palabra. Puedes corregir las marcas después de detener. El cronómetro se detiene a los 60 segundos.</p><div class="actions"><button id="modeLast" type="button" class="secondary">Última palabra</button><button id="modeError" type="button" class="secondary">Marcar error</button><button id="noReader" type="button" class="secondary">No lector (0 palabras)</button></div><h3>2. Registrar palabras y errores</h3><div id="words" class="words"></div></section><section class="panel"><h2>3. Calidad lectora y prosodia</h2><label>Calidad lectora<select id="quality"></select></label><div id="prosody" class="grid"></div><label>Observaciones docentes (solo ficticias)<textarea id="notes" maxlength="1000"></textarea></label><fieldset class="quality-step"><legend>4. Reforzamiento pedagógico y QR</legend><p>Selecciona material de 1.º a 4.º básico según la necesidad observada, incluso para un estudiante de otro nivel.</p><label>Nivel del material <select id="resourceGrade"><option value="1">1.º básico</option><option value="2">2.º básico</option><option value="3">3.º básico</option><option value="4" selected>4.º básico</option></select></label><div id="resourcesList"></div><p id="resourceSelected"></p></fieldset><button id="save" type="button">Guardar evaluación</button><p id="status" role="status" aria-live="polite"></p></section><section id="histPanel" class="panel"><h2>Historial temporal del estudiante</h2><p>Los registros de este laboratorio no están guardados en un servidor.</p><div id="history"></div><button id="showReport" type="button">Ver informe individual</button> <button id="courseReport" type="button">Ver informe por curso y período</button><p id="reportHint"></p><div id="report" class="report"></div></section></template><script>
+/* Banco recuperado sin reescritura de Lectovía 0.18.0; pendiente de revisión pedagógica. Fuente Git: 9d328c07d50dca4ad29c0967707467ac545ebb36 */
+const BANCO=Object.freeze([{"codigo":"G01A","nivel":1,"titulo":"La gata","texto":"Lola tiene una gata. Se llama Luna. Luna duerme en una caja. Un día, Lola no la vio. ¿Dónde está Luna? Miró bajo la cama y junto a la mesa. ¡Aquí está! La gata salió de una bolsa. Lola le dio agua y la llevó al patio. Allí jugaron con una pelota roja. Al final, Luna volvió a su caja.","palabras":60,"version":1,"versionBanco":"0.1","estado":"pendiente_validacion","periodo":null},{"codigo":"G01B","nivel":1,"titulo":"El perro de Ana","texto":"Ana tiene un perro pequeño. Se llama Lolo. Una tarde, Lolo salió al patio. ¿Dónde está su pelota? Ana miró bajo la mesa. ¡Aquí está! El perro corrió feliz. Ana lanzó la pelota y Lolo la trajo. Luego los dos fueron a tomar agua. Al caer el sol, Ana entró a casa y Lolo se durmió junto a su cama.","palabras":60,"version":1,"versionBanco":"0.1","estado":"pendiente_validacion","periodo":null},{"codigo":"G02A","nivel":2,"titulo":"El volantín","texto":"Tomás salió con su abuela a la plaza. Llevaba un volantín azul que había hecho en casa. El viento movía las hojas de los árboles. ¿Podremos hacerlo volar? Su abuela le pidió que esperara un poco. Cuando llegó una ráfaga suave, Tomás corrió por el pasto. ¡Ya está en el aire! El volantín subió lentamente y su cola se movió como una serpiente. Otros niños miraron hacia el cielo. Una niña se acercó para preguntar cómo lo habían construido. Tomás le mostró los palitos y el papel. Después guardaron el hilo, recogieron sus cosas y regresaron a casa muy contentos.","palabras":100,"version":1,"versionBanco":"0.1","estado":"pendiente_validacion","periodo":null},{"codigo":"G02B","nivel":2,"titulo":"El nido","texto":"En el patio de la escuela, Sofía vio un pájaro que llevaba una ramita en el pico. ¿Adónde irá con ella? preguntó a su amigo Tomás. Los niños miraron desde lejos y descubrieron un nido entre las ramas de un árbol. ¡Está construyendo su casa! dijo Tomás. La profesora les pidió que no tocaran el nido. Durante varios días observaron al pájaro sin acercarse. A veces llevaba hojas secas y otras veces traía pequeñas fibras. Una mañana dejaron de verlo por un rato, pero pronto regresó. Los niños dibujaron lo que habían observado y aprendieron a cuidar a los animales sin molestarlos.","palabras":102,"version":1,"versionBanco":"0.1","estado":"pendiente_validacion","periodo":null},{"codigo":"G03A","nivel":3,"titulo":"Una visita al huerto","texto":"El viernes, la profesora llevó al curso al huerto de la escuela. Los estudiantes encontraron plantas de distintos tamaños y colores. Algunas tenían flores pequeñas, mientras otras apenas mostraban sus primeras hojas. ¿Por qué esta planta crece más rápido que aquella? preguntó Emilia. La profesora explicó que cada especie necesita condiciones diferentes de luz, agua y temperatura. Cristóbal descubrió una lombriz entre las raíces. ¡Miren cómo se mueve! Todos observaron con atención, sin tocarla. Luego formaron grupos para medir las plantas y registrar sus resultados en un cuaderno. Antes de regresar a la sala, recogieron las herramientas y regaron la tierra con cuidado. Durante la semana siguiente, cada grupo volvió al huerto para comprobar los cambios. Así comprendieron que observar con paciencia permite descubrir detalles que al principio pasan inadvertidos.","palabras":130,"version":1,"versionBanco":"0.1","estado":"pendiente_validacion","periodo":null},{"codigo":"G03B","nivel":3,"titulo":"El mapa del patio","texto":"Durante una clase, la profesora entregó a cada grupo una hoja grande para dibujar un mapa del patio. Vicente observó las puertas, los árboles y los bancos antes de comenzar. ¿Cómo podemos mostrar dónde está la biblioteca? preguntó. Sus compañeros propusieron usar símbolos y escribir una pequeña explicación al costado. Dibujaron la cancha como un rectángulo y marcaron los árboles con círculos verdes. ¡Nos falta el camino hacia la entrada! recordó una niña. El grupo volvió a observar el patio y corrigió el dibujo. Después intercambiaron sus mapas con otro equipo. Cada grupo debía encontrar un lugar siguiendo las indicaciones del mapa recibido. Algunos símbolos eran difíciles de entender, así que los estudiantes los cambiaron por otros más claros. Al finalizar, comprendieron que un mapa permite representar un espacio y comunicar información útil a otras personas.","palabras":136,"version":1,"versionBanco":"0.1","estado":"pendiente_validacion","periodo":null},{"codigo":"G04A","nivel":4,"titulo":"El puente de papel","texto":"Durante una clase de ciencias, la profesora propuso construir un puente utilizando solamente papel y cinta adhesiva. Los equipos debían conseguir que su estructura soportara varias monedas sin doblarse. ¿Cómo podemos hacer que el papel sea más resistente? preguntó Vicente. Su compañera Antonia sugirió plegarlo como un acordeón, mientras otro integrante prefirió enrollar las hojas. Después de discutir las ideas, decidieron probar ambas soluciones. El primer puente se hundió cuando colocaron la tercera moneda. ¡No puede ser! exclamó Vicente, sorprendido. En lugar de abandonar el trabajo, revisaron los puntos débiles de la estructura y distribuyeron mejor el peso. La segunda construcción soportó doce monedas. Los estudiantes anotaron sus observaciones y explicaron al curso por qué habían cambiado el diseño. Al finalizar, compararon sus resultados con los de otros equipos. Descubrieron que no existía una única solución y que los errores podían entregar información valiosa. La profesora destacó la importancia de formular preguntas, comprobar las ideas y comunicar los descubrimientos con claridad.","palabras":161,"version":1,"versionBanco":"0.1","estado":"pendiente_validacion","periodo":null},{"codigo":"G04B","nivel":4,"titulo":"La radio escolar","texto":"El curso decidió preparar un programa de radio para compartir noticias de la escuela. Primero organizaron los temas y distribuyeron las responsabilidades. Algunos estudiantes redactaron preguntas, mientras otros practicaron la lectura de los anuncios. ¿Cómo podemos conseguir que todos comprendan nuestro mensaje? preguntó la profesora. Los niños acordaron hablar con claridad, respetar las pausas y evitar los ruidos innecesarios. Durante el primer ensayo, una grabación quedó demasiado baja. ¡Casi no se escucha la entrevista! comentó una estudiante. El equipo revisó la distancia entre el micrófono y los participantes, y realizó una segunda prueba. Esta vez las voces se distinguían mejor. También incorporaron una breve sección sobre los cuidados del patio y otra dedicada a recomendar libros. Antes de publicar el programa, escucharon la grabación completa y corrigieron algunos anuncios que resultaban confusos. Finalmente, presentaron el trabajo a sus compañeros y recibieron sugerencias para una próxima edición. Comprendieron que comunicar una noticia requiere organizar la información, comprobar los datos y considerar a quienes escucharán el mensaje.","palabras":165,"version":1,"versionBanco":"0.1","estado":"pendiente_validacion","periodo":null},{"codigo":"G05A","nivel":5,"titulo":"El agua de la niebla","texto":"En algunas zonas del norte de Chile, las lluvias son escasas, pero la niebla aparece con frecuencia cerca de la costa. Sus diminutas gotas pueden quedar atrapadas en redes especiales instaladas en lugares elevados. Estos dispositivos se conocen como atrapanieblas. ¿Cómo es posible obtener agua sin que llueva? Cuando el viento empuja la niebla contra la malla, las gotas se unen y aumentan de tamaño hasta deslizarse hacia un canal. Desde allí, el agua llega a un depósito. Durante una visita educativa, un grupo de estudiantes observó este proceso. ¡La red está completamente mojada! exclamó una niña, aunque el suelo permanecía seco. El guía explicó que la cantidad de agua recolectada depende de la humedad, la velocidad del viento y las características del terreno. También señaló que el agua destinada al consumo humano necesita controles de calidad y tratamiento cuando corresponda. Los estudiantes compararon esta tecnología con otros métodos de recolección y reflexionaron sobre sus ventajas y limitaciones. Al regresar a la escuela, diseñaron pequeños modelos para investigar cómo influía la orientación de las redes. Comprendieron que una solución tecnológica puede surgir de la observación cuidadosa de fenómenos naturales y de las necesidades de una comunidad.","palabras":196,"version":1,"versionBanco":"0.1","estado":"pendiente_validacion","periodo":null},{"codigo":"G05B","nivel":5,"titulo":"Un suelo lleno de vida","texto":"El suelo parece inmóvil cuando lo observamos desde la superficie, pero contiene organismos que participan en procesos esenciales para los ecosistemas. Las lombrices, los hongos y numerosos microorganismos intervienen en la transformación de restos vegetales. ¿Qué ocurre con una hoja que cae al suelo? En condiciones adecuadas, diferentes organismos contribuyen a descomponerla y a liberar sustancias que pueden ser aprovechadas por las plantas. Un grupo escolar comparó muestras de tierra obtenidas en dos sectores del jardín. ¡Esta muestra tiene muchas raíces pequeñas! observó una estudiante. Los participantes registraron el color, la humedad y los restos visibles sin afirmar que esas características permitieran conocer todos los organismos presentes. Después investigaron cómo la cobertura vegetal ayuda a proteger el terreno frente a la erosión. Descubrieron que la lluvia y el viento pueden transportar partículas cuando el suelo queda expuesto. Para observar este fenómeno, prepararon dos recipientes con tierra y aplicaron cantidades semejantes de agua. Uno tenía una cubierta de hojas y el otro permanecía descubierto. Compararon el material arrastrado y discutieron las limitaciones de su modelo. Finalmente, propusieron mantener vegetación en algunos espacios del patio y evitar remover innecesariamente la tierra. Comprendieron que conservar el suelo requiere considerar tanto sus componentes visibles como los procesos que ocurren en su interior.","palabras":208,"version":1,"versionBanco":"0.1","estado":"pendiente_validacion","periodo":null},{"codigo":"G06A","nivel":6,"titulo":"El sonido bajo el mar","texto":"Aunque desde la superficie el océano parece silencioso, bajo el agua existe una gran variedad de sonidos. Las olas, los animales y las actividades humanas producen vibraciones que se propagan a través del medio acuático. Algunas ballenas utilizan señales sonoras para comunicarse a grandes distancias. ¿Por qué resulta tan importante escuchar en un ambiente donde la luz disminuye con la profundidad? Para numerosas especies, el sonido permite localizar alimento, reconocer obstáculos y mantener contacto con otros individuos. Un equipo escolar escuchó grabaciones obtenidas mediante hidrófonos, instrumentos diseñados para captar sonidos submarinos. ¡Ese silbido parece una conversación! comentó un estudiante. La investigadora aclaró que interpretar una señal requiere estudiar su frecuencia, duración y contexto, pues una semejanza con la voz humana no demuestra que tenga el mismo significado. Además, explicó que el ruido generado por embarcaciones puede interferir con determinadas señales biológicas. Los estudiantes elaboraron un registro de los sonidos y compararon sus características. Algunos eran breves y repetitivos; otros se prolongaban durante varios segundos. Al terminar, discutieron posibles medidas para reducir la contaminación acústica marina. Entre ellas mencionaron modificar ciertas rutas de navegación y mejorar el diseño de los motores. Sin embargo, reconocieron que cada propuesta debía considerar tanto la protección de los ecosistemas como las necesidades del transporte. La experiencia les permitió comprender que investigar el océano exige combinar conocimientos de física, biología y tecnología.","palabras":226,"version":1,"versionBanco":"0.1","estado":"pendiente_validacion","periodo":null},{"codigo":"G06B","nivel":6,"titulo":"La energía del viento","texto":"El viento puede mover las aspas de un aerogenerador y permitir la producción de electricidad. ¿Por qué no se instala un aerogenerador en cualquier lugar? La velocidad del viento, las condiciones del terreno y la conexión a la red influyen en el funcionamiento de estos equipos. ¡La producción cambia durante el día! observó una estudiante al examinar un gráfico. El curso comparó registros de distintas horas y descubrió que la generación no era constante. También investigó cómo se estudian los posibles efectos sobre las aves y las comunidades cercanas. Para profundizar, los estudiantes construyeron una tabla con la energía registrada en diferentes intervalos. Antes de sumar los valores, revisaron si correspondían a potencia instantánea o a energía acumulada. La distinción les permitió evitar una comparación incorrecta. El equipo discutió la necesidad de combinar distintas fuentes de energía y de adaptar el consumo a las condiciones de suministro. No intentó calcular la producción de una instalación real con sus datos escolares. En cambio, explicó qué información adicional necesitaría para hacerlo. Finalmente, presentó un esquema que relacionaba el movimiento del aire, la transformación de energía y la distribución eléctrica. La actividad mostró que aprovechar un recurso renovable requiere conocimientos técnicos y decisiones que consideren las características del territorio y las necesidades de quienes lo habitan.","palabras":213,"version":1,"versionBanco":"0.1","estado":"pendiente_validacion","periodo":null},{"codigo":"G07A","nivel":7,"titulo":"La memoria de los objetos","texto":"En el museo local, una exposición reunía herramientas, fotografías y cartas pertenecientes a distintas generaciones de habitantes de la ciudad. A primera vista, algunos objetos parecían insignificantes: una llave oxidada, una libreta de almacén o un boleto de tren. Sin embargo, cada pieza podía revelar aspectos de la vida cotidiana que rara vez aparecen en los grandes relatos históricos. ¿Qué información puede proporcionar un objeto cuando desconocemos a su propietario? La encargada de la exposición explicó que los investigadores examinan los materiales, las marcas de fabricación y los documentos asociados para reconstruir su contexto. Un visitante encontró una fotografía de una antigua estación ferroviaria. ¡Mi abuelo trabajó allí! exclamó, antes de compartir un recuerdo familiar. Su testimonio aportó una pista interesante, aunque era necesario contrastarlo con otras evidencias. La memoria personal, señaló la encargada, puede conservar detalles valiosos, pero también presentar omisiones o confusiones. Por esta razón, los historiadores comparan fuentes de diferente procedencia y distinguen entre hechos comprobados e interpretaciones posibles. El grupo de estudiantes que recorría el museo decidió investigar la transformación de su barrio. Entrevistaron a vecinos, consultaron mapas y observaron fotografías tomadas en épocas distintas. Descubrieron que algunos cambios habían favorecido la conectividad, mientras otros habían modificado espacios de encuentro comunitario. Al preparar su informe, evitaron presentar una sola experiencia como representativa de todos los habitantes. Comprendieron que el patrimonio no consiste únicamente en conservar objetos antiguos, sino también en examinar críticamente las historias que estos permiten reconstruir. De ese modo, una pequeña colección puede abrir preguntas sobre la identidad, la convivencia y las decisiones que configuran el espacio compartido.","palabras":264,"version":1,"versionBanco":"0.1","estado":"pendiente_validacion","periodo":null},{"codigo":"G07B","nivel":7,"titulo":"El valor de una plaza","texto":"Los espacios públicos permiten que personas con intereses y necesidades diferentes compartan un territorio. ¿Cómo determinar si una plaza responde adecuadamente a las necesidades de su comunidad? La respuesta exige considerar aspectos como la accesibilidad, la seguridad y las oportunidades de encuentro. ¡No todos utilizamos este lugar de la misma manera! observó una estudiante durante una discusión. El curso examinó planos de una plaza y propuso consultar a distintos usuarios antes de sugerir modificaciones. Reconoció que una mejora para un grupo podría generar dificultades para otro. Para organizar la consulta, los estudiantes elaboraron preguntas abiertas sobre los horarios de uso, los desplazamientos y las actividades habituales. Evitaron formular preguntas que sugirieran una respuesta determinada. Después clasificaron las observaciones según los problemas identificados. Algunos vecinos valoraban las zonas tranquilas, mientras otros solicitaban espacios para actividades deportivas. Los estudiantes analizaron alternativas que permitieran compatibilizar ambas necesidades mediante una distribución cuidadosa del espacio. También consideraron la disponibilidad de sombra y el mantenimiento de las instalaciones. En lugar de presentar la opinión más frecuente como una solución definitiva, explicaron las limitaciones de la consulta y las perspectivas que todavía faltaba incorporar. Su propuesta incluía medidas que podrían evaluarse posteriormente mediante observaciones y nuevas conversaciones. La experiencia mostró que planificar un espacio compartido supone reconocer intereses legítimos que no siempre coinciden. Una decisión colectiva requiere argumentos, información pertinente y mecanismos que permitan revisar sus consecuencias.","palabras":230,"version":1,"versionBanco":"0.1","estado":"pendiente_validacion","periodo":null},{"codigo":"G08A","nivel":8,"titulo":"Decisiones en un mundo conectado","texto":"La circulación de información digital ha transformado la manera en que las comunidades conocen acontecimientos, intercambian opiniones y participan en decisiones colectivas. Una noticia puede difundirse en pocos minutos, incluso antes de que sus afirmaciones hayan sido verificadas. Esta rapidez facilita el acceso a conocimientos diversos, pero también plantea dificultades para distinguir entre evidencia, interpretación y especulación. ¿Basta con que una publicación sea compartida por miles de personas para considerarla confiable? La popularidad de un mensaje no garantiza su exactitud, puesto que las reacciones pueden depender de factores emocionales, expectativas previas o mecanismos de recomendación. Durante una actividad escolar, dos grupos analizaron publicaciones que describían un mismo fenómeno ambiental desde perspectivas diferentes. ¡Los titulares parecen contradecirse! observó una estudiante. Al revisar los documentos originales, descubrieron que ambas publicaciones utilizaban datos correspondientes a períodos distintos. La aparente contradicción surgía, en parte, de una comparación inadecuada. El profesor propuso examinar la procedencia de las cifras, identificar las unidades de medida y reconocer las limitaciones de cada estudio. También invitó a distinguir entre una explicación respaldada por datos y una conclusión que excedía lo que esos datos permitían afirmar. Los estudiantes elaboraron una síntesis en la que incorporaron las coincidencias, las discrepancias y las preguntas pendientes. En lugar de eliminar toda incertidumbre, explicaron por qué algunas respuestas requerían investigaciones adicionales. Esta experiencia mostró que la alfabetización digital implica mucho más que manejar dispositivos o localizar información rápidamente. Supone desarrollar criterios para evaluar argumentos, reconocer posibles sesgos y modificar las propias conclusiones cuando aparecen evidencias nuevas. Asimismo, exige responsabilidad al compartir contenidos que podrían afectar a otras personas. Una comunidad informada no es necesariamente aquella que dispone de más mensajes, sino la que cuenta con mejores herramientas para interpretarlos, discutirlos y tomar decisiones fundamentadas.","palabras":290,"version":1,"versionBanco":"0.1","estado":"pendiente_validacion","periodo":null},{"codigo":"G08B","nivel":8,"titulo":"Tecnología y decisiones colectivas","texto":"La incorporación de tecnologías en los servicios públicos puede modificar la forma en que las personas acceden a información y realizan trámites. ¿Es suficiente digitalizar un procedimiento para garantizar que resulte accesible? Las diferencias de conectividad, experiencia y disponibilidad de dispositivos pueden generar obstáculos. ¡Una solución rápida para algunos puede excluir a otros! señaló una estudiante. El curso examinó ejemplos de servicios digitales y discutió la necesidad de ofrecer alternativas de atención. Reconoció que evaluar una innovación exige considerar sus beneficios, costos y efectos sobre grupos diversos. Para analizar el problema, los estudiantes distinguieron entre la disponibilidad de una plataforma y la posibilidad efectiva de utilizarla. Una persona puede contar con acceso a internet y, sin embargo, encontrar dificultades para comprender instrucciones o completar formularios. El equipo elaboró criterios de evaluación relacionados con la claridad de los mensajes, la protección de los datos y la existencia de canales alternativos. También consideró las necesidades de quienes utilizan tecnologías de asistencia. Reconoció que una evaluación realizada exclusivamente por usuarios experimentados podría omitir obstáculos importantes. Durante la discusión, algunos participantes destacaron la reducción de tiempos de espera, mientras otros señalaron los costos de mantener distintos canales de atención. En vez de presentar estas perspectivas como incompatibles, buscaron condiciones bajo las cuales una implementación gradual permitiera comprobar sus efectos. La propuesta final incorporó mecanismos para recibir observaciones y corregir dificultades detectadas durante el funcionamiento. Los estudiantes comprendieron que la innovación no constituye un objetivo independiente de las necesidades humanas. Su valor depende de la manera en que contribuye a resolver problemas concretos sin introducir barreras injustificadas.","palabras":262,"version":1,"versionBanco":"0.1","estado":"pendiente_validacion","periodo":null}].map(Object.freeze));
+function instrumentosNivel(n){return BANCO.filter(t=>t.nivel===n)}
+function instrumentoCodigo(c,n){const t=BANCO.find(t=>t.codigo===c&&t.nivel===n);if(!t)throw Error('Instrumento no corresponde al nivel');return t}
+
+function crearAplicacionBanco(){const app=crearAplicacion();for(let n=1;n<=8;n++){if(n===4||n===5)continue;const curso='A'+n;app.inst.cursos.push({id:curso,colegio:'A',nombre:n+'° básico A'});app.trabajo.estudiantes.push({id:'EB'+n,curso,nombre:'Estudiante ficticio '+n+'°'})}for(const c of app.comercial.colegios)c.matriculados=app.trabajo.estudiantes.filter(e=>app.inst.cursos.some(k=>k.id===e.curso&&k.colegio===c.id)).length;return app}
+function instrumentosCurso(app,curso){const c=cursosIntegrados(app).find(x=>x.id===curso);if(!c)throw Error('Curso no autorizado');return instrumentosNivel(Number(c.nombre.match(/^([1-8])°/)?.[1]))}
+function guardarBanco(app,d){const a=exigirArea(app,'evaluacion'),c=app.comercial.colegios.find(x=>x.id===a.colegio);if(!c||!resumenLicencia(c.licencia,c.matriculados,app.fecha).vigente)throw Error('Licencia no vigente');
+ const st=estudiantesVisibles(app.inst,app.trabajo,a.id,d.curso).find(x=>x.id===d.estudiante);if(!st)throw Error('Estudiante no autorizado');
+ const t=instrumentosCurso(app,d.curso).find(x=>x.codigo===d.texto);if(!t||d.version!==t.version)throw Error('Instrumento o versión no válida');
+ if(!Number.isSafeInteger(d.ultima)||d.ultima<0||d.ultima>t.palabras||!Array.isArray(d.marcas)||new Set(d.marcas).size!==d.marcas.length||d.marcas.some(n=>!Number.isSafeInteger(n)||n<1||n>d.ultima))throw Error('Marcas de lectura inválidas');
+ if(!['marzo','julio','noviembre','adicional'].includes(d.periodo)||!['No lector','Silábica','Palabra a palabra','Unidades cortas','Fluida'].includes(d.calidad)||(d.ultima===0)!==(d.calidad==='No lector'))throw Error('Completa período y calidad lectora');
+ const metricas=calcularMetricas({palabras:d.ultima,errores:d.marcas.length,segundos:d.segundos}),prosodia=validarProsodia(d.prosodia);
+ const r={id:'EV'+app.trabajo.seq++,actor:a.id,curso:d.curso,estudiante:st.id,texto:t.codigo,versionInstrumento:t.version,tituloInstrumento:t.titulo,periodo:d.periodo,calidad:d.calidad,segundos:d.segundos,ultima:d.ultima,marcas:[...d.marcas],metricas,prosodia,modalidad:'sin_audio',observaciones:String(d.observaciones??'').slice(0,1000),instrumentoPreliminar:true};app.trabajo.registros.push(r);return {...r,marcas:[...r.marcas]}
+}
+
+
+const recursos=Object.freeze([
+  {
+    "id": "L01",
+    "nivel": 1,
+    "nombre": "Grupos consonánticos",
+    "url": "https://drive.google.com/drive/folders/1cIjwN8bB1hI1qcwOWqJ9MnoSwPZiNzUb"
+  },
+  {
+    "id": "L02",
+    "nivel": 1,
+    "nombre": "Unión de sílabas",
+    "url": "https://drive.google.com/drive/folders/1i0j8YDP0HeZoUOLpPdsFD6jIS3bJqoE-"
+  },
+  {
+    "id": "L03",
+    "nivel": 1,
+    "nombre": "Precisión lectora",
+    "url": "https://drive.google.com/drive/folders/1JdMhrljDkZSzELaTF_f0PjbAUc9nnYMs"
+  },
+  {
+    "id": "L04",
+    "nivel": 1,
+    "nombre": "Lectura repetida",
+    "url": "https://drive.google.com/drive/folders/1vFI8_Z4ELDtOC9qqrqDuDigzpuA8_4TA"
+  },
+  {
+    "id": "L05",
+    "nivel": 1,
+    "nombre": "Entonación y expresividad",
+    "url": "https://drive.google.com/drive/folders/1aESZ4w5Qz3JCOqcYUWiOx-EF4uw4LkvJ"
+  },
+  {
+    "id": "L06",
+    "nivel": 1,
+    "nombre": "Signos de puntuación",
+    "url": "https://drive.google.com/drive/folders/1wtIUSZmC9WiH8ly7btzF4gfXPp70M5b8"
+  },
+  {
+    "id": "L07",
+    "nivel": 1,
+    "nombre": "Reconocimiento de palabras",
+    "url": "https://drive.google.com/drive/folders/1JiwMZyUNPXWcuSmazW0ItHwQjDiorkTi"
+  },
+  {
+    "id": "L08",
+    "nivel": 1,
+    "nombre": "Fluidez lectora",
+    "url": "https://drive.google.com/drive/folders/1u2JcWCS4RufseYyq90cWHzjMVa4MfC0K"
+  },
+  {
+    "id": "L09",
+    "nivel": 2,
+    "nombre": "Grupos consonánticos",
+    "url": "https://drive.google.com/drive/folders/1eRplJPs6KT0o-DA7KvoFCsntSKzZ61MJ"
+  },
+  {
+    "id": "L10",
+    "nivel": 2,
+    "nombre": "Unión de sílabas",
+    "url": "https://drive.google.com/drive/folders/1bEX03bl605hEJMK5iRsuu2elAJ0VAbav"
+  },
+  {
+    "id": "L11",
+    "nivel": 2,
+    "nombre": "Precisión lectora",
+    "url": "https://drive.google.com/drive/folders/17mxY_lPUl3am0DyP_ux2AFM8v_mJ2qgo"
+  },
+  {
+    "id": "L12",
+    "nivel": 2,
+    "nombre": "Lectura repetida",
+    "url": "https://drive.google.com/drive/folders/18iQNAbPMb6mR3FlfLRcmOdiJm-QejINt"
+  },
+  {
+    "id": "L13",
+    "nivel": 2,
+    "nombre": "Entonación y expresividad",
+    "url": "https://drive.google.com/drive/folders/1Zy6nxOV_mzoDsETvv2Xvc_envcB7RN10"
+  },
+  {
+    "id": "L14",
+    "nivel": 2,
+    "nombre": "Signos de puntuación",
+    "url": "https://drive.google.com/drive/folders/1vQngQL-Ym6W7JqsLc45p_06Akse8GKdn"
+  },
+  {
+    "id": "L15",
+    "nivel": 2,
+    "nombre": "Reconocimiento de palabras",
+    "url": "https://drive.google.com/drive/folders/1pLC6caVgTjX-D9WpoY3RMQ9zR5ZasoTu"
+  },
+  {
+    "id": "L16",
+    "nivel": 2,
+    "nombre": "Fluidez lectora",
+    "url": "https://drive.google.com/drive/folders/1-ULgGbXly-cF4qE8P4wDbHdqLUwNQ0eI"
+  },
+  {
+    "id": "L17",
+    "nivel": 3,
+    "nombre": "Grupos consonánticos",
+    "url": "https://drive.google.com/drive/folders/1pVmBfa8Ti5h2PYtLC9WC-Rhp9jUtw7ZJ"
+  },
+  {
+    "id": "L18",
+    "nivel": 3,
+    "nombre": "Unión de sílabas",
+    "url": "https://drive.google.com/drive/folders/1Dr1ocxpeeZhPjQfaKoyjIAwllk_nb8dY"
+  },
+  {
+    "id": "L19",
+    "nivel": 3,
+    "nombre": "Precisión lectora",
+    "url": "https://drive.google.com/drive/folders/1wP56O0TnSbrWccPbHCWLNNUqFmKu9R3s"
+  },
+  {
+    "id": "L20",
+    "nivel": 3,
+    "nombre": "Lectura repetida",
+    "url": "https://drive.google.com/drive/folders/1Em7C_QPLpYyOs-ng5XI1lQ8XOI4ppTIi"
+  },
+  {
+    "id": "L21",
+    "nivel": 3,
+    "nombre": "Entonación y expresividad",
+    "url": "https://drive.google.com/drive/folders/1m85IVZIc8M-f0DVucbCdJnaarhNzbKkU"
+  },
+  {
+    "id": "L22",
+    "nivel": 3,
+    "nombre": "Signos de puntuación",
+    "url": "https://drive.google.com/drive/folders/1dBSlIy-klnNdYWVRgwlj7Ufg6CK-oosr"
+  },
+  {
+    "id": "L23",
+    "nivel": 3,
+    "nombre": "Reconocimiento de palabras",
+    "url": "https://drive.google.com/drive/folders/1qxM3dCPLdPz-t5jVg0L09Psp3wwglwoD"
+  },
+  {
+    "id": "L24",
+    "nivel": 3,
+    "nombre": "Fluidez lectora",
+    "url": "https://drive.google.com/drive/folders/1F5mRtU5aY640Xl1ocExfc6uZc2k6PmTR"
+  },
+  {
+    "id": "L25",
+    "nivel": 4,
+    "nombre": "Grupos consonánticos",
+    "url": "https://drive.google.com/drive/folders/11tDCmGhsmq1CgXiYlRc01wfCKWc-rPDI"
+  },
+  {
+    "id": "L26",
+    "nivel": 4,
+    "nombre": "Unión de sílabas",
+    "url": "https://drive.google.com/drive/folders/16Yhowc31B81lkb76ZgEU2It_9014mNZx"
+  },
+  {
+    "id": "L27",
+    "nivel": 4,
+    "nombre": "Precisión lectora",
+    "url": "https://drive.google.com/drive/folders/1sn39uIMsHL_3indWAaIphDb2Rb98l_rl"
+  },
+  {
+    "id": "L28",
+    "nivel": 4,
+    "nombre": "Lectura repetida",
+    "url": "https://drive.google.com/drive/folders/1sU2Rz8b8rplz-LWVl_RU5halQ-Yb0blT"
+  },
+  {
+    "id": "L29",
+    "nivel": 4,
+    "nombre": "Entonación y expresividad",
+    "url": "https://drive.google.com/drive/folders/1NQUcIP87yHBMl8JRpglcfdV59cSCPjvT"
+  },
+  {
+    "id": "L30",
+    "nivel": 4,
+    "nombre": "Signos de puntuación",
+    "url": "https://drive.google.com/drive/folders/1NeZlhr0m0eYceoMTQqxmAMDpvonbog4R"
+  },
+  {
+    "id": "L31",
+    "nivel": 4,
+    "nombre": "Reconocimiento de palabras",
+    "url": "https://drive.google.com/drive/folders/1eL_q6sUub82empcitZhDO3q-UQMaTRNE"
+  },
+  {
+    "id": "L32",
+    "nivel": 4,
+    "nombre": "Fluidez lectora",
+    "url": "https://drive.google.com/drive/folders/1LLS-DeZEDS-gpgD8ksaWUq2ypc5denKP"
+  }
+].map(Object.freeze));
+function recursosNivel(n){return recursos.filter(r=>r.nivel===n)}
+function resolverRecursos(ids){if(!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.length>8)throw Error('Selección inválida');return ids.map(id=>{const r=recursos.find(x=>x.id===id);if(!r)throw Error('Recurso desconocido');return r})}
+
+// Encoder reutilizado del prototipo Lectovía 0.17.0. Conserva el aviso original.
+const QRLocal=(()=>{const modules={"./QR8bitByte":function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},"./QRBitBuffer":function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},"./QRErrorCorrectLevel":function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},"./QRMaskPattern":function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},"./QRMath":function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},"./QRMode":function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},"./QRPolynomial":function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},"./QRRSBlock":function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},"./QRUtil":function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},"./index":function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}},cache={};function require(n){if(!cache[n]){let m={exports:{}};cache[n]=m;modules[n](m,m.exports,require)}return cache[n].exports}return require("./index")})();
+function matrizQR(url){if(!/^https:\/\/drive\.google\.com\/drive\/folders\/[A-Za-z0-9_-]+$/.test(url))throw Error('Destino QR no autorizado');const q=new QRLocal(-1,1);q.addData(url);q.make();const n=q.getModuleCount();return Array.from({length:n},(_,r)=>Array.from({length:n},(_,c)=>q.isDark(r,c)))}
+function svgRecurso(url){const m=matrizQR(url),n=m.length;let d='';m.forEach((row,r)=>row.forEach((dark,c)=>{if(dark)d+='M'+(c+4)+' '+(r+4)+'h1v1h-1z'}));return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(n+8)+' '+(n+8)+'" role="img" aria-label="Código QR de recurso pedagógico"><rect width="100%" height="100%" fill="white"/><path d="'+d+'" fill="black"/></svg>'}
+
+function guardarApoyos(app,id,ids){const a=exigirArea(app,'evaluacion');const r=app.trabajo.registros.find(x=>x.id===id);if(!r||r.actor!==a.id||!puedeEvaluar(app.inst,a.id,r.curso)||!app.inst.cursos.some(c=>c.id===r.curso&&c.colegio===a.colegio))throw Error('Evaluación no autorizada');r.apoyos=resolverRecursos(ids).map(x=>x.id);return r.apoyos.slice()}
+function informeAlumno(app,curso,estudiante){return informeIntegrado(app,curso,estudiante).map(r=>({...r,recursos:resolverRecursos(r.apoyos||[])}))}
+function informeCurso(app,curso,periodo){const a=exigirArea(app,'evaluacion');if(!puedeInforme(app.inst,a.id,curso))throw Error('Informe no autorizado');if(!['marzo','julio','noviembre','adicional'].includes(periodo))throw Error('Periodo inválido');const estudiantes=app.trabajo.estudiantes.filter(e=>e.curso===curso);const filas=estudiantes.map(e=>{const rs=informeAlumno(app,curso,e.id).filter(r=>r.periodo===periodo);const r=rs.at(-1);return {estudiante:e.nombre,pcpm:r?r.metricas.pcpm:null,precision:r?r.metricas.precision:null,calidad:r?r.calidad:null}});const medidos=filas.filter(r=>r.pcpm!==null),precision=medidos.filter(r=>r.precision!==null);const promedio=(rows,k)=>rows.length?Math.round(rows.reduce((s,r)=>s+r[k],0)/rows.length*10)/10:null;return {periodo,total:filas.length,medidos:medidos.length,pendientes:filas.length-medidos.length,pcpm:promedio(medidos,'pcpm'),precision:promedio(precision,'precision'),filas}}
+
+
+// Cola temporal en memoria. Transporte simulado; no guarda datos en disco.
+function crearCola(){return {items:[]}}
+function encolar(q,d){
+ if(!d||typeof d.id!=='string'||!d.id||typeof d.actor!=='string'||!d.actor||typeof d.colegio!=='string'||!d.colegio)throw Error('Identificador de operación inválido');
+ if(q.items.some(x=>x.id===d.id))throw Error('Operación ya registrada');
+ if(d.audio&&(!Number.isSafeInteger(d.audio.size)||d.audio.size<=0||d.audio.size>20*1024*1024))throw Error('Audio inválido');
+ const item={id:d.id,actor:d.actor,colegio:d.colegio,audio:d.audio||null,estado:'pendiente',confirmada:false,audioConfirmado:false,error:null};
+ q.items.push(item);return item;
+}
+function pendientes(q,actor,colegio){return q.items.filter(x=>x.actor===actor&&x.colegio===colegio&&x.estado!=='confirmada')}
+async function sincronizar(item,{actor,colegio,online,autorizar,guardar,subir}){
+ if(item.actor!==actor||item.colegio!==colegio)throw Error('Operación de otra sesión');
+ if(item.estado==='confirmada'||item.estado==='enviando')return item.estado;
+ if(!online){item.estado='pendiente';item.error='Sin conexión';return item.estado}
+ item.estado='enviando';item.error=null;
+ try{
+  if(!await autorizar(item)){item.estado='bloqueada';item.error='Acceso o autorización no vigente';return item.estado}
+  if(!item.confirmada){await guardar(item.id);item.confirmada=true}
+  if(item.audio&&!item.audioConfirmado){if(!await autorizar(item)){item.estado='bloqueada';item.error='Autorización no vigente';return item.estado}await subir(item.id,item.audio);item.audioConfirmado=true}
+  item.audio=null;item.estado='confirmada';return item.estado
+ }catch(e){item.estado=item.confirmada?'audio_pendiente':'pendiente';item.error='Interrupción; reintentar con el mismo ID';return item.estado}
+}
+function crearTransportePrueba(){const evaluaciones=new Set(),audios=new Set();return {evaluaciones,audios,guardar:async id=>{evaluaciones.add(id)},subir:async id=>{if(!evaluaciones.has(id))throw Error('Evaluación no confirmada');audios.add(id)}}}
+
+// Captura de voz de prueba. No realiza subida ni persistencia.
+function crearCaptura({mediaDevices,Recorder,BlobType=Blob}){
+ let stream=null,rec=null,parts=[],generation=0,finish=null,failed=null;
+ const tracks=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
+ function cancelar(){generation++;if(finish)finish(null);finish=null;try{if(rec&&rec.state!=='inactive')rec.stop()}catch{}tracks();rec=null;parts=[];failed=null}
+ async function iniciar(){
+  if(rec||stream)throw Error('Grabación ya iniciada');
+  if(!mediaDevices?.getUserMedia||!Recorder)throw Error('Micrófono no disponible en este navegador');
+  const g=++generation;
+  const st=await mediaDevices.getUserMedia({audio:true});
+  if(g!==generation){st.getTracks().forEach(t=>t.stop());throw Error('Captura cancelada')}
+  stream=st;parts=[];failed=null;
+  try{rec=new Recorder(st);const r=rec;r.ondataavailable=e=>{if(g===generation&&e.data?.size)parts.push(e.data)};
+   r.onerror=()=>{if(g===generation){failed=Error('Fallo de grabación');tracks();if(finish)finish(null)}};
+   r.start()
+  }catch(e){cancelar();throw e}
+ }
+ async function detener(){
+  if(failed){const e=failed;cancelar();throw e}
+  if(!rec||rec.state==='inactive'){cancelar();throw Error('No hay grabación activa')}
+  const g=generation,r=rec;let blob;
+  try{blob=await new Promise((resolve,reject)=>{
+    let timeout=setTimeout(()=>reject(Error('No se pudo finalizar el audio')),5000);
+    finish=value=>{clearTimeout(timeout);resolve(value)};
+    r.onstop=()=>{if(g!==generation){finish?.(null);return}const b=new BlobType(parts,{type:r.mimeType||parts[0]?.type||'application/octet-stream'});finish?.(b)};
+    try{r.stop()}catch(e){clearTimeout(timeout);reject(e)}
+  });if(g!==generation||!blob||failed||!blob.size||blob.size>20*1024*1024||!/^audio\//.test(blob.type))throw Error('Audio no válido o interrumpido');return blob
+  }finally{if(g===generation){finish=null;tracks();rec=null;parts=[];failed=null}}
+ }
+ return {iniciar,detener,cancelar}
+}
+
+// Capa de dominio para administración; no sustituye autorización del servidor.
+const fechaValida = s => typeof s==='string' && /^\d{4}-\d{2}-\d{2}$/.test(s)
+  && Number.isFinite(Date.parse(s+'T00:00:00Z'))
+  && new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
+function validarLicencia(l) {
+  if(!l || typeof l!=='object' || typeof l.establecimientoId!=='string' || !l.establecimientoId.trim()
+    || !fechaValida(l.inicio) || !fechaValida(l.fin) || l.fin<l.inicio
+    || !Number.isSafeInteger(l.cupos) || l.cupos<=0
+    || !Number.isSafeInteger(l.tarifaClp) || l.tarifaClp<0
+    || !['borrador','activa','suspendida','cerrada'].includes(l.estado)
+    || !Number.isSafeInteger(l.cupos*l.tarifaClp)) throw new RangeError('Licencia inválida');
+  return {...l};
+}
+function resumenLicencia(licencia, matriculados, hoy) {
+  const l=validarLicencia(licencia);
+  if(!Number.isSafeInteger(matriculados)||matriculados<0||!fechaValida(hoy))
+    throw new RangeError('Parámetros inválidos');
+  const vigente=l.estado==='activa' && hoy>=l.inicio && hoy<=l.fin;
+  return {vigente,cuposDisponibles:Math.max(0,l.cupos-matriculados),
+    exceso:Math.max(0,matriculados-l.cupos),totalClp:l.cupos*l.tarifaClp,
+    puedeAgregar:vigente && matriculados<l.cupos};
+}
+function transicionLicencia(actual,destino) {
+  const transiciones={borrador:['activa','cerrada'],activa:['suspendida','cerrada'],
+    suspendida:['activa','cerrada'],cerrada:[]};
+  if(!Object.hasOwn(transiciones,actual)||!transiciones[actual].includes(destino))
+    throw new RangeError('Transición no permitida');
+  return destino;
+}
+
+const roles=['administrador','coordinador','docente'];
+const clean=v=>{const t=String(v??'').trim();if(!t||t.length>100)throw Error('Texto requerido, máximo 100 caracteres');return t};
+function crearEstado(){return {seq:4,userSeq:4,eventos:[],colegios:[
+ {id:'F001',nombre:'Colegio ficticio Norte',comuna:'Ovalle',matriculados:580,licencia:{establecimientoId:'F001',inicio:'2027-03-01',fin:'2027-12-31',cupos:640,tarifaClp:2500,estado:'activa'},usuarios:[{id:'U1',nombre:'Administrador de prueba',rol:'administrador',activo:true},{id:'U2',nombre:'Docente de prueba',rol:'docente',activo:true}]},
+ {id:'F002',nombre:'Colegio ficticio Valle',comuna:'Ovalle',matriculados:210,licencia:{establecimientoId:'F002',inicio:'2027-03-01',fin:'2027-12-31',cupos:320,tarifaClp:2500,estado:'activa'},usuarios:[{id:'U3',nombre:'Coordinación de prueba',rol:'coordinador',activo:true}]},
+ {id:'F003',nombre:'Colegio ficticio Sur',comuna:'Monte Patria',matriculados:0,licencia:{establecimientoId:'F003',inicio:'2027-03-01',fin:'2027-12-31',cupos:240,tarifaClp:4500,estado:'borrador'},usuarios:[]}]}}
+function obtener(s,id){const c=s.colegios.find(c=>c.id===id);if(!c)throw Error('Colegio no encontrado');return c}
+function evento(s,c,accion){s.eventos.unshift({colegio:c.nombre,accion,fecha:new Date().toISOString()})}
+function agregarColegio(s,d){const nombre=clean(d.nombre),comuna=clean(d.comuna);if(s.colegios.some(c=>c.nombre.toLowerCase()===nombre.toLowerCase()&&c.comuna.toLowerCase()===comuna.toLowerCase()))throw Error('Colegio duplicado');const id='F'+String(s.seq).padStart(3,'0');const licencia=validarLicencia({establecimientoId:id,inicio:d.inicio,fin:d.fin,cupos:d.cupos,tarifaClp:d.tarifaClp,estado:'borrador'});const c={id,nombre,comuna,matriculados:0,licencia,usuarios:[]};s.seq++;s.colegios.push(c);evento(s,c,'Colegio creado');return id}
+function editarLicencia(s,id,d){const c=obtener(s,id);if(c.licencia.estado!=='borrador')throw Error('Solo se editan borradores');c.licencia=validarLicencia({...c.licencia,cupos:d.cupos,tarifaClp:d.tarifaClp,inicio:d.inicio,fin:d.fin});evento(s,c,'Borrador editado')}
+function cambiarEstado(s,id,destino,hoy){const c=obtener(s,id);transicionLicencia(c.licencia.estado,destino);const candidato={...c.licencia,estado:destino};if(destino==='activa'&&(!resumenLicencia(candidato,c.matriculados,hoy).vigente||c.matriculados>c.licencia.cupos))throw Error('Revisa vigencia y cupos');c.licencia=candidato;evento(s,c,'Licencia: '+destino)}
+function ajustarMatricula(s,id,n,hoy){const c=obtener(s,id);if(!Number.isSafeInteger(n)||n<0)throw Error('Cantidad inválida');const r=resumenLicencia(c.licencia,c.matriculados,hoy);if(n>c.matriculados&&(!r.vigente||n>c.licencia.cupos))throw Error('No se permite aumentar: revisa vigencia y cupos');c.matriculados=n;evento(s,c,'Matrícula simulada actualizada')}
+function agregarUsuario(s,id,nombre,rol){const c=obtener(s,id);nombre=clean(nombre);if(!roles.includes(rol))throw Error('Rol inválido');if(c.usuarios.some(u=>u.nombre.toLowerCase()===nombre.toLowerCase()))throw Error('Usuario ficticio duplicado');c.usuarios.push({id:'U'+s.userSeq++,nombre,rol,activo:true});evento(s,c,'Usuario ficticio asignado')}
+function alternarUsuario(s,id,uid){const c=obtener(s,id),u=c.usuarios.find(x=>x.id===uid);if(!u)throw Error('Usuario no encontrado');if(u.activo&&u.rol==='administrador'&&c.usuarios.filter(x=>x.activo&&x.rol==='administrador').length===1)throw Error('No se puede desactivar el último administrador');u.activo=!u.activo;evento(s,c,'Usuario ficticio '+(u.activo?'habilitado':'deshabilitado'))}
+function resumenGlobal(s,hoy){return s.colegios.reduce((a,c)=>{const r=resumenLicencia(c.licencia,c.matriculados,hoy);a.colegios++;a.matriculados+=c.matriculados;if(r.vigente){a.vigentes++;a.cupos+=c.licencia.cupos;a.valor+=r.totalClp}return a},{colegios:0,vigentes:0,matriculados:0,cupos:0,valor:0})}
+
+// Simulación institucional: nunca constituye autorización del servidor.
+const perfiles=['administrador','coordinador','docente','evaluador'];
+const operadores=['docente','evaluador'];
+const limpio=(s,max=100)=>{if(typeof s!=='string'||!s.trim()||s.trim().length>max)throw Error('Texto inválido');return s.trim()};
+function crearInstituciones(){
+ const usuarios=[
+ {id:'A1',colegio:'A',nombre:'Administración A',rol:'administrador',estado:'activo',delegado:false,cursos:[],informes:false},
+ {id:'A2',colegio:'A',nombre:'Coordinación A',rol:'coordinador',estado:'activo',delegado:true,cursos:[],informes:false},
+ {id:'A3',colegio:'A',nombre:'Docente A',rol:'docente',estado:'activo',delegado:false,cursos:['A4'],informes:true},
+ {id:'A4',colegio:'A',nombre:'Equipo diferencial A',rol:'evaluador',estado:'activo',delegado:false,cursos:['A4','A5'],informes:false},
+ {id:'B1',colegio:'B',nombre:'Administración B',rol:'administrador',estado:'activo',delegado:false,cursos:[],informes:false}];
+ usuarios.forEach(u=>u.email=u.id.toLowerCase()+'@example.invalid');
+ return {seq:1,usuarios,cursos:[{id:'A4',colegio:'A',nombre:'4° básico A'},{id:'A5',colegio:'A',nombre:'5° básico A'},{id:'B4',colegio:'B',nombre:'4° básico B'}],eventos:[]};
+}
+function actor(s,id){const u=s.usuarios.find(u=>u.id===id&&u.estado==='activo');if(!u)throw Error('Acceso inactivo');return u}
+function objetivo(s,a,id){const u=s.usuarios.find(u=>u.id===id&&u.colegio===a.colegio);if(!u)throw Error('Perfil no disponible');return u}
+const gestiona=(a,rol)=>a.rol==='administrador'?['coordinador',...operadores].includes(rol):a.rol==='coordinador'&&a.delegado&&operadores.includes(rol);
+function exige(a,rol){if(!gestiona(a,rol))throw Error('No autorizado para gestionar este perfil')}
+function asignaciones(s,a,rol,cursos,informes){
+ if(!Array.isArray(cursos)||new Set(cursos).size!==cursos.length||cursos.some(id=>!s.cursos.some(c=>c.id===id&&c.colegio===a.colegio)))throw Error('Cursos no válidos para este colegio');
+ if(operadores.includes(rol)&&!cursos.length)throw Error('Asigna al menos un curso');
+ if(rol==='coordinador'&&(cursos.length||informes))throw Error('Coordinación tiene alcance institucional');
+ if(typeof informes!=='boolean'||(rol==='docente'&&!informes))throw Error('Permiso de informes inválido');
+ return {cursos:[...cursos],informes};
+}
+function registro(s,a,u,accion){s.eventos.unshift({colegio:a.colegio,actor:a.id,objetivo:u.id,accion,fecha:new Date().toISOString()})}
+function rolesPermitidos(s,id){const a=actor(s,id);return perfiles.filter(r=>gestiona(a,r))}
+function listarUsuarios(s,id){const a=actor(s,id);if(!['administrador','coordinador'].includes(a.rol))throw Error('Sin acceso a gestión de usuarios');return s.usuarios.filter(u=>u.colegio===a.colegio).map(u=>({...u,cursos:[...u.cursos]}))}
+function cursosVisibles(s,id){const a=actor(s,id);return s.cursos.filter(c=>c.colegio===a.colegio&&(!operadores.includes(a.rol)||a.cursos.includes(c.id))).map(c=>({...c}))}
+function puedeEvaluar(s,id,curso){return cursosVisibles(s,id).some(c=>c.id===curso)}
+function puedeInforme(s,id,curso){const a=actor(s,id);return puedeEvaluar(s,id,curso)&&(!operadores.includes(a.rol)||a.informes)}
+function invitar(s,id,d){const a=actor(s,id);exige(a,d.rol);const nombre=limpio(d.nombre),email=limpio(d.email,180).toLowerCase();if(!/^[a-z0-9._+-]+@example\.invalid$/.test(email))throw Error('Usa un correo ficticio @example.invalid');if(s.usuarios.some(u=>u.colegio===a.colegio&&u.email===email&&u.estado!=='revocado'))throw Error('Ya existe perfil o invitación');const permisos=asignaciones(s,a,d.rol,d.cursos,d.informes);const u={id:'I'+s.seq++,colegio:a.colegio,nombre,email,rol:d.rol,estado:'pendiente',delegado:false,...permisos};s.usuarios.push(u);registro(s,a,u,'Invitación simulada');return u.id}
+function editarAcceso(s,id,uid,d){const a=actor(s,id),u=objetivo(s,a,uid);exige(a,u.rol);if(u.estado==='revocado')throw Error('Perfil revocado');Object.assign(u,asignaciones(s,a,u.rol,d.cursos,d.informes));registro(s,a,u,'Accesos actualizados')}
+function delegar(s,id,uid,valor){const a=actor(s,id),u=objetivo(s,a,uid);if(a.rol!=='administrador'||u.rol!=='coordinador'||u.estado!=='activo'||typeof valor!=='boolean')throw Error('Delegación no permitida');u.delegado=valor;registro(s,a,u,'Delegación actualizada')}
+function revocar(s,id,uid){const a=actor(s,id),u=objetivo(s,a,uid);exige(a,u.rol);if(u.estado==='revocado')throw Error('Ya revocado');u.estado='revocado';u.delegado=false;registro(s,a,u,'Acceso institucional revocado')}
+function eventosVisibles(s,id){const a=actor(s,id);if(!['administrador','coordinador'].includes(a.rol))throw Error('Sin acceso a auditoría');return s.eventos.filter(e=>e.colegio===a.colegio).map(e=>({...e}))}
+// Solo el laboratorio puede representar aceptación; en producción la realiza el destinatario autenticado.
+function simularAceptacion(s,uid){const u=s.usuarios.find(x=>x.id===uid&&x.estado==='pendiente');if(!u)throw Error('Invitación no pendiente');u.estado='activo';s.eventos.unshift({colegio:u.colegio,actor:u.id,objetivo:u.id,accion:'Aceptación ficticia',fecha:new Date().toISOString()})}
+
+// Lectovia 1.0 — núcleo de evaluación independiente de la interfaz y de la nube.
+const PROSODIA = Object.freeze(['entonacion','pausas','ritmo','enfasis','expresividad']);
+const round1 = n => Math.round(n * 10) / 10;
+function calcularMetricas({palabras, errores, segundos}) {
+  if (!Number.isSafeInteger(palabras) || palabras < 0 ||
+      !Number.isSafeInteger(errores) || errores < 0 || errores > palabras ||
+      !Number.isFinite(segundos) || segundos <= 0 || segundos > 60)
+    throw new RangeError('Medición inválida');
+  const correctas = palabras - errores;
+  return Object.freeze({correctas, pcpm: round1(correctas * 60 / segundos),
+    precision: palabras === 0 ? null : round1(correctas * 100 / palabras),
+    ppm: round1(palabras * 60 / segundos)});
+}
+function validarProsodia(valor) {
+  if (valor === null) return null;
+  if (!valor || typeof valor !== 'object' || Array.isArray(valor) ||
+      ![Object.prototype, null].includes(Object.getPrototypeOf(valor)))
+    throw new TypeError('Prosodia inválida');
+  const claves = Object.keys(valor);
+  if (claves.some(k => !PROSODIA.includes(k))) throw new RangeError('Criterio desconocido');
+  const resultado = {};
+  for (const k of PROSODIA) {
+    const v = Object.hasOwn(valor,k) ? valor[k] : null;
+    if (v !== null && ![1,2,3].includes(v)) throw new RangeError('Nivel de prosodia inválido');
+    resultado[k] = v;
+  }
+  return Object.freeze(resultado);
+}
+
+const textosPrueba=[
+ {id:'T4',cursoNivel:4,titulo:'El pequeño huerto',texto:'En el patio del colegio crecía un pequeño huerto. Cada mañana, los niños regaban la tierra y observaban las hojas nuevas. Una abeja visitaba las flores mientras el viento movía las ramas. Al final de la semana, todos compartieron lo que habían aprendido sobre el cuidado de las plantas.'},
+ {id:'T5',cursoNivel:5,titulo:'El camino del agua',texto:'Después de una tarde de lluvia, un grupo de estudiantes salió a observar el paisaje. Descubrieron pequeñas corrientes que descendían por la ladera y se reunían cerca del camino. La profesora explicó que el agua transforma el suelo y alimenta a las plantas. Los estudiantes anotaron sus observaciones para compartirlas durante la siguiente clase.'}];
+function crearTrabajo(){return {seq:1,estudiantes:[{id:'E1',curso:'A4',nombre:'Estudiante A-01'},{id:'E2',curso:'A4',nombre:'Estudiante A-02'},{id:'E3',curso:'A5',nombre:'Estudiante A-03'},{id:'E4',curso:'B4',nombre:'Estudiante B-01'}],registros:[]}}
+function estudiantesVisibles(inst,w,actor,curso){if(!puedeEvaluar(inst,actor,curso))throw Error('Curso no autorizado');return w.estudiantes.filter(s=>s.curso===curso).map(s=>({...s}))}
+function textoCurso(inst,actor,curso){if(!puedeEvaluar(inst,actor,curso))throw Error('Curso no autorizado');const c=cursosVisibles(inst,actor).find(x=>x.id===curso);return textosPrueba.find(t=>c.nombre.startsWith(String(t.cursoNivel)+'°'))}
+function guardarEvaluacion(inst,w,actor,d){
+ const st=estudiantesVisibles(inst,w,actor,d.curso).find(x=>x.id===d.estudiante);
+ if(!st)throw Error('Estudiante no autorizado');
+ const t=textoCurso(inst,actor,d.curso);if(!t||d.texto!==t.id)throw Error('Instrumento no válido');
+ const palabras=t.texto.trim().split(/\s+/).length;
+ if(!Number.isSafeInteger(d.ultima)||d.ultima<0||d.ultima>palabras||!Array.isArray(d.marcas)||new Set(d.marcas).size!==d.marcas.length||d.marcas.some(n=>!Number.isSafeInteger(n)||n<1||n>d.ultima))throw Error('Marcas de lectura inválidas');
+ if(!['marzo','julio','noviembre','adicional'].includes(d.periodo)||!['No lector','Silábica','Palabra a palabra','Unidades cortas','Fluida'].includes(d.calidad))throw Error('Completa período y calidad lectora');
+ if((d.ultima===0)!==(d.calidad==='No lector'))throw Error('Revisa calidad y última palabra');
+ const metricas=calcularMetricas({palabras:d.ultima,errores:d.marcas.length,segundos:d.segundos});
+ const prosodia=validarProsodia(d.prosodia);const r={id:'EV'+w.seq++,actor,curso:d.curso,estudiante:st.id,texto:t.id,periodo:d.periodo,calidad:d.calidad,segundos:d.segundos,ultima:d.ultima,marcas:[...d.marcas],metricas,prosodia,modalidad:'sin_audio',observaciones:String(d.observaciones??'').slice(0,1000)};w.registros.push(r);return {...r,marcas:[...r.marcas]};
+}
+function historial(inst,w,actor,curso,estudiante){if(!estudiantesVisibles(inst,w,actor,curso).some(s=>s.id===estudiante))throw Error('Estudiante no autorizado');return w.registros.filter(r=>r.curso===curso&&r.estudiante===estudiante).map(r=>({...r,marcas:[...r.marcas]}))}
+function informe(inst,w,actor,curso,estudiante){if(!puedeInforme(inst,actor,curso))throw Error('Informe no autorizado');return historial(inst,w,actor,curso,estudiante)}
+
+// Orquestación de laboratorio: un solo estado en memoria, nunca autorización de producción.
+function crearAplicacion(){
+ const comercial=crearEstado(),inst=crearInstituciones(),trabajo=crearTrabajo();
+ comercial.colegios[0].id='A';comercial.colegios[0].licencia.establecimientoId='A';
+ comercial.colegios[1].id='B';comercial.colegios[1].licencia.establecimientoId='B';
+ comercial.colegios[2].id='C';comercial.colegios[2].licencia.establecimientoId='C';
+ // Los recuentos iniciales se ajustan a los estudiantes realmente simulados.
+ for(const c of comercial.colegios){c.matriculados=trabajo.estudiantes.filter(e=>inst.cursos.some(k=>k.id===e.curso&&k.colegio===c.id)).length;delete c.usuarios}
+ return {comercial,inst,trabajo,sesion:null,fecha:'2027-03-15'};
+}
+function entrar(app,id){
+ if(id==='central'){app.sesion={id:'central',rol:'central'};return}
+ const u=app.inst.usuarios.find(x=>x.id===id&&x.estado==='activo');
+ if(!u)throw Error('Perfil inactivo o inexistente');
+ app.sesion={id:u.id,rol:u.rol,colegio:u.colegio};
+}
+function salir(app){app.sesion=null}
+function sesionActual(app){
+ if(!app.sesion)throw Error('Selecciona una identidad de laboratorio');
+ if(app.sesion.rol==='central')return app.sesion;
+ const u=app.inst.usuarios.find(x=>x.id===app.sesion.id&&x.colegio===app.sesion.colegio&&x.estado==='activo');
+ if(!u){salir(app);throw Error('Membresía revocada')}
+ return {id:u.id,rol:u.rol,colegio:u.colegio};
+}
+function areas(app){
+ const a=sesionActual(app);
+ return a.rol==='central'?['central']:['administrador','coordinador'].includes(a.rol)?['institucional','evaluacion']:['evaluacion'];
+}
+function exigirArea(app,area){if(!areas(app).includes(area))throw Error('Área no autorizada');return sesionActual(app)}
+function crearColegioIntegrado(app,d){exigirArea(app,'central');return agregarColegio(app.comercial,d)}
+function habilitarResponsable(app,id,nombre,email){
+ exigirArea(app,'central');
+ if(!app.comercial.colegios.some(c=>c.id===id))throw Error('Colegio inexistente');
+ if(app.inst.usuarios.some(u=>u.colegio===id&&u.rol==='administrador'&&u.estado!=='revocado'))throw Error('Ya existe responsable institucional');
+ nombre=String(nombre??'').trim();email=String(email??'').trim().toLowerCase();
+ if(!nombre||nombre.length>100||!/^[a-z0-9._+-]+@example\.invalid$/.test(email))throw Error('Nombre y correo ficticio requeridos');
+ const u={id:'R'+app.inst.seq++,colegio:id,nombre,email,rol:'administrador',estado:'pendiente',delegado:false,cursos:[],informes:false};
+ app.inst.usuarios.push(u);app.inst.eventos.unshift({colegio:id,actor:'central',objetivo:u.id,accion:'Responsable inicial invitado',fecha:new Date().toISOString()});return u.id
+}
+function estadoLicenciaIntegrado(app,id,estado){exigirArea(app,'central');cambiarEstado(app.comercial,id,estado,app.fecha)}
+function equipoIntegrado(app){const a=exigirArea(app,'institucional');return listarUsuarios(app.inst,a.id)}
+function invitarIntegrado(app,d){const a=exigirArea(app,'institucional');return invitar(app.inst,a.id,d)}
+function editarIntegrado(app,id,d){const a=exigirArea(app,'institucional');editarAcceso(app.inst,a.id,id,d)}
+function revocarIntegrado(app,id){const a=exigirArea(app,'institucional');revocar(app.inst,a.id,id)}
+function delegarIntegrado(app,id,v){const a=exigirArea(app,'institucional');delegar(app.inst,a.id,id,v)}
+function aceptarLaboratorio(app,id){const a=sesionActual(app),u=app.inst.usuarios.find(x=>x.id===id);if(!u||u.estado!=='pendiente'||(a.rol==='central'?u.rol!=='administrador':a.colegio!==u.colegio||!rolesPermitidos(app.inst,a.id).includes(u.rol)))throw Error('Aceptación simulada no autorizada');simularAceptacion(app.inst,id)}
+function cursosIntegrados(app){const a=exigirArea(app,'evaluacion');return cursosVisibles(app.inst,a.id)}
+function guardarIntegrado(app,d){const a=exigirArea(app,'evaluacion'),c=app.comercial.colegios.find(x=>x.id===a.colegio);
+ // Decisión provisional: suspensión bloquea nuevas evaluaciones, no destruye ni oculta el historial.
+ if(!c||!resumenLicencia(c.licencia,c.matriculados,app.fecha).vigente)throw Error('Licencia no vigente: no se pueden guardar nuevas evaluaciones');
+ return guardarEvaluacion(app.inst,app.trabajo,a.id,d)
+}
+function historialIntegrado(app,curso,estudiante){const a=exigirArea(app,'evaluacion');return historial(app.inst,app.trabajo,a.id,curso,estudiante)}
+function informeIntegrado(app,curso,estudiante){const a=exigirArea(app,'evaluacion');return informe(app.inst,app.trabajo,a.id,curso,estudiante)}
+
+
+function crearDemoPresentacion(){const a=crearAplicacionBanco();entrar(a,'A3');for(const [periodo,texto,ultima,marcas,calidad,ritmo] of [['marzo','G04A',74,[5,12,31,59],'Unidades cortas',1],['julio','G04B',98,[18,45,67],'Unidades cortas',2],['noviembre','G04A',121,[26,86],'Fluida',3]]){const r=guardarBanco(a,{curso:'A4',estudiante:'E1',texto,version:1,periodo,calidad,ultima,marcas,segundos:60,prosodia:{entonacion:ritmo,pausas:ritmo,ritmo,enfasis:ritmo,expresividad:ritmo},observaciones:'Resultado ficticio para mostrar la evolución; no corresponde a un estudiante real.'});guardarApoyos(a,r.id,['L28','L29'])}salir(a);return a}
+let app=crearDemoPresentacion(),activeArea=null,leave=()=>true;let cola=crearCola(),transporte=crearTransportePrueba(),redSimulada=true;const redDisponible=()=>redSimulada&&navigator.onLine!==false;
+const by=id=>document.getElementById(id);
+const node=(t,txt)=>{const e=document.createElement(t);if(txt!==undefined)e.textContent=txt;return e};
+const choice=(v,t)=>{const e=node('option',t);e.value=v;return e};
+const roleLabel=r=>({central:'Administración Lectovía',administrador:'Administrador institucional',coordinador:'Coordinador',docente:'Profesor',evaluador:'Evaluador designado'}[r]||r);
+function refreshIdentities(){const current=app.sesion?.id||'';by('identity').replaceChildren(choice('','Elegir perfil de prueba'),choice('central','Lectovía · Administrador general'),...app.inst.usuarios.filter(u=>u.estado==='activo').map(u=>choice(u.id,(app.comercial.colegios.find(c=>c.id===u.colegio)?.nombre||u.colegio)+' · '+u.nombre)));by('identity').value=current}
+function status(t,bad=false){by('shellStatus').textContent=t;by('shellStatus').className=bad?'error':'ok'}
+const menuInfo={central:['Administración general','Colegios y licencias','GESTIÓN COMERCIAL'],dashboard:['Panel institucional','Indicadores y cobertura','GESTIÓN'],institucional:['Profesionales y permisos','Usuarios y accesos','GESTIÓN'],roster:['Cursos y estudiantes','Listados y perfiles','GESTIÓN'],evaluacion:['Evaluar lectura','Registro y prosodia','EVALUACIÓN Y SEGUIMIENTO'],history:['Seguimiento individual','Trayectoria lectora','EVALUACIÓN Y SEGUIMIENTO'],reports:['Informes','Individual y por curso','RECURSOS E INFORMES'],library:['Biblioteca y QR','Recursos de intervención','RECURSOS E INFORMES'],help:['Ayuda de la demo','Recorrido y continuidad','SOPORTE']};
+function visibleViews(){const a=sesionActual(app);if(a.rol==='central')return ['central','help'];const manager=['administrador','coordinador'].includes(a.rol),hasReports=cursosIntegrados(app).some(c=>puedeInforme(app.inst,a.id,c.id));return ['dashboard',...(manager?['institucional']:[]),'roster','evaluacion','history',...(hasReports?['reports']:[]),'library','help']}
+function requireView(view){if(!visibleViews().includes(view))throw Error('Módulo no autorizado')}
+function showArea(area){requireView(area);if(!leave())return false;by('workspace').replaceChildren();activeArea=area;leave=()=>true;for(const x of by('nav').children){if(x.dataset?.area){const active=x.dataset.area===area;x.className='module-button'+(active?' active':'');x.setAttribute('aria-pressed',String(active));}}by('currentModule').textContent=menuInfo[area][0];by('nav').classList.remove('open');by('moduleToggle').setAttribute('aria-expanded','false');if(area==='central')mountCentral();else if(area==='institucional')mountInstitution();else if(area==='evaluacion')mountEvaluation();else if(area==='dashboard')mountDashboard();else if(area==='roster')mountRoster();else if(area==='history'||area==='reports')mountTracking(area);else if(area==='library')mountLibrary();else mountHelp();return true}
+function sessionNav(){refreshIdentities();by('nav').replaceChildren();by('workspace').replaceChildren();activeArea=null;leave=()=>true;if(!app.sesion){by('sessionLabel').textContent='Sin sesión de prueba';by('schoolName').textContent='Lectovía';by('schoolRole').textContent='Sin sesión de prueba';by('currentModule').textContent='Inicio';by('logout').disabled=true;by('sessionPanel').open=true;return}const a=sesionActual(app),school=a.colegio?(app.comercial.colegios.find(c=>c.id===a.colegio)?.nombre||a.colegio):'Lectovía';by('schoolName').textContent=school;by('schoolRole').textContent=roleLabel(a.rol);by('sessionLabel').textContent=roleLabel(a.rol)+' · '+school;by('logout').disabled=false;let group='',i=0;const views=visibleViews();for(const area of views){const [label,desc,g]=menuInfo[area];if(g!==group){const el=node('div',g);el.className='nav-group';by('nav').append(el);group=g}const btn=node('button');btn.type='button';btn.className='module-button';btn.dataset.area=area;const n=node('span',String(++i).padStart(2,'0'));n.className='nav-num';const body=node('span'),title=node('span',label),sub=node('span',desc);title.className='nav-name';sub.className='nav-desc';body.append(title,sub);btn.append(n,body);btn.onclick=()=>{try{showArea(area)}catch(e){status(e.message,true)}};by('nav').append(btn)}showArea(views[0]);}
+by('moduleToggle').onclick=()=>{const open=by('moduleToggle').getAttribute('aria-expanded')!=='true';by('moduleToggle').setAttribute('aria-expanded',String(open));by('nav').classList.toggle('open',open)};
+by('identity').onchange=()=>{const next=by('identity').value;if(!leave()){refreshIdentities();return}try{if(next)entrar(app,next);else salir(app);sessionNav();status('Sesión ficticia seleccionada.')}catch(e){status(e.message,true);refreshIdentities()}};
+by('logout').onclick=()=>{if(!leave())return;salir(app);sessionNav();status('Sesión ficticia cerrada.')};
+by('resetAll').onclick=()=>{if(!confirm('¿Reiniciar todo el laboratorio? Se perderán los cambios.'))return;if(!leave())return;app=crearDemoPresentacion();cola=crearCola();transporte=crearTransportePrueba();redSimulada=true;sessionNav();status('Laboratorio reiniciado.')};
+
+const periodos=['marzo','julio','noviembre','adicional'];
+const nfmt=n=>n===null||n===undefined?'—':Number(n).toLocaleString('es-CL',{maximumFractionDigits:1});
+const metricCard=(label,value,sub)=>{const e=node('article');e.className='card metric';e.append(node('small',label),node('strong',String(value)),node('small',sub||''));return e};
+function heroView(title,desc,tag){const e=node('section');e.className='hero';const ey=node('div',tag);ey.className='eyebrow';e.append(ey,node('h1',title),node('p',desc));by('workspace').append(e)}
+function cardView(title){const e=node('section');e.className='card';if(title)e.append(node('h2',title));by('workspace').append(e);return e}
+function tableView(headers,rows){const wrap=node('div');wrap.className='tablewrap';const t=node('table'),head=node('tr');for(const x of headers)head.append(node('th',x));const th=node('thead');th.append(head);t.append(th);const tb=node('tbody');for(const row of rows){const tr=node('tr');for(const x of row){const td=node('td');if(typeof x==='object'&&x!==null)td.append(x);else td.textContent=String(x??'—');tr.append(td)}tb.append(tr)}t.append(tb);wrap.append(t);return wrap}
+function actionButton(t,fn){const e=node('button',t);e.type='button';e.onclick=()=>{try{fn()}catch(e){status(e.message,true)}};return e}
+function filterSelect(label,options,defaultValue,fn){const l=node('label',label),s=node('select');for(const [v,t] of options)s.append(choice(v,t));s.value=defaultValue;s.onchange=()=>fn(s.value);l.append(s);return l}
+function scopedStudents(){const a=exigirArea(app,'evaluacion'),cs=cursosIntegrados(app);return cs.flatMap(c=>estudiantesVisibles(app.inst,app.trabajo,a.id,c.id).map(e=>({...e,cursoNombre:c.nombre})))}
+function latestRecord(e,periodo){return historialIntegrado(app,e.curso,e.id).filter(r=>r.periodo===periodo).at(-1)||null}
+function summaryData(es,periodo){const rs=es.map(e=>latestRecord(e,periodo)).filter(Boolean),pr=rs.filter(r=>r.metricas.precision!==null);const avg=(a,k)=>a.length?a.reduce((v,r)=>v+r.metricas[k],0)/a.length:null;return {total:es.length,evaluados:rs.length,pcpm:avg(rs,'pcpm'),precision:avg(pr,'precision')}}
+function trendView(points){const wrap=node('div');const max=Math.max(1,...points.map(p=>p.y??0));const pp=points.map((p,i)=>({x:45+i*(510/Math.max(1,points.length-1)),y:p.y===null?null:154-(p.y/max)*115,label:p.label,v:p.y}));const paths=pp.map((p,i)=>p.y!==null&&i>0&&pp[i-1].y!==null?'M'+pp[i-1].x+' '+pp[i-1].y+' L'+p.x+' '+p.y:'').join(' ');wrap.innerHTML='<svg class="trend" viewBox="0 0 600 205" role="img" aria-label="Evolución de palabras correctas por minuto"><g stroke="#d8e5e8">'+[39,77,115,154].map(y=>'<line x1="35" y1="'+y+'" x2="565" y2="'+y+'"/>').join('')+'</g><path d="'+paths+'" fill="none" stroke="#00818a" stroke-width="3"/>'+pp.map(p=>'<text x="'+p.x+'" y="184" text-anchor="middle" font-size="13" fill="#506777">'+p.label+'</text>'+(p.y===null?'<text x="'+p.x+'" y="145" text-anchor="middle" font-size="13" fill="#506777">—</text>':'<circle cx="'+p.x+'" cy="'+p.y+'" r="5" fill="#00818a"/><text x="'+p.x+'" y="'+(p.y-12)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#0b3d6e">'+nfmt(p.v)+'</text>')).join('')+'</svg>';return wrap}
+function mountDashboard(){exigirArea(app,'evaluacion');heroView('Panel institucional','Indicadores lectores de los cursos que tienes autorizados.','GESTIÓN ACADÉMICA · 2027');const root=cardView('Cobertura por período');let periodo='marzo';const es=scopedStudents(),host=node('div');root.append(filterSelect('Período',periodos.map(p=>[p,p[0].toUpperCase()+p.slice(1)]),periodo,p=>{periodo=p;draw()}),host);function draw(){const d=summaryData(es,periodo),grid=node('div');grid.className='grid';grid.append(metricCard('Estudiantes autorizados',d.total,'Matrícula ficticia'),metricCard('Evaluados',d.evaluados,d.total?nfmt(d.evaluados*100/d.total)+' % de cobertura':'Sin estudiantes'),metricCard('PCPM promedio',nfmt(d.pcpm),'Última evaluación del período'),metricCard('Precisión promedio',d.precision===null?'—':nfmt(d.precision)+' %','Excluye valores no aplicables'));host.replaceChildren(grid,tableView(['Estudiante','Curso','PCPM','Calidad'],es.map(e=>{const r=latestRecord(e,periodo);return [e.nombre,e.cursoNombre,r?nfmt(r.metricas.pcpm):'—',r?r.calidad:'Pendiente']})))}draw();const chart=cardView('Evolución por hito');chart.append(trendView(periodos.slice(0,3).map(p=>({label:p[0].toUpperCase()+p.slice(1),y:summaryData(es,p).pcpm}))),node('p','Datos de demostración. Los pendientes no se computan como cero; comparar instrumentos requiere validación pedagógica.'))}
+let selectedStudent=null;
+function mountRoster(){exigirArea(app,'evaluacion');heroView('Cursos y estudiantes','Consulta los listados y accede a la trayectoria de cada estudiante.','GESTIÓN ACADÉMICA · 2027');const card=cardView('Listado de curso'),cs=cursosIntegrados(app),es=scopedStudents(),out=node('div');let curso=cs[0]?.id||'';card.append(filterSelect('Curso',cs.map(c=>[c.id,c.nombre]),curso,v=>{curso=v;draw()}),out);function draw(){out.replaceChildren(tableView(['Estudiante','Historial','Acción'],es.filter(e=>e.curso===curso).map(e=>[e.nombre,historialIntegrado(app,e.curso,e.id).length+' evaluaciones',actionButton('Ver perfil',()=>{selectedStudent=e.id;showArea('history')})])))}draw()}
+function mountTracking(view){exigirArea(app,'evaluacion');const isReport=view==='reports',es=scopedStudents().filter(e=>!isReport||puedeInforme(app.inst,sesionActual(app).id,e.curso));heroView(isReport?'Informes':'Seguimiento individual',isReport?'Informe individual y por curso, con recursos de reforzamiento.':'Trayectoria lectora y perfil prosódico del estudiante.','EVALUACIÓN Y SEGUIMIENTO · 2027');const card=cardView('Seleccionar estudiante'),out=node('div'),initial=es.find(e=>e.id===selectedStudent)||es[0];if(!initial){card.append(node('p','No hay estudiantes autorizados.'));return}let id=initial.id;card.append(filterSelect('Estudiante',es.map(e=>[e.id,e.nombre+' · '+e.cursoNombre]),id,v=>{id=v;draw()}),out);function draw(){const e=es.find(x=>x.id===id);if(!e)return;const rs=isReport?informeAlumno(app,e.curso,e.id):historialIntegrado(app,e.curso,e.id);const r=rs.at(-1),grid=node('div');grid.className='grid';grid.append(metricCard('Último PCPM',r?nfmt(r.metricas.pcpm):'—'),metricCard('Precisión',r&&r.metricas.precision!==null?nfmt(r.metricas.precision)+' %':'—'),metricCard('Calidad lectora',r?r.calidad:'Sin evaluación'));out.replaceChildren(grid,node('h3','Evolución de PCPM'),trendView(periodos.slice(0,3).map(p=>({label:p[0].toUpperCase()+p.slice(1),y:rs.filter(x=>x.periodo===p).at(-1)?.metricas.pcpm??null}))),node('h3','Perfil prosódico'),tableView(['Criterio','Última observación'],['entonacion','pausas','ritmo','enfasis','expresividad'].map(k=>[({entonacion:'Entonación',pausas:'Pausas',ritmo:'Ritmo',enfasis:'Énfasis',expresividad:'Expresividad'})[k],r?.prosodia?.[k]??'No observado'])),node('h3','Historial de evaluaciones'),tableView(['Período','Instrumento','PCPM','Precisión','Calidad'],rs.map(x=>[x.periodo,x.tituloInstrumento||x.texto,nfmt(x.metricas.pcpm),x.metricas.precision===null?'—':nfmt(x.metricas.precision)+' %',x.calidad])),node('p',r?.observaciones||'Sin observaciones.'));if(isReport){const ids=[...new Set(rs.flatMap(x=>x.apoyos||[]))];out.append(node('h3','Recursos seleccionados'));for(const rec of resolverRecursos(ids.slice(0,8)))out.append(resourceCard(rec));const individual=node('div');individual.append(node('h2',e.nombre+' · '+e.cursoNombre));for(const child of [...out.children])individual.append(child);out.append(individual,actionButton('Imprimir informe individual',()=>printSummary(individual,'Informe individual de dominio lector')));const cr=node('div');cr.append(node('h3','Informe por curso y período'));let periodo='marzo';const report=node('div');function courseDraw(){const d=informeCurso(app,e.curso,periodo);report.replaceChildren(node('p',d.medidos+'/'+d.total+' evaluados · PCPM medio '+nfmt(d.pcpm)+' · Pendientes '+d.pendientes),tableView(['Estudiante','PCPM','Precisión','Calidad'],d.filas.map(f=>[f.estudiante,nfmt(f.pcpm),f.precision===null?'—':nfmt(f.precision)+' %',f.calidad||'Pendiente'])))}cr.append(filterSelect('Período',periodos.map(p=>[p,p]),periodo,v=>{periodo=v;courseDraw()}),report);courseDraw();cr.append(actionButton('Imprimir informe de curso',()=>printSummary(report,'Informe de curso · '+e.cursoNombre+' · '+periodo)));out.append(cr)}else if(puedeInforme(app.inst,sesionActual(app).id,e.curso))out.append(actionButton('Ver informes',()=>{selectedStudent=e.id;showArea('reports')}));}draw()}
+function printSummary(source,title){const old=document.getElementById('printArea');if(old)old.remove();const area=node('section');area.id='printArea';const logo=document.querySelector('header img');if(logo){const image=logo.cloneNode(true);image.className='print-logo';area.append(image)}area.append(node('h1',title),node('p','Demostración · Datos ficticios · Sin validez institucional'));const copy=source.cloneNode(true);copy.querySelectorAll('button,select,label').forEach(x=>x.remove());area.append(copy);document.body.append(area);document.body.classList.add('print-isolated');try{window.print()}finally{document.body.classList.remove('print-isolated');area.remove()}}
+function resourceCard(r){const c=node('article');c.className='card qrResource';c.append(node('h3',r.nombre),node('small',r.nivel+'° básico'));const qr=node('div');qr.className='qrImage';qr.innerHTML=svgRecurso(r.url);const link=node('a','Abrir material pedagógico');link.href=r.url;link.target='_blank';link.rel='noopener noreferrer';c.append(qr,link);return c}
+function mountLibrary(){exigirArea(app,'evaluacion');heroView('Biblioteca y QR','Recursos de intervención para primero a cuarto básico.','RECURSOS E INFORMES');const card=cardView('Seleccionar nivel de reforzamiento'),out=node('div');out.className='grid library-grid';function draw(g){out.replaceChildren(...recursosNivel(Number(g)).map(resourceCard))}card.append(filterSelect('Nivel',[1,2,3,4].map(n=>[String(n),n+'° básico']),'4',draw),out);draw(4)}
+function mountHelp(){heroView('Ayuda de la demo','Explora Lectovía sin afectar ningún registro real.','SOPORTE');const c=cardView('Recorrido sugerido');c.append(node('p','Selecciona el perfil de prueba en la parte superior. La navegación se adapta a la función. En evaluación puedes elegir un texto, iniciar el cronómetro, marcar palabras y errores, registrar prosodia y seleccionar recursos. Los informes de ejemplo contienen registros ficticios.'),node('h3','Continuidad operacional'),node('p','Si se pierde la conexión, termina la evaluación en curso cuando sea seguro y reintenta la sincronización simulada. Si se cierra la pestaña se pierden los pendientes. Ante fuerza mayor corresponde reprogramar.'),node('h3','Privacidad'),node('p','La demo es pública. No ingreses datos reales ni grabes a menores. No existe autenticación real ni subida de archivos.'))}
+
+function mountCentral(){
+ exigirArea(app,'central');const root=by('workspace');root.innerHTML=document.getElementById('centralTemplate').innerHTML;
+ const $=id=>document.getElementById(id);let selected=app.comercial.colegios[0].id;
+ function action(fn){try{exigirArea(app,'central');fn();draw();refreshIdentities();status('Operación de laboratorio registrada.')}catch(e){status(e.message,true)}}
+ function button(t,f){const x=node('button',t);x.type='button';x.onclick=()=>action(f);return x}
+ function draw(){const sum=resumenGlobal(app.comercial,app.fecha);const tiles=[['Colegios registrados',sum.colegios],['Licencias vigentes',sum.vigentes],['Estudiantes ficticios',sum.matriculados],['Cupos vigentes',sum.cupos],['Contratos simulados','$'+sum.valor.toLocaleString('es-CL')]];$('centralMetrics').replaceChildren(...tiles.map(([label,value])=>{const x=node('article');x.className='metric';x.append(node('small',label),node('strong',String(value)));return x}));$('centralSchoolCards').replaceChildren(...app.comercial.colegios.map(c=>{const x=node('button');x.type='button';x.className='schoolCard';x.append(node('strong',c.nombre),node('span',c.comuna+' · '+c.licencia.estado),node('small',c.matriculados+' de '+c.licencia.cupos+' cupos · $'+(c.licencia.cupos*c.licencia.tarifaClp).toLocaleString('es-CL')));x.setAttribute('aria-pressed',String(c.id===selected));x.onclick=()=>{selected=c.id;draw()};return x}));
+ $('schoolSelect').replaceChildren(...app.comercial.colegios.map(c=>choice(c.id,c.nombre)));$('schoolSelect').value=selected;const c=app.comercial.colegios.find(x=>x.id===selected),l=c.licencia;const rs=app.inst.usuarios.filter(u=>u.colegio===c.id&&u.rol==='administrador'&&u.estado!=='revocado');
+ $('centralDetails').textContent=c.nombre+' · '+c.comuna+' · Licencia '+l.estado+' · '+c.matriculados+'/'+l.cupos+' cupos · '+l.inicio+' a '+l.fin;
+ const trans={borrador:['activa','cerrada'],activa:['suspendida','cerrada'],suspendida:['activa','cerrada'],cerrada:[]};$('centralActions').replaceChildren(...trans[l.estado].map(s=>button({activa:'Activar licencia',suspendida:'Suspender licencia',cerrada:'Cerrar licencia'}[s],()=>{if(s==='cerrada'&&!confirm('¿Cerrar licencia ficticia?'))return;estadoLicenciaIntegrado(app,c.id,s)})));
+ $('responsibleForm').hidden=rs.length>0;$('responsibleStatus').replaceChildren();for(const u of rs){$('responsibleStatus').append(node('p',u.nombre+' · '+u.estado));if(u.estado==='pendiente')$('responsibleStatus').append(button('Simular aceptación',()=>aceptarLaboratorio(app,u.id)))}if(!rs.length)$('responsibleStatus').append(node('p','Sin responsable institucional.'));
+ }
+ $('schoolSelect').onchange=()=>{selected=$('schoolSelect').value;draw()};
+ $('createSchool').onsubmit=e=>{e.preventDefault();const f=e.currentTarget,d=Object.fromEntries(new FormData(f));action(()=>{selected=crearColegioIntegrado(app,{nombre:d.nombre,comuna:d.comuna,inicio:d.inicio,fin:d.fin,cupos:Number(d.cupos),tarifaClp:Number(d.tarifa)});f.reset()})};
+ $('responsibleForm').onsubmit=e=>{e.preventDefault();const f=e.currentTarget,d=Object.fromEntries(new FormData(f));action(()=>{habilitarResponsable(app,selected,d.nombre,d.email);f.reset()})};draw()
+}
+function mountInstitution(){by('workspace').innerHTML=by('institutionTemplate').innerHTML;
+let s=app.inst,current=exigirArea(app,'institucional').id;
+const $=id=>document.getElementById(id);
+const E=(t,txt)=>{const e=document.createElement(t);if(txt!==undefined)e.textContent=txt;return e};
+const roleName=r=>({administrador:'Administrador institucional',coordinador:'Coordinador académico',docente:'Profesor',evaluador:'Evaluador designado / PIE'}[r]||r);
+const msg=(t,err=false)=>{$('status').textContent=t;$('status').className=err?'error':'ok'};
+function run(f){try{exigirArea(app,'institucional');f();draw();refreshIdentities();msg('Operación simulada registrada.')}catch(e){msg(e.message,true)}}
+function btn(t,f){const e=E('button',t);e.type='button';e.onclick=()=>run(f);return e}
+function opt(v,t){const e=E('option',t);e.value=v;return e}
+function checkList(host,cs,chosen=[]){host.replaceChildren();for(const c of cs){const label=E('label'),input=E('input');input.type='checkbox';input.value=c.id;input.checked=chosen.includes(c.id);label.append(input,E('span',c.nombre));host.append(label)}}
+const checked=host=>[...host.querySelectorAll('input:checked')].map(x=>x.value);
+function roleForm(){const r=$('role').value;$('courseFields').hidden=r==='coordinador';$('reportField').hidden=r!=='evaluador';$('reports').checked=r==='docente';}
+function draw(){
+ const a=s.usuarios.find(u=>u.id===current&&u.estado==='activo');if(!a)throw Error('Sesión no disponible');
+ $('actor').replaceChildren(...s.usuarios.filter(u=>u.estado==='activo').map(u=>opt(u.id,'Colegio '+u.colegio+' · '+u.nombre)));$('actor').value=current;
+ $('heading').textContent='Colegio ficticio '+a.colegio;$('profile').textContent=roleName(a.rol)+(a.delegado?' · Gestión delegada':'');
+ const cs=cursosVisibles(s,current);$('courses').replaceChildren(...cs.map(c=>E('li',c.nombre+' · '+(puedeInforme(s,current,c.id)?'Evaluación e informes':'Evaluación'))));
+ const manager=['administrador','coordinador'].includes(a.rol), permitted=rolesPermitidos(s,current);
+ $('management').hidden=!manager;$('invite').hidden=!permitted.length;$('readonly').hidden=!manager||!!permitted.length;
+ if(!manager)return;
+ $('role').replaceChildren(...permitted.map(r=>opt(r,roleName(r))));checkList($('inviteCourses'),cs);roleForm();
+ $('users').replaceChildren();for(const u of listarUsuarios(s,current)){
+ const item=E('article');item.className='user';item.append(E('h3',u.nombre),E('p',roleName(u.rol)+' · '+u.estado),E('small',u.email));
+ if(u.cursos.length)item.append(E('p','Cursos: '+u.cursos.map(id=>s.cursos.find(c=>c.id===id)?.nombre||id).join(', ')));
+ if(u.rol==='coordinador')item.append(E('p','Gestión de usuarios: '+(u.delegado?'delegada':'no delegada')));
+ const bar=E('div');bar.className='actions';
+ if(permitted.includes(u.rol)&&u.estado!=='revocado'){
+ if(u.rol!=='coordinador'){const details=E('details'),summary=E('summary','Editar cursos y permisos'),host=E('div');checkList(host,cs,u.cursos);const label=E('label'),rep=E('input');rep.type='checkbox';rep.checked=u.informes;rep.disabled=u.rol==='docente';label.append(rep,E('span','Permitir informes'));details.append(summary,host,label,btn('Guardar permisos',()=>editarIntegrado(app,u.id,{cursos:checked(host),informes:rep.checked})));item.append(details)}
+ if(u.estado==='pendiente')bar.append(btn('Simular aceptación',()=>aceptarLaboratorio(app,u.id)));
+ bar.append(btn('Revocar acceso',()=>{if(confirm('¿Revocar esta membresía ficticia?'))revocarIntegrado(app,u.id)}));
+ }
+ if(a.rol==='administrador'&&u.rol==='coordinador'&&u.estado==='activo')bar.append(btn(u.delegado?'Retirar delegación':'Delegar gestión',()=>delegarIntegrado(app,u.id,!u.delegado)));
+ item.append(bar);$('users').append(item)
+ }
+ $('events').replaceChildren(...eventosVisibles(s,current).map(e=>E('li',e.accion+' · '+e.actor+' → '+e.objetivo)));
+ if(!$('events').children.length)$('events').append(E('li','Sin operaciones de sesión.'));
+}
+
+$('role').onchange=roleForm;
+$('invite').onsubmit=e=>{e.preventDefault();run(()=>{const r=$('role').value;invitarIntegrado(app,{nombre:$('name').value,email:$('email').value,rol:r,cursos:r==='coordinador'?[]:checked($('inviteCourses')),informes:r==='docente'||(r==='evaluador'&&$('reports').checked)});$('name').value='';$('email').value=''})};
+
+draw();
+
+}
+function mountEvaluation(){by('workspace').innerHTML=by('evaluationTemplate').innerHTML;
+let apoyos=new Set();let inst=app.inst,work=app.trabajo,current=exigirArea(app,'evaluacion').id,phase='ready',started=0,seconds=0,timer=null,last=null,marks=new Set(),mode='last',text=null;const capture=crearCaptura({mediaDevices:navigator.mediaDevices,Recorder:window.MediaRecorder});let audioBlob=null,audioURL=null,audioState='none',audioGeneration=0,mounted=true;
+const $=id=>document.getElementById(id),E=(tag,txt)=>{const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;return x};
+const opt=(v,t)=>{const x=E('option',t);x.value=v;return x};
+const fmt=n=>n===null?'—':Number(n).toLocaleString('es-CL',{maximumFractionDigits:1});
+const labels={entonacion:'Entonación',pausas:'Pausas',ritmo:'Ritmo',enfasis:'Énfasis',expresividad:'Expresividad'};
+const qNames=['No lector','Silábica','Palabra a palabra','Unidades cortas','Fluida'];
+function msg(t,bad=false){$('status').textContent=t;$('status').className=bad?'error':'ok'}
+function clearClock(){if(timer!==null){clearInterval(timer);timer=null}}
+function resetEval(){apoyos.clear();limpiarAudio();clearClock();phase='ready';started=0;seconds=0;last=null;marks=new Set();mode='last';$('quality').value='';$('notes').value='';for(const k of PROSODIA)$('p-'+k).value='';$('report').replaceChildren();render();}
+function syncActor(){const cs=cursosIntegrados(app);$('course').replaceChildren(...cs.map(c=>opt(c.id,c.nombre)));$('course').value=cs[0]?.id||'';syncCourse()}
+function syncCourse(){const c=$('course').value;const list=c?estudiantesVisibles(inst,work,current,c):[];$('student').replaceChildren(...list.map(s=>opt(s.id,s.nombre)));$('student').value=list[0]?.id||'';const ts=c?instrumentosCurso(app,c):[];$('instrument').replaceChildren(...ts.map(t=>opt(t.codigo,t.codigo+' · '+t.titulo)));$('instrument').value=ts[0]?.codigo||'';seleccionarInstrumento();historyView()}
+function seleccionarInstrumento(){const c=$('course').value;const t=c?instrumentosCurso(app,c).find(x=>x.codigo===$('instrument').value):null;text=t?{id:t.codigo,titulo:t.titulo,texto:t.texto,version:t.version,palabras:t.palabras}:null;$('instrumentMeta').textContent=t?t.palabras+' palabras · v'+t.version+' · Pendiente de validación pedagógica. Solo laboratorio.':'Sin instrumento disponible.';resetEval()}
+function updateMetrics(){const m=seconds>0&&last!==null?calcularMetricas({palabras:last,errores:[...marks].filter(n=>n<=last).length,segundos:seconds}):null;$('clock').textContent=seconds.toFixed(1)+' s';$('wordCount').textContent=last===null?'—':String(last);$('errorCount').textContent=String(marks.size);$('pcpm').textContent=m?fmt(m.pcpm):'—';$('precision').textContent=m&&m.precision!==null?fmt(m.precision)+' %':'—';}
+function drawWords(){const host=$('words');host.replaceChildren();for(const [i,w] of (text?.texto.trim().split(/\s+/)||[]).entries()){const n=i+1,x=E('button',w);x.type='button';x.className='word'+(marks.has(n)?' marked':'')+(last===n?' last':'');x.disabled=!['running','stopped'].includes(phase);x.setAttribute('aria-label',n+' '+w+(marks.has(n)?', error marcado':'')+(last===n?', última palabra':''));x.onclick=()=>markWord(n);host.append(x)}}
+function markWord(n){if(!['running','stopped'].includes(phase))return;if(mode==='last'){last=n;marks=new Set([...marks].filter(x=>x<=n));if($('quality').value==='No lector')$('quality').value=''}else{if(last!==null&&n>last){msg('El error debe estar dentro de las palabras leídas.',true);return}if(marks.has(n))marks.delete(n);else marks.add(n)}render();}
+function render(){const locked=phase!=='ready';for(const id of ['actor','course','student','period','instrument'])$(id).disabled=locked;$('start').disabled=phase!=='ready'||!text||!$('student').value||!redDisponible()||audioState==='requesting';$('stop').disabled=phase!=='running';$('reset').disabled=phase==='ready';for(const id of ['modeLast','modeError','noReader'])$(id).disabled=!['running','stopped'].includes(phase);$('modeLast').setAttribute('aria-pressed',String(mode==='last'));$('modeError').setAttribute('aria-pressed',String(mode==='error'));$('quality').disabled=phase!=='stopped';$('notes').disabled=phase!=='stopped';for(const k of PROSODIA)$('p-'+k).disabled=phase!=='stopped';$('save').disabled=phase!=='stopped'||last===null||!$('quality').value||seconds<=0||['requesting','recording','finishing','failed'].includes(audioState);$('audioOpt').disabled=phase!=='ready'||audioState==='requesting';$('audioConsent').disabled=phase!=='ready'||audioState==='requesting';$('discardAudio').hidden=!['ready','failed'].includes(audioState);$('discardAudio').disabled=phase==='saved';$('title').textContent=text?.titulo||'Sin instrumento';$('phase').textContent=({ready:'Preparado',running:'Evaluando',stopped:'Completar evaluación',saved:'Guardado en sesión'})[phase];drawWords();updateMetrics();renderRecursos();}
+function elapsed(){return Math.min(60,Math.max(0,(performance.now()-started)/1000))}
+function tick(){if(phase!=='running')return;seconds=elapsed();if(seconds>=60)stopEval();else updateMetrics()}
+function startEval(){if(phase!=='ready'||!text||!$('student').value)return;if(!puedeEvaluar(inst,current,$('course').value)){msg('Curso no autorizado.',true);return}const a=exigirArea(app,'evaluacion'),school=app.comercial.colegios.find(c=>c.id===a.colegio);if(!school||!resumenLicencia(school.licencia,school.matriculados,app.fecha).vigente){msg('Licencia no vigente. El historial sigue disponible.',true);return}phase='running';started=performance.now();timer=setInterval(tick,100);render();msg('Cronómetro iniciado. Marca la última palabra y los errores.')}
+function stopEval(){if(phase!=='running')return;seconds=elapsed();clearClock();phase='stopped';if(audioState==='recording')finalizarAudio();render();msg('Completa la última palabra, calidad lectora y prosodia.')}
+function saveEval(){if(phase!=='stopped'||last===null||['requesting','recording','finishing','failed'].includes(audioState))return;try{const pros=Object.fromEntries(PROSODIA.map(k=>[k,$('p-'+k).value===''?null:Number($('p-'+k).value)]));const r=guardarBanco(app,{curso:$('course').value,estudiante:$('student').value,texto:text.id,version:text.version,periodo:$('period').value,calidad:$('quality').value,ultima:last,marcas:[...marks],segundos:seconds,prosodia:pros,observaciones:$('notes').value});guardarApoyos(app,r.id,[...apoyos]);const a=exigirArea(app,'evaluacion');encolar(cola,{id:r.id,actor:a.id,colegio:a.colegio,audio:audioBlob});const record=work.registros.find(x=>x.id===r.id);record.modalidad=audioBlob?'con_audio':'sin_audio';phase='saved';render();historyView();msg('Evaluación '+r.id+' en memoria temporal. Usa reintentar sincronización; no se envía a servidor.');sincronizarPendientes()}catch(e){msg(e.message,true)}}
+
+function renderRecursos(){const host=$('resourcesList');host.replaceChildren();$('resourceGrade').disabled=phase==='saved';for(const r of recursosNivel(Number($('resourceGrade').value||4))){const label=E('label'),check=E('input');check.type='checkbox';check.checked=apoyos.has(r.id);check.disabled=phase==='saved';check.onchange=()=>{if(check.checked){if(apoyos.size>=8){check.checked=false;msg('Máximo ocho recursos por evaluación.',true);return}apoyos.add(r.id)}else apoyos.delete(r.id);renderRecursos()};const link=E('a','Abrir material');link.href=r.url;link.target='_blank';link.rel='noopener noreferrer';label.append(check,E('span',' '+r.nombre+' · '),link);host.append(label)}$('resourceSelected').textContent='Seleccionados ('+apoyos.size+'/8): '+resolverRecursos([...apoyos]).map(r=>r.nivel+'º '+r.nombre).join('; ')}
+function tarjetaRecurso(r){const card=E('div');card.className='qrResource';const link=E('a',r.nivel+'º básico · '+r.nombre);link.href=r.url;link.target='_blank';link.rel='noopener noreferrer';const img=E('div');img.className='qrImage';img.innerHTML=svgRecurso(r.url);card.append(link,img,E('small','Material pedagógico: requiere internet para abrir el enlace.'));return card}
+function verInformeCurso(){try{const datos=informeCurso(app,$('course').value,$('period').value),host=$('report');host.replaceChildren();host.append(E('h2','Informe de curso · Lectovía'),E('p','Datos ficticios de sesión; última evaluación registrada por estudiante en '+datos.periodo+'.'),E('p','Evaluados: '+datos.medidos+'/'+datos.total+' · Pendientes: '+datos.pendientes),E('p','Promedio PCPM: '+fmt(datos.pcpm)+' · Precisión media: '+(datos.precision===null?'No aplica':fmt(datos.precision)+' %')));const table=E('table'),head=E('tr');for(const t of ['Estudiante','PCPM','Precisión','Calidad'])head.append(E('th',t));table.append(head);for(const row of datos.filas){const tr=E('tr');for(const v of [row.estudiante,fmt(row.pcpm),row.precision===null?'—':fmt(row.precision)+' %',row.calidad||'Pendiente'])tr.append(E('td',v));table.append(tr)}host.append(table);const print=E('button','Imprimir informe de curso');print.type='button';print.onclick=()=>{if(puedeInforme(inst,current,$('course').value))window.print();else msg('Informe no autorizado.',true)};host.append(print)}catch(e){msg(e.message,true)}}
+
+function historyView(){const c0=$('course').value;$('courseReport').disabled=!c0||!puedeInforme(inst,current,c0);const host=$('history');host.replaceChildren();$('report').replaceChildren();const c=$('course').value,st=$('student').value;if(!c||!st){$('showReport').disabled=true;return}const rs=historialIntegrado(app,c,st);$('showReport').disabled=!rs.length||!puedeInforme(inst,current,c);$('reportHint').textContent=puedeInforme(inst,current,c)?'Informe habilitado cuando existan evaluaciones.':'Este perfil no está autorizado para generar informes.';if(!rs.length){host.append(E('p','Aún no hay evaluaciones de sesión.'));return}for(const r of rs.slice().reverse()){const a=E('article');a.className='historyItem';a.append(E('strong',r.periodo+' · '+r.calidad+' · '+(r.tituloInstrumento||r.texto)),E('p',fmt(r.metricas.pcpm)+' PCPM · Precisión '+(r.metricas.precision===null?'No aplica':fmt(r.metricas.precision)+' %')+' · '+fmt(r.segundos)+' s'),E('small','Prosodia: '+PROSODIA.map(k=>labels[k]+' '+(r.prosodia?.[k]??'—')).join(' · ')));host.append(a)}}
+function reportView(){try{const rs=informeAlumno(app,$('course').value,$('student').value);const host=$('report');host.replaceChildren();host.append(E('h2','Informe de prueba · Lectovía'),E('p',$('student').options[$('student').selectedIndex]?.textContent||'Estudiante ficticio'),E('p','Datos sintéticos. Sin validez institucional.'));for(const r of rs){host.append(E('h3',r.periodo+' · '+r.calidad+' · '+(r.tituloInstrumento||r.texto)+' · v'+(r.versionInstrumento||1)),E('p',fmt(r.metricas.pcpm)+' PCPM · Precisión '+(r.metricas.precision===null?'No aplica':fmt(r.metricas.precision)+' %')),E('p','Prosodia: '+PROSODIA.map(k=>labels[k]+' '+(r.prosodia?.[k]??'—')).join(' · ')),E('p',r.observaciones||'Sin observaciones.'));for(const recurso of r.recursos)host.append(tarjetaRecurso(recurso))}const btn=E('button','Imprimir informe');btn.type='button';btn.onclick=()=>{if(puedeInforme(inst,current,$('course').value))window.print();else msg('Informe no autorizado.',true)};host.append(btn)}catch(e){msg(e.message,true)}}
+$('actor').replaceChildren(...inst.usuarios.filter(u=>u.estado==='activo').map(u=>opt(u.id,'Colegio '+u.colegio+' · '+u.nombre)));$('actor').value=current;
+for(const k of PROSODIA){const label=E('label',labels[k]),s=E('select');s.id='p-'+k;s.append(opt('','No observado'),opt('1','1 · Inicial'),opt('2','2 · En desarrollo'),opt('3','3 · Logrado'));label.append(s);$('prosody').append(label)}
+$('quality').replaceChildren(opt('','Seleccionar calidad'),...qNames.map(q=>opt(q,q)));
+$('instrument').onchange=seleccionarInstrumento;$('course').onchange=syncCourse;$('student').onchange=()=>{resetEval();historyView()};$('start').onclick=iniciarConAudio;$('stop').onclick=stopEval;$('modeLast').onclick=()=>{mode='last';render()};$('modeError').onclick=()=>{mode='error';render()};$('noReader').onclick=()=>{last=0;marks.clear();$('quality').value='No lector';render()};$('quality').onchange=render;$('save').onclick=saveEval;$('reset').onclick=()=>{if(phase==='saved'||confirm('¿Descartar la evaluación sin guardar?')){resetEval();historyView();msg('Nueva evaluación preparada.')}};$('showReport').onclick=reportView;$('courseReport').onclick=verInformeCurso;$('resourceGrade').onchange=renderRecursos;
+
+function limpiarAudio(){audioGeneration++;capture.cancelar();audioBlob=null;if(audioURL){URL.revokeObjectURL(audioURL);audioURL=null}audioState='none';if(mounted){$('audioPreview').pause();$('audioPreview').removeAttribute('src');$('audioPreview').hidden=true;$('audioStatus').textContent='Sin audio.';$('audioOpt').checked=false;$('audioConsent').checked=false;}}
+async function iniciarConAudio(){if(phase!=='ready'||!redDisponible())return;const a=exigirArea(app,'evaluacion'),c=app.comercial.colegios.find(x=>x.id===a.colegio);if(!c||!resumenLicencia(c.licencia,c.matriculados,app.fecha).vigente){msg('Licencia no vigente.',true);return}
+ if(!$('audioOpt').checked){startEval();return}
+ if(!$('audioConsent').checked){msg('Confirma la autorización de voz adulta de prueba o continúa sin audio.',true);return}
+ const g=++audioGeneration;audioState='requesting';$('audioStatus').textContent='Solicitando micrófono…';render();
+ try{await capture.iniciar();if(!mounted||g!==audioGeneration)return;if(!redDisponible()){limpiarAudio();render();msg('Conexión interrumpida antes de iniciar; reprograma.',true);return}audioState='recording';$('audioStatus').textContent='Grabando voz de prueba.';startEval()}
+ catch(e){if(!mounted||g!==audioGeneration)return;audioState='none';$('audioStatus').textContent='Micrófono no disponible. Desmarca grabación para continuar sin audio.';render();msg(e.message,true)}
+}
+async function finalizarAudio(){const g=audioGeneration;audioState='finishing';$('audioStatus').textContent='Finalizando grabación…';try{const blob=await capture.detener();if(!mounted||g!==audioGeneration)return;audioBlob=blob;audioState='ready';audioURL=URL.createObjectURL(blob);$('audioPreview').src=audioURL;$('audioPreview').hidden=false;$('audioStatus').textContent='Audio temporal listo para escuchar ('+Math.round(blob.size/1024)+' KB).'}catch(e){if(!mounted||g!==audioGeneration)return;audioState='failed';$('audioStatus').textContent='Grabación interrumpida. Descarta audio y guarda sin grabación o repite la evaluación.';}if(mounted&&g===audioGeneration)render()}
+function actualizarRed(){if(!mounted)return;$('netStatus').textContent=redDisponible()?'Conexión disponible (laboratorio).':'Sin conexión: no iniciar evaluaciones nuevas; termina la actual o reprograma.';render();mostrarPendientes()}
+function mostrarPendientes(){if(!mounted)return;const a=exigirArea(app,'evaluacion'),items=cola.items.filter(x=>x.actor===a.id&&x.colegio===a.colegio);$('pendingStatus').replaceChildren(...items.map(x=>E('p',x.id+' · '+({pendiente:'Pendiente de sincronización',enviando:'En proceso',audio_pendiente:'Evaluación confirmada; audio pendiente',bloqueada:'Bloqueada por permisos',confirmada:'Confirmada en simulador (no servidor)'}[x.estado]||x.estado))));$('retrySync').disabled=!redDisponible()||!pendientes(cola,a.id,a.colegio).length}
+async function sincronizarPendientes(){const a=exigirArea(app,'evaluacion'),items=pendientes(cola,a.id,a.colegio);for(const item of items){await sincronizar(item,{actor:a.id,colegio:a.colegio,online:redDisponible(),autorizar:async()=>{if(!mounted||!redDisponible())return false;try{const u=sesionActual(app),r=work.registros.find(x=>x.id===item.id);return u.id===a.id&&u.colegio===a.colegio&&!!r&&puedeEvaluar(inst,u.id,r.curso)}catch{return false}},guardar:transporte.guardar,subir:transporte.subir})}if(mounted)mostrarPendientes()}
+$('offlineSim').checked=!redSimulada;$('offlineSim').onchange=()=>{redSimulada=!$('offlineSim').checked;actualizarRed()};$('retrySync').onclick=sincronizarPendientes;$('discardAudio').onclick=()=>{limpiarAudio();render()};window.addEventListener('online',actualizarRed);window.addEventListener('offline',actualizarRed);
+
+syncActor();actualizarRed();renderRecursos();
+
+leave=()=>{if((['running','stopped'].includes(phase)||audioState==='requesting')&&!confirm('¿Salir y descartar esta evaluación sin guardar?'))return false;mounted=false;limpiarAudio();clearClock();window.removeEventListener('online',actualizarRed);window.removeEventListener('offline',actualizarRed);return true};
+}
+const vista=new URLSearchParams(window.location.search).get('vista');const inicioDemo=vista==='admin'?'central':vista==='evaluacion'?'A3':'A1';entrar(app,inicioDemo);sessionNav();if(vista==='evaluacion')showArea('evaluacion');
+</script></body></html>
