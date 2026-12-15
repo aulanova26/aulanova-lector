@@ -30,5 +30,6 @@ jobs:
           node desarrollo-1.0/operacion-central.test.mjs
           node desarrollo-1.0/gestion-extendida.test.mjs
           node desarrollo-1.0/ciclo-academico.test.mjs
+          node desarrollo-1.0/rectificaciones.test.mjs
       - name: PostgreSQL 17 aislado, datos ficticios
         run: bash desarrollo-1.0/ejecutar-laboratorio.sh
