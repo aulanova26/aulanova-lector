@@ -1,5 +1,6 @@
 // Rectificaciones de laboratorio. Autocorrección inmediata del autor, con versiones. No modifica evaluaciones originales ni sube datos.
 import {calcularMetricas,validarProsodia} from './evaluacion.mjs';
+import {alcanceCursosP} from './permisos-alcance.mjs';
 export const MOTIVOS_R=['Error de última palabra','Error de marcación','Error de duración','Corrección de calidad o prosodia','Corrección de observaciones'];
 const CALIDADES_R=['No lector','Silábica','Palabra a palabra','Unidades cortas','Fluida'];
 const copiarR=x=>JSON.parse(JSON.stringify(x));
@@ -7,7 +8,7 @@ export function iniciarRectificaciones(a){a.rectificaciones??={seq:1,solicitudes
 function actorR(a){const s=a.sesion,u=a.inst.usuarios.find(x=>x.id===s?.id&&x.colegio===s?.colegio&&x.estado==='activo');if(!u||!['administrador','coordinador','docente','evaluador'].includes(u.rol))throw Error('Acceso institucional requerido');return u}
 function originalR(a,id){const r=a.trabajo.registros.find(x=>x.id===id);if(!r)throw Error('Evaluación inexistente');return r}
 function colegioR(a,r){return a.inst.cursos.find(c=>c.id===r.curso)?.colegio}
-function alcanceR(a,u,r){if(colegioR(a,r)!==u.colegio)return false;if(u.rol==='administrador')return true;const c=a.inst.cursos.find(c=>c.id===r.curso),e=a.trabajo.estudiantes.find(x=>x.id===r.estudiante);return r.actor===u.id&&c&&(c.anio??2027)===(a.inst.aniosAcademicos?.[u.colegio]??2027)&&e?.activo!==false&&e?.curso===r.curso&&(u.rol==='coordinador'||u.cursos.includes(r.curso))&&(u.rol!=='evaluador'||(u.estudiantesAsignados||[]).includes(r.estudiante))}
+function alcanceR(a,u,r){if(colegioR(a,r)!==u.colegio)return false;if(u.rol==='administrador')return true;const c=a.inst.cursos.find(c=>c.id===r.curso),e=a.trabajo.estudiantes.find(x=>x.id===r.estudiante);return r.actor===u.id&&c&&(c.anio??2027)===(a.inst.aniosAcademicos?.[u.colegio]??2027)&&e?.activo!==false&&e?.curso===r.curso&&alcanceCursosP(a.inst,u).some(k=>k.id===r.curso)&&(u.rol!=='evaluador'||(u.estudiantesAsignados||[]).includes(r.estudiante))}
 export function vigenteR(a,r){const aprobadas=(a.rectificaciones?.solicitudes||[]).filter(s=>s.evaluacion===r.id&&s.estado==='aprobada');const ultima=aprobadas.at(-1);return copiarR({...r,...(ultima?.propuesta||{}),revision:aprobadas.length,rectificacion:ultima?.id??null})}
 export function candidatosR(a){const u=actorR(a);return a.trabajo.registros.filter(r=>alcanceR(a,u,r)&&r.sincronizacion==='confirmada').map(r=>vigenteR(a,r))}
 export function solicitudesR(a){const u=actorR(a);return iniciarRectificaciones(a).solicitudes.filter(s=>s.colegio===u.colegio&&(u.rol==='administrador'||s.solicitante===u.id&&alcanceR(a,u,originalR(a,s.evaluacion)))).map(copiarR)}
