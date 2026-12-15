@@ -77,7 +77,7 @@ BEGIN
  IF NOT FOUND THEN RAISE EXCEPTION 'Ficha no autorizada' USING ERRCODE='42501'; END IF;
  SELECT * INTO e FROM public.evaluaciones_profesionales WHERE id=p_id AND propietario_id=actor FOR UPDATE;
  IF NOT FOUND OR e.solicitud IS NULL THEN RAISE EXCEPTION 'Evaluación histórica no rectificable por este procedimiento' USING ERRCODE='22023'; END IF;
- SELECT revision,nuevo INTO v,previo FROM public.rectificaciones_profesionales WHERE evaluacion_id=e.id ORDER BY revision DESC LIMIT 1;
+ SELECT r.revision,r.nuevo INTO v,previo FROM public.rectificaciones_profesionales r WHERE r.evaluacion_id=e.id ORDER BY r.revision DESC LIMIT 1;
  IF NOT FOUND THEN v:=0; previo:=e.solicitud->'medicion'; END IF;
  IF v<>p_revision THEN RAISE EXCEPTION 'Versión desactualizada' USING ERRCODE='40001'; END IF;
  SELECT * INTO ins FROM public.instrumentos_lectores WHERE id=e.instrumento_id;
