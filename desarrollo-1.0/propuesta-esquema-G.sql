@@ -76,11 +76,11 @@ DROP POLICY IF EXISTS autorizaciones_lectura ON public.autorizaciones_audio;
 CREATE POLICY autorizaciones_lectura_g ON public.autorizaciones_audio FOR SELECT TO authenticated
  USING(privado.rol_establecimiento(establecimiento_id) IN ('administrador','coordinador') AND privado.puede_acceder_estudiante(establecimiento_id,estudiante_id));
 CREATE FUNCTION privado.puede_informe_individual(p_est uuid,p_estudiante uuid)
-RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path='' AS $
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path='' AS $$
  SELECT coalesce(privado.puede_acceder_estudiante(p_est,p_estudiante) AND
  (privado.rol_establecimiento(p_est) IN ('administrador','coordinador','docente') OR EXISTS(
  SELECT 1 FROM public.usuarios_establecimientos u WHERE u.usuario_id=(SELECT auth.uid()) AND u.establecimiento_id=p_est AND u.rol='evaluador' AND u.estado='activo' AND u.informes_autorizados)),false)
-$;
+$$;
 REVOKE ALL ON FUNCTION privado.puede_informe_individual(uuid,uuid) FROM PUBLIC,anon;
 GRANT EXECUTE ON FUNCTION privado.puede_informe_individual(uuid,uuid) TO authenticated;
 -- Un informe colectivo PIE debe filtrar todas las filas por el predicado individual; no basta autorizar el curso.
