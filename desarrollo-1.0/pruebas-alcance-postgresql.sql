@@ -14,6 +14,7 @@ DO $$ BEGIN
  IF (SELECT count(*) FROM public.estudiantes)<>1 OR (SELECT count(*) FROM public.evaluaciones)<>1 OR (SELECT count(*) FROM public.matriculas)<>1 THEN RAISE EXCEPTION 'PIE ve estudiantes no asignados'; END IF;
  IF NOT privado.puede_registrar_evaluacion('00000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001','30000000-0000-0000-0000-000000000004','10000000-0000-0000-0000-000000000005') THEN RAISE EXCEPTION 'PIE no puede evaluar asignado'; END IF;
  IF privado.puede_registrar_evaluacion('00000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001','30000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000005') THEN RAISE EXCEPTION 'PIE puede evaluar ajeno'; END IF;
+ IF NOT privado.puede_informe_individual('00000000-0000-0000-0000-000000000001','30000000-0000-0000-0000-000000000004') OR privado.puede_informe_individual('00000000-0000-0000-0000-000000000001','30000000-0000-0000-0000-000000000001') THEN RAISE EXCEPTION 'Informe PIE fuera de alcance'; END IF;
  IF has_table_privilege('authenticated','public.evaluaciones','INSERT') OR has_table_privilege('authenticated','public.estudiantes','UPDATE') OR has_table_privilege('authenticated','public.asignaciones_pie','INSERT') THEN RAISE EXCEPTION 'Escritura directa permitida'; END IF;
 END $$;
 SELECT set_config('lectovia.test_uid','10000000-0000-0000-0000-000000000004',true);
