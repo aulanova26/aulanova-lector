@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lectovía · Piloto de persistencia</title>
+<style>
+:root{font:16px system-ui;color:#16334e;background:#f2f7fa;--navy:#0b3d6e;--teal:#007e89;--green:#5f940f}*{box-sizing:border-box}body{margin:0}header{background:var(--navy);color:white;padding:20px max(24px,calc((100vw - 1040px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px}header strong{font-size:25px}header span{font-size:13px;border:1px solid #ffffff66;border-radius:100px;padding:6px 10px}main{max-width:1040px;padding:26px 18px;margin:auto}h1{font-size:27px;margin:0 0 6px}h2{font-size:19px;margin:0 0 12px}p{line-height:1.5}section{background:white;border:1px solid #d8e4eb;border-radius:16px;padding:22px;margin:14px 0;box-shadow:0 2px 8px #16334e08}label{display:grid;gap:6px;font-size:14px;font-weight:600}select,textarea,input{font:inherit;padding:10px;border:1px solid #b6c8d5;border-radius:8px;width:100%;background:white;color:#16334e}button{font:inherit;font-weight:600;cursor:pointer;border:1px solid #b3c7d3;border-radius:9px;background:#fff;color:var(--navy);padding:10px 15px}button.primary{background:var(--navy);border-color:var(--navy);color:white}button:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.prosody{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.reading{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0}.word{font-size:22px;font-weight:500;padding:12px 16px}.word[aria-current=true]{background:#d6ead1;border-color:var(--green)}.word.error{background:#ffdedb;border-color:#b74438;color:#8a2119}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{padding:14px;background:#edf5fa;border-radius:9px}.metric b{display:block;font-size:26px;line-height:1.4}.status{min-height:30px;font-weight:600;color:#086471}.status.bad{color:#a62828}#resultado{white-space:pre-wrap;overflow-wrap:anywhere}button[aria-pressed=true]{background:#dcf4f6;border-color:var(--teal)}@media(max-width:600px){.grid{grid-template-columns:1fr}section{padding:16px}header span{font-size:11px}.metric{padding:10px}.metric b{font-size:21px}}
+</style></head><body>
+<header><strong>Lectovía<span style="border:0;padding:0;font-size:inherit;color:#a7d64a">.</span></strong><span>Laboratorio · datos ficticios</span></header>
+<main><h1>Piloto de persistencia</h1><p>Evaluación lectora institucional y profesional. Este entorno no utiliza cuentas, grabaciones ni estudiantes reales.</p>
+<section class="grid"><label>Identidad de prueba<select id="persona"></select></label><label>Modalidad<select id="ambito"><option value="institucional">Institucional</option><option value="profesional">Profesional</option></select></label><label>Estudiante<input value="Estudiante ficticio · 4° básico" readonly></label><label>Fecha del ensayo<input id="fecha" type="date" readonly></label></section>
+<section><h2 id="titulo">Instrumento de prueba</h2><div class="metrics"><div class="metric">Tiempo (s)<b id="tiempo">0</b></div><div class="metric">PCPM preliminar<b id="pcpm">—</b></div><div class="metric">Precisión preliminar<b id="precision">—</b></div></div><div id="palabras" class="reading"></div><div class="row"><button id="iniciar" class="primary">Iniciar</button><button id="detener">Detener</button><button id="ultima" aria-pressed="true">Última palabra</button><button id="error" aria-pressed="false">Marcar errores</button><button id="noLector">No lector</button></div></section>
+<section><h2>Calidad y prosodia</h2><label>Calidad lectora<select id="calidad"><option value="">Seleccionar</option><option>No lector</option><option>Silábica</option><option>Palabra a palabra</option><option>Unidades cortas</option><option>Fluida</option></select></label><div class="prosody" id="prosodia" style="margin-top:14px"></div><label style="margin-top:14px">Observaciones ficticias<textarea id="notas" maxlength="1000" rows="2"></textarea></label></section>
+<section><div class="row"><button id="guardar" class="primary">Guardar evaluación</button><button id="consultar">Consultar guardado</button><button id="nuevo">Nueva evaluación</button></div><p id="estado" class="status" role="status" aria-live="polite"></p><div id="resultado"></div></section>
+</main><script type="module">
+import {crearPersistencia,prepararEnvio} from './persistencia-evaluacion.mjs';
+import {calcularMetricas,PROSODIA} from './evaluacion.mjs';
+const $=x=>document.getElementById(x);
+const label={entonacion:'Entonación',pausas:'Pausas',ritmo:'Ritmo',enfasis:'Énfasis',expresividad:'Expresividad'};
+for(const k of PROSODIA){const l=document.createElement('label'),s=document.createElement('select');l.textContent=label[k];s.id='p-'+k;for(const [v,t] of [['','Sin valorar'],['1','Inicial'],['2','En desarrollo'],['3','Logrado']])s.add(new Option(t,v));l.append(s);$('prosodia').append(l)}
+let boot,client,ctx,words=[],phase='cargando',mode='ultima',last=null,marks=new Set(),secs=0,clock,start,op,result,busy=false;
+function status(m,bad=false){$('estado').textContent=m;$('estado').classList.toggle('bad',bad)}
+function render(){
+ const editing=['leyendo','detenida'].includes(phase)&&!op;
+ $('persona').disabled=$('ambito').disabled=busy||phase!=='lista';
+ $('iniciar').disabled=phase!=='lista'||busy||!words.length;$('detener').disabled=phase!=='leyendo';$('ultima').disabled=$('error').disabled=$('noLector').disabled=!editing;
+ $('ultima').setAttribute('aria-pressed',String(mode==='ultima'));$('error').setAttribute('aria-pressed',String(mode==='error'));
+ $('tiempo').textContent=secs.toFixed(1);
+ const m=last===null||secs<=0?null:calcularMetricas({palabras:last,errores:[...marks].filter(x=>x<=last).length,segundos:secs});
+ $('pcpm').textContent=m?.pcpm??'—';$('precision').textContent=m?.precision==null?'—':m.precision+'%';
+ for(const el of $('palabras').children){const n=Number(el.dataset.n);el.disabled=!editing;el.setAttribute('aria-current',String(n===last));el.classList.toggle('error',marks.has(n))}
+ for(const x of ['calidad','notas',...PROSODIA.map(k=>'p-'+k)])$(x).disabled=!editing;
+ $('guardar').disabled=busy||!!result||phase!=='detenida'||last===null||!$('calidad').value;$('guardar').textContent=op&&!result?'Reintentar mismo guardado':'Guardar evaluación';
+ $('consultar').disabled=busy||!op;$('nuevo').disabled=busy||phase==='cargando'||(phase==='lista'&&!op);
+}
+async function context(){
+ phase='cargando';busy=true;words=[];render();
+ try{const person=boot.personas.find(x=>String(x.n)===$('persona').value);client=crearPersistencia({token:person.token});const r=await fetch('/api/contexto',{headers:{Authorization:'Bearer '+person.token}});if(!r.ok)throw Error('Contexto no disponible');ctx=await r.json();if(!ctx.instrumento)throw Error('Instrumento no disponible');const a=$('ambito').value;const allowed=a==='profesional'?ctx.contextos.profesional:ctx.contextos.instituciones.some(x=>x.establecimiento_id===boot.fixtures.institucional.colegio&&!x.requiere_mfa);
+ $('titulo').textContent=ctx.instrumento.titulo;words=allowed?ctx.instrumento.texto.trim().split(/\s+/):[];$('palabras').replaceChildren(...words.map((w,i)=>{const b=document.createElement('button');b.className='word';b.textContent=w;b.dataset.n=i+1;b.onclick=()=>{const n=i+1;if(mode==='ultima'){last=n;marks=new Set([...marks].filter(x=>x<=n));if($('calidad').value==='No lector')$('calidad').value=''}else if(last===null||n<=last){marks.has(n)?marks.delete(n):marks.add(n)}render()};return b}));phase='lista';status(allowed?'Instrumento recibido desde PostgreSQL.':'Este perfil no tiene acceso al contexto de prueba.',!allowed)}
+ catch(e){phase='lista';status(e.message,true)}
+ finally{busy=false;render()}
+}
+function tick(){secs=Math.min(60,(performance.now()-start)/1000);if(secs===60){clearInterval(clock);phase='detenida'}render()}
+$('iniciar').onclick=()=>{phase='leyendo';start=performance.now();clock=setInterval(tick,100);render()};
+$('detener').onclick=()=>{tick();if(secs<=0)return;clearInterval(clock);phase='detenida';render()};
+$('ultima').onclick=()=>{mode='ultima';render()};$('error').onclick=()=>{mode='error';render()};
+$('noLector').onclick=()=>{last=0;marks.clear();$('calidad').value='No lector';render()};$('calidad').onchange=render;
+function show(r){result=r;$('resultado').textContent='Confirmado por PostgreSQL · PCPM: '+r.pcpm+' · Precisión: '+(r.precision_lectora==null?'No aplica':r.precision_lectora+'%')+' · ID: '+r.id;status('Evaluación persistida y confirmada por el servidor.')}
+$('guardar').onclick=async()=>{if(busy)return;try{if(!op){const ambito=$('ambito').value;op=prepararEnvio(ambito,{...boot.fixtures[ambito],instrumento:ctx.instrumento.id,fecha:boot.fixtures.fecha,ultima:last,marcas:[...marks],segundos:secs,calidad:$('calidad').value,prosodia:Object.fromEntries(PROSODIA.map(k=>[k,$('p-'+k).value===''?null:Number($('p-'+k).value)])),observaciones:$('notas').value})}busy=true;render();show(await client.guardar(op))}catch(e){status(e.message,true)}finally{busy=false;render()}};
+$('consultar').onclick=async()=>{if(busy||!op)return;busy=true;render();try{show(await client.consultar(op.ambito,op.solicitud.id))}catch(e){status(e.message,true)}finally{busy=false;render()}};
+$('nuevo').onclick=()=>{if(!result&&(op||phase==='leyendo'||phase==='detenida')&&!confirm('¿Descartar esta medición? Si el guardado fue incierto, consulta o reintenta primero.'))return;clearInterval(clock);last=null;marks.clear();secs=0;mode='ultima';op=result=null;$('resultado').textContent='';$('calidad').value='';$('notas').value='';for(const k of PROSODIA)$('p-'+k).value='';context()};
+$('persona').onchange=context;$('ambito').onchange=context;render();
+try{boot=await(await fetch('/api/piloto')).json();for(const p of boot.personas)$('persona').add(new Option(p.etiqueta,p.n));$('fecha').value=boot.fixtures.fecha;await context()}catch{status('No se pudo iniciar el laboratorio.',true)}
+</script></body></html>
