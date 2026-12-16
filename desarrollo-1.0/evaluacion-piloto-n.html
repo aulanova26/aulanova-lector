@@ -10,15 +10,17 @@
 <section><h2 id="titulo">Instrumento de prueba</h2><div class="metrics"><div class="metric">Tiempo (s)<b id="tiempo">0</b></div><div class="metric">PCPM preliminar<b id="pcpm">—</b></div><div class="metric">Precisión preliminar<b id="precision">—</b></div></div><div id="palabras" class="reading"></div><div class="row"><button id="iniciar" class="primary">Iniciar</button><button id="detener">Detener</button><button id="ultima" aria-pressed="true">Última palabra</button><button id="error" aria-pressed="false">Marcar errores</button><button id="noLector">No lector</button></div></section>
 <section><h2>Calidad y prosodia</h2><label>Calidad lectora<select id="calidad"><option value="">Seleccionar</option><option>No lector</option><option>Silábica</option><option>Palabra a palabra</option><option>Unidades cortas</option><option>Fluida</option></select></label><div class="prosody" id="prosodia" style="margin-top:14px"></div><label style="margin-top:14px">Observaciones ficticias<textarea id="notas" maxlength="1000" rows="2"></textarea></label></section>
 <section><div class="row"><button id="guardar" class="primary">Guardar evaluación</button><button id="consultar">Consultar guardado</button><button id="nuevo">Nueva evaluación</button></div><p id="estado" class="status" role="status" aria-live="polite"></p><div id="resultado"></div></section>
+<section id="audioPanel"><h2>Grabación vinculada</h2><p class="hint">Piloto con sonido sintético WAV. No utilices voces reales.</p><div class="row"><button id="audioEstado">Consultar autorización</button><button id="audioMuestra">Preparar muestra</button><button id="audioGuardar" class="primary">Asociar archivo</button><button id="audioEscuchar">Escuchar archivo guardado</button><button id="audioBorrar">Solicitar eliminación</button></div><p id="audioInfo" role="status" aria-live="polite">Selecciona una evaluación guardada.</p><audio id="audioPlayer" controls hidden></audio></section>
 <section id="historial"><h2>Historial de evaluaciones</h2><div class="row"><button id="cargarHistorial" class="primary">Consultar historial</button></div><div class="scroll" id="historialSalida"></div><div id="revisionesSalida"></div></section>
 <section id="informes"><h2>Informe individual</h2><div class="row"><button id="generarInforme" class="primary">Generar informe</button><button id="imprimirInforme" disabled>Imprimir / guardar PDF</button></div><div id="informeSalida"></div></section>
 </main><script type="module">
 import {crearPersistencia,prepararEnvio,prepararRectificacion} from './persistencia-evaluacion.mjs';
+import {crearAudioP,muestraWavP} from './audio-cliente-p.mjs';
 import {calcularMetricas,PROSODIA} from './evaluacion.mjs';
 const $=x=>document.getElementById(x);
 const label={entonacion:'Entonación',pausas:'Pausas',ritmo:'Ritmo',enfasis:'Énfasis',expresividad:'Expresividad'};
 for(const k of PROSODIA){const l=document.createElement('label'),s=document.createElement('select');l.textContent=label[k];s.id='p-'+k;for(const [v,t] of [['','Sin valorar'],['1','Inicial'],['2','En desarrollo'],['3','Logrado']])s.add(new Option(t,v));l.append(s);$('prosodia').append(l)}
-let informeValido=false;
+let informeValido=false,audioClient,audioEval=null,audioEstado=null,audioBlob=null,audioUrl=null;
 let boot,client,ctx,words=[],phase='cargando',mode='ultima',last=null,marks=new Set(),secs=0,clock,start,op,result,busy=false;
 function status(m,bad=false){$('estado').textContent=m;$('estado').classList.toggle('bad',bad)}
 function render(){
@@ -36,11 +38,12 @@ function render(){
  $('cargarHistorial').disabled=$('generarInforme').disabled=!navegable;$('imprimirInforme').disabled=!navegable||!informeValido;
  for(const b of $('historialSalida').querySelectorAll('button'))b.disabled=!navegable;
  for(const b of $('revisionesSalida').querySelectorAll('button'))b.disabled=!navegable;
+ $('audioEstado').disabled=busy||!audioEval||!audioClient;$('audioMuestra').disabled=busy||!audioEstado?.puede_subir||!!audioEstado?.audio;$('audioGuardar').disabled=busy||!audioBlob||!audioEstado?.puede_subir;$('audioEscuchar').disabled=busy||!audioEstado?.audio?.archivo_disponible;$('audioBorrar').disabled=busy||!audioEstado?.audio?.id;
  $('consultar').disabled=busy||!op;$('nuevo').disabled=busy||phase==='cargando'||(phase==='lista'&&!op);
 }
 async function context(){
- phase='cargando';busy=true;words=[];informeValido=false;for(const x of ['historialSalida','revisionesSalida','informeSalida'])$(x).replaceChildren();render();
- try{const person=boot.personas.find(x=>String(x.n)===$('persona').value);client=crearPersistencia({token:person.token});const r=await fetch('/api/contexto',{headers:{Authorization:'Bearer '+person.token}});if(!r.ok)throw Error('Contexto no disponible');ctx=await r.json();if(!ctx.instrumento)throw Error('Instrumento no disponible');const a=$('ambito').value;const allowed=a==='profesional'?ctx.contextos.profesional:ctx.contextos.instituciones.some(x=>x.establecimiento_id===boot.fixtures.institucional.colegio&&!x.requiere_mfa);
+ phase='cargando';busy=true;words=[];informeValido=false;limpiarAudio();audioClient=null;for(const x of ['historialSalida','revisionesSalida','informeSalida'])$(x).replaceChildren();render();
+ try{const person=boot.personas.find(x=>String(x.n)===$('persona').value);client=crearPersistencia({token:person.token});audioClient=crearAudioP({token:person.token});const r=await fetch('/api/contexto',{headers:{Authorization:'Bearer '+person.token}});if(!r.ok)throw Error('Contexto no disponible');ctx=await r.json();if(!ctx.instrumento)throw Error('Instrumento no disponible');const a=$('ambito').value;const allowed=a==='profesional'?ctx.contextos.profesional:ctx.contextos.instituciones.some(x=>x.establecimiento_id===boot.fixtures.institucional.colegio&&!x.requiere_mfa);
  $('titulo').textContent=ctx.instrumento.titulo;words=allowed?ctx.instrumento.texto.trim().split(/\s+/):[];$('palabras').replaceChildren(...words.map((w,i)=>{const b=document.createElement('button');b.className='word';b.textContent=w;b.dataset.n=i+1;b.onclick=()=>{const n=i+1;if(mode==='ultima'){last=n;marks=new Set([...marks].filter(x=>x<=n));if($('calidad').value==='No lector')$('calidad').value=''}else if(last===null||n<=last){marks.has(n)?marks.delete(n):marks.add(n)}render()};return b}));phase='lista';status(allowed?'Instrumento recibido desde PostgreSQL.':'Este perfil no tiene acceso al contexto de prueba.',!allowed)}
  catch(e){phase='lista';status(e.message,true)}
  finally{busy=false;render()}
@@ -50,7 +53,7 @@ $('iniciar').onclick=()=>{phase='leyendo';start=performance.now();clock=setInter
 $('detener').onclick=()=>{tick();if(secs<=0)return;clearInterval(clock);phase='detenida';render()};
 $('ultima').onclick=()=>{mode='ultima';render()};$('error').onclick=()=>{mode='error';render()};
 $('noLector').onclick=()=>{last=0;marks.clear();$('calidad').value='No lector';render()};$('calidad').onchange=render;
-function show(r){informeValido=false;$('informeSalida').replaceChildren();result=r;$('resultado').textContent='Confirmado por PostgreSQL · PCPM: '+r.pcpm+' · Precisión: '+(r.precision_lectora==null?'No aplica':r.precision_lectora+'%')+' · ID: '+r.id;status('Evaluación persistida y confirmada por el servidor.')}
+function show(r){seleccionarAudio(r.id);informeValido=false;$('informeSalida').replaceChildren();result=r;$('resultado').textContent='Confirmado por PostgreSQL · PCPM: '+r.pcpm+' · Precisión: '+(r.precision_lectora==null?'No aplica':r.precision_lectora+'%')+' · ID: '+r.id;status('Evaluación persistida y confirmada por el servidor.')}
 $('guardar').onclick=async()=>{if(busy)return;try{if(!op){const ambito=$('ambito').value;op=prepararEnvio(ambito,{...boot.fixtures[ambito],instrumento:ctx.instrumento.id,fecha:boot.fixtures.fecha,ultima:last,marcas:[...marks],segundos:secs,calidad:$('calidad').value,prosodia:Object.fromEntries(PROSODIA.map(k=>[k,$('p-'+k).value===''?null:Number($('p-'+k).value)])),observaciones:$('notas').value})}busy=true;render();show(await client.guardar(op))}catch(e){status(e.message,true)}finally{busy=false;render()}};
 $('consultar').onclick=async()=>{if(busy||!op)return;busy=true;render();try{show(await client.consultar(op.ambito,op.solicitud.id))}catch(e){status(e.message,true)}finally{busy=false;render()}};
 $('nuevo').onclick=()=>{if(!result&&(op||phase==='leyendo'||phase==='detenida')&&!confirm('¿Descartar esta medición? Si el guardado fue incierto, consulta o reintenta primero.'))return;clearInterval(clock);last=null;marks.clear();secs=0;mode='ultima';op=result=null;$('resultado').textContent='';$('calidad').value='';$('notas').value='';for(const k of PROSODIA)$('p-'+k).value='';context()};
@@ -72,6 +75,7 @@ $('cargarHistorial').onclick=()=>invoke(async()=>{$('revisionesSalida').replaceC
 function formField(host,t,type,value,options){const l=node('label',t),f=node(type==='select'?'select':type==='textarea'?'textarea':'input');if(type==='select')for(const [v,n] of options)f.add(new Option(n,v));else if(type!=='textarea')f.type=type;f.value=String(value??'');l.append(f);host.append(l);return f}
 function resumenMedicion(m){return m?'PCPM: '+fmt(m.pcpm)+' · Precisión: '+(m.precision==null?'No aplica':m.precision+'%')+' · Errores: '+fmt(m.errores)+' · Calidad: '+fmt(m.calidad):'Sin medición detallada'}
 async function abrirRevision(id){
+ seleccionarAudio(id);
  const f=contextoFicha(),d=await client.revisiones(f.ambito,id),out=$('revisionesSalida');out.replaceChildren(node('h2','Revisiones de la evaluación'),node('p','Registro original: '+resumenMedicion(d.original)),node('p','Medición vigente: '+resumenMedicion(d.vigente)));
  for(const r of d.revisiones){const box=node('div');box.className='revision-card';box.append(node('strong','Revisión '+r.revision+' · '+fechaLegible(r.creado_en)),node('p',r.motivo),node('p','Antes: '+resumenMedicion(r.anterior)),node('p','Después: '+resumenMedicion(r.nuevo)));out.append(box)}
  if(!d.rectificable||!d.vigente){out.append(node('p','Este registro no admite rectificación directa con el perfil actual.'));return}
@@ -107,6 +111,16 @@ $('generarInforme').onclick=()=>invoke(async()=>{
  informeValido=true;status('Informe autorizado y generado con datos vigentes.');
 });
 $('imprimirInforme').onclick=()=>{if(informeValido&&!busy)window.print()};
+function limpiarAudio(){if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null}const p=$('audioPlayer');p.pause();p.removeAttribute('src');p.hidden=true;audioBlob=audioEstado=audioEval=null;$('audioInfo').textContent='Selecciona una evaluación guardada.'}
+function seleccionarAudio(id){if(audioEval===id)return;limpiarAudio();audioEval=id;$('audioInfo').textContent='Evaluación seleccionada. Consulta la autorización para asociar un archivo de prueba.'}
+function reproducirBlob(b){if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(b);$('audioPlayer').src=audioUrl;$('audioPlayer').hidden=false}
+async function estadoAudio(){const a=$('ambito').value;audioEstado=await audioClient.estado(a,audioEval);const m=audioEstado.audio;$('audioInfo').textContent=m?.archivo_disponible?'Grabación confirmada y disponible.':m?.estado==='pendiente'?'Reserva pendiente. Reintenta solo con el archivo original.':audioEstado.puede_subir?'Autorización vigente para el ensayo.':'No hay autorización vigente para asociar audio.';render()}
+$('audioEstado').onclick=()=>invoke(async()=>{if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null;$('audioPlayer').removeAttribute('src');$('audioPlayer').hidden=true}await estadoAudio()});
+$('audioMuestra').onclick=()=>invoke(async()=>{await estadoAudio();if(!audioEstado.puede_subir||audioEstado.audio)throw Error('No se puede preparar una muestra para esta evaluación.');audioBlob=muestraWavP();reproducirBlob(audioBlob);$('audioInfo').textContent='Muestra sintética lista. Aún no asociada.'});
+$('audioGuardar').onclick=()=>invoke(async()=>{if(!audioBlob)return;await audioClient.subir($('ambito').value,audioEval,audioBlob);audioBlob=null;await estadoAudio();status('Archivo verificado y asociado a la evaluación.')});
+$('audioEscuchar').onclick=()=>invoke(async()=>{if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null;$('audioPlayer').pause();$('audioPlayer').removeAttribute('src');$('audioPlayer').hidden=true}const b=await audioClient.recuperar($('ambito').value,audioEval);reproducirBlob(b);$('audioInfo').textContent='Archivo recuperado mediante petición autorizada.'});
+$('audioBorrar').onclick=()=>invoke(async()=>{if(!audioEstado?.audio||!confirm('¿Eliminar este archivo de prueba? La evaluación permanece.'))return;await audioClient.borrar($('ambito').value,audioEstado.audio.id);const ev=audioEval;limpiarAudio();audioEval=ev;await estadoAudio();status('Archivo eliminado en el laboratorio. La evaluación se conservó.')});
+window.addEventListener('pagehide',limpiarAudio);
 $('persona').onchange=context;$('ambito').onchange=context;render();
 try{boot=await(await fetch('/api/piloto')).json();for(const p of boot.personas)$('persona').add(new Option(p.etiqueta,p.n));$('fecha').value=boot.fixtures.fecha;await context()}catch{status('No se pudo iniciar el laboratorio.',true)}
 </script></body></html>
