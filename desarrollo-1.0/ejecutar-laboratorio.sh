@@ -12,7 +12,7 @@ cleanup() {
   rm -rf -- "$backup_dir"
 }
 trap cleanup EXIT
-docker run --detach --name "$name" --network none --env POSTGRES_HOST_AUTH_METHOD=trust postgres:17 >/dev/null
+docker run --detach --name "$name" --label lectovia.lab=synthetic --network none --env POSTGRES_HOST_AUTH_METHOD=trust postgres:17 >/dev/null
 for i in $(seq 1 60); do
   if docker exec "$name" pg_isready -U postgres >/dev/null 2>&1 &&
      docker exec "$name" psql -X -U postgres -d postgres -Atc 'select 1' >/dev/null 2>&1; then break; fi
@@ -55,4 +55,10 @@ echo 'M: coincidencia de todas las huellas y del esquema'
 docker exec -i "$recovery" psql -X -v ON_ERROR_STOP=1 -U postgres -d postgres < pruebas-recuperacion-M.sql
 # Reaplicar una revocación posterior a la copia antes de reabrir cualquier acceso real.
 docker exec -i "$recovery" psql -X -v ON_ERROR_STOP=1 -U postgres -d postgres < revocacion-posterior-M.sql
+# N: el cliente y servidor HTTP se comunican con PostgreSQL usando solo el fixture.
+if [[ "${1:-}" == "--pilot" ]]; then
+  node servidor-laboratorio-n.mjs "$name"
+else
+  node persistencia-http-n.test.mjs "$name"
+fi
 echo 'Laboratorio sintético completado. No certifica Supabase ni copias de archivos Storage.'
