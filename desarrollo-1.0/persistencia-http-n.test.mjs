@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {abrirLaboratorio} from './servidor-laboratorio-n.mjs';
 import {crearPersistencia,prepararEnvio,prepararRectificacion} from './persistencia-evaluacion.mjs';
+import {crearAudioP,muestraWavP} from './audio-cliente-p.mjs';
 const container=process.argv[2];
 const lab=await abrirLaboratorio(container);
 try{
@@ -59,6 +60,43 @@ try{
    await assert.rejects(()=>admin.rectificar(change2),e=>e.codigo==='PERMISO');
   }
  }
+ // P: archivo WAV binario, verificación, reintento, aislamiento, revocación y eliminación real del fixture.
+ const aud=crearAudioP({base:lab.address,token:a}),otra=crearAudioP({base:lab.address,token:b});
+ const adminAudio=crearAudioP({base:lab.address,token:personas.find(x=>x.n===1).token});
+ const cmd=sql=>{const r=spawnSync('docker',['exec',container,'psql','-X','-v','ON_ERROR_STOP=1','-U','postgres','-d','postgres','-c',sql],{encoding:'utf8',timeout:10000});assert.equal(r.status,0,r.stderr)};
+ const wav=muestraWavP(),other=muestraWavP({frecuencia:550});
+ assert.equal((await aud.estado('profesional',saved.profesional)).puede_subir,false);
+ await assert.rejects(()=>aud.subir('profesional',saved.profesional,wav),e=>e.codigo==='PERMISO');
+ cmd("INSERT INTO public.autorizaciones_audio_profesional(propietario_id,estudiante_id,estado,fecha_decision) VALUES ('10000000-0000-0000-0000-000000000003','d2000000-0000-0000-0000-000000000001','autorizado',now()-interval '1 minute')");
+ for(const ambito of ['institucional','profesional']){
+  const id=saved[ambito],st=await aud.estado(ambito,id);assert.equal(st.puede_subir,true);assert.equal(st.audio,null);
+  const fake=new Blob([new Uint8Array(100)],{type:'audio/wav'});await assert.rejects(()=>aud.subir(ambito,id,fake),e=>e.codigo==='FORMATO');
+  await assert.rejects(()=>otra.subir(ambito,id,wav),e=>e.codigo==='PERMISO');
+  const lostAudio=crearAudioP({base:lab.address,token:a,fetcher:async(...args)=>{const response=await fetch(...args);await response.text();throw Error('respuesta perdida')}});
+  await assert.rejects(()=>lostAudio.subir(ambito,id,wav),e=>e.codigo==='RED');
+  const m=await aud.subir(ambito,id,wav);assert.equal(m.estado,'confirmado');assert.equal(lab.audioExiste(ambito,m.id),true);
+  assert.equal((await aud.subir(ambito,id,wav)).id,m.id);
+  assert.equal((await aud.estado(ambito,id)).audio.archivo_disponible,true);
+  await assert.rejects(()=>aud.subir(ambito,id,other),e=>e.codigo==='CONFLICTO');
+  const recovered=await aud.recuperar(ambito,id);assert.deepEqual(new Uint8Array(await recovered.arrayBuffer()),new Uint8Array(await wav.arrayBuffer()));
+  await assert.rejects(()=>otra.recuperar(ambito,id),e=>e.codigo==='NO_VISIBLE');
+  await assert.rejects(()=>otra.borrar(ambito,m.id),e=>e.codigo==='PERMISO');
+  if(ambito==='institucional'){
+   await assert.rejects(()=>aud.borrar(ambito,m.id),e=>e.codigo==='PERMISO');
+   assert.equal((await adminAudio.recuperar(ambito,id)).size,wav.size);
+   cmd("INSERT INTO public.autorizaciones_audio(establecimiento_id,estudiante_id,estado,fecha_decision,registrado_por) VALUES ('00000000-0000-0000-0000-000000000001','30000000-0000-0000-0000-000000000001','revocado',now()-interval '2 seconds','10000000-0000-0000-0000-000000000001'),('00000000-0000-0000-0000-000000000001','30000000-0000-0000-0000-000000000001','autorizado',now()-interval '1 second','10000000-0000-0000-0000-000000000001')");
+  }else cmd("INSERT INTO public.autorizaciones_audio_profesional(propietario_id,estudiante_id,estado,fecha_decision) VALUES ('10000000-0000-0000-0000-000000000003','d2000000-0000-0000-0000-000000000001','revocado',now()-interval '2 seconds'),('10000000-0000-0000-0000-000000000003','d2000000-0000-0000-0000-000000000001','autorizado',now()-interval '1 second')");
+  // Nueva autorización no reactiva una grabación vinculada al consentimiento anterior.
+  assert.equal((await aud.estado(ambito,id)).audio,null);
+  await assert.rejects(()=>aud.recuperar(ambito,id),e=>e.codigo==='NO_VISIBLE');
+  const deleter=ambito==='institucional'?adminAudio:aud;
+  assert.equal((await deleter.borrar(ambito,m.id)).estado,'eliminado');assert.equal(lab.audioExiste(ambito,m.id),false);
+  assert.equal((await deleter.borrar(ambito,m.id)).estado,'eliminado');
+  assert.equal((await client.consultar(ambito,id)).id,id);
+  const nueva=await aud.subir(ambito,id,wav);assert.notEqual(nueva.id,m.id);assert.equal((await aud.recuperar(ambito,id)).size,wav.size);
+  assert.equal((await deleter.borrar(ambito,nueva.id)).estado,'eliminado');
+ }
+ console.log('P: WAV real verificado, reintentos, aislamiento, consentimiento, borrado binario y conservación de evaluación comprobados');
  // Verificar diferencia entre permiso de ver ficha y permiso de generar informe PIE.
  const pie=(sql)=>{const r=spawnSync('docker',['exec',container,'psql','-X','-v','ON_ERROR_STOP=1','-U','postgres','-d','postgres','-c',sql],{encoding:'utf8',timeout:10000});assert.equal(r.status,0,r.stderr)};
  pie("UPDATE public.usuarios_establecimientos SET rol='evaluador',informes_autorizados=false WHERE usuario_id='10000000-0000-0000-0000-000000000003' AND establecimiento_id='00000000-0000-0000-0000-000000000001'; INSERT INTO public.asignaciones_pie(usuario_id,establecimiento_id,matricula_id) SELECT '10000000-0000-0000-0000-000000000003',establecimiento_id,id FROM public.matriculas WHERE estudiante_id='30000000-0000-0000-0000-000000000001';");
@@ -74,6 +112,7 @@ try{
  await assert.rejects(()=>client.guardar(after),e=>e.codigo==='PERMISO');
  assert.equal((await fetch(lab.address+'/api/contexto',{headers:auth(a)})).status,403);
  await assert.rejects(()=>client.historial('institucional',fi.estudiante,fi.colegio),e=>e.codigo==='PERMISO');
+ await assert.rejects(()=>aud.subir('profesional',saved.profesional,wav),e=>e.codigo==='PERMISO');
  await assert.rejects(()=>client.informe('profesional',fixtures.profesional.estudiante),e=>e.codigo==='PERMISO');
  console.log('N: ambos guardados HTTP, lecturas persistidas, reintentos, métricas servidor, aislamiento y sesión revocada comprobados');
 }finally{await lab.close()}
