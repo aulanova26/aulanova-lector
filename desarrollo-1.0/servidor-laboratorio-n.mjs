@@ -15,6 +15,9 @@ const calls={
  institucional:"SELECT privado.guardar_institucional_i(r.id,r.colegio,r.curso,r.estudiante,r.periodo,r.instrumento,r.fecha,r.ultima,r.marcas,r.segundos,r.calidad,r.prosodia,r.observaciones) AS guardado FROM jsonb_to_record(:'sol'::jsonb) AS r("+fields+",colegio uuid,curso uuid,periodo uuid)",
  profesional:"SELECT privado.guardar_profesional_h(r.id,r.estudiante,r.instrumento,r.fecha,r.ultima,r.marcas,r.segundos,r.calidad,r.prosodia,r.observaciones) AS guardado FROM jsonb_to_record(:'sol'::jsonb) AS r("+fields+")"
 };
+const rectFields='revision integer,motivo text,ultima integer,marcas integer[],segundos numeric,calidad text,prosodia jsonb,observaciones text';
+const rectKeys=['revision','motivo','ultima','marcas','segundos','calidad','prosodia','observaciones'];
+const rectCalls={institucional:'privado.rectificar_institucional_i',profesional:'privado.rectificar_profesional_h'};
 const staticFiles={'/':'evaluacion-piloto-n.html','/persistencia-evaluacion.mjs':'persistencia-evaluacion.mjs','/evaluacion.mjs':'evaluacion.mjs'};
 const fail=(code,msg,status)=>Object.assign(Error(msg),{code,status});
 function reply(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data))}
@@ -32,7 +35,7 @@ function query(name,identity,sql,vars={}){
   const state=p.stderr?.match(/ERROR:\s+([0-9A-Z]{5}):/)?.[1];
   if(state==='42501')throw fail('PERMISO','Operación no autorizada.',403);
   if(['22023','22P02','22007','22003','23502','23514','23505','23503'].includes(state))throw fail('VALIDACION','Solicitud inválida o distinta de la reserva original.',422);
-  if(state==='40001')throw fail('REINTENTO','Reintenta la misma operación.',409);
+  if(state==='40001')throw fail('CONFLICTO','La versión cambió. Consulta las revisiones antes de guardar.',409);
   throw fail('SERVIDOR','No se pudo confirmar la operación.',503);
  }
  const out=p.stdout.trim();if(!out)throw fail('NO_VISIBLE','Evaluación no disponible.',404);
@@ -65,6 +68,27 @@ export async function abrirLaboratorio(name,{port=0}={}){
    if(req.method==='GET'&&path==='/api/contexto'){
     const sql="SELECT jsonb_build_object('contextos',privado.contextos_j(),'instrumento',(SELECT jsonb_build_object('id',id,'titulo',titulo,'texto',texto,'nivel',nivel,'version',version) FROM public.instrumentos_lectores WHERE id=:'instrumento'::uuid AND publicado));";
     reply(res,200,query(name,identity,sql,{instrumento:fixtures.instrumento}));return;
+   }
+   const h=/^\/api\/(historial|informe)\/(institucional|profesional)\/([0-9a-f-]+)(?:\/([0-9a-f-]+))?$/.exec(path);
+   if(req.method==='GET'&&h&&isId(h[3])){
+    const i=h[2]==='institucional';
+    if(i?!isId(h[4]):h[4]!==undefined)throw fail('VALIDACION','Contexto inválido.',422);
+    const sql="SELECT privado.historial_"+(i?"i_o(:'colegio'::uuid,":"p_o(")+":'estudiante'::uuid,"+(h[1]==='informe'?'true':'false')+");";
+    reply(res,200,query(name,identity,sql,{estudiante:h[3],...(i?{colegio:h[4]}:{})}));return;
+   }
+   const rev=/^\/api\/evaluaciones\/(institucional|profesional)\/([0-9a-f-]+)\/(rectificaciones|revisiones)$/.exec(path);
+   if(rev&&isId(rev[2])){
+    const ambito=rev[1],view=views[ambito],identifier=rev[2];
+    if(req.method==='GET'&&rev[3]==='revisiones'){
+     reply(res,200,query(name,identity,"SELECT privado.revisiones_"+(ambito==='institucional'?'i':'p')+"_o(:'id'::uuid);",{id:identifier}));return;
+    }
+    if(req.method==='POST'&&rev[3]==='rectificaciones'){
+     const d=await body(req);
+     if(!obj(d)||Object.keys(d).length!==rectKeys.length||rectKeys.some(k=>!Object.hasOwn(d,k))||!Number.isSafeInteger(d.revision)||d.revision<0||typeof d.motivo!=='string'||!Array.isArray(d.marcas)||d.marcas.some(x=>!Number.isSafeInteger(x))||!Number.isSafeInteger(d.ultima)||!Number.isFinite(d.segundos)||typeof d.calidad!=='string'||typeof d.observaciones!=='string'||(d.prosodia!==null&&!obj(d.prosodia)))throw fail('VALIDACION','Campos inválidos.',422);
+     const sql="SELECT "+rectCalls[ambito]+"(:'id'::uuid,r.revision,r.motivo,r.ultima,r.marcas,r.segundos,r.calidad,r.prosodia,r.observaciones) AS revision FROM jsonb_to_record(:'sol'::jsonb) AS r("+rectFields+")\n\\gset\nSELECT to_jsonb(v) FROM "+view+" v WHERE id=:'id'::uuid AND revision=:'revision'::integer;";
+     reply(res,200,query(name,identity,sql,{id:identifier,sol:JSON.stringify(d)}));return;
+    }
+    throw fail('RUTA','Ruta no disponible.',404);
    }
    const m=/^\/api\/evaluaciones\/(institucional|profesional)(?:\/([0-9a-f-]+))?$/i.exec(path);
    if(!m||!Object.hasOwn(views,m[1]))throw fail('RUTA','Ruta no disponible.',404);
