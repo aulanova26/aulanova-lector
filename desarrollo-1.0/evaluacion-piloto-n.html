@@ -10,11 +10,13 @@
 <section><h2 id="titulo">Instrumento de prueba</h2><div class="metrics"><div class="metric">Tiempo (s)<b id="tiempo">0</b></div><div class="metric">PCPM preliminar<b id="pcpm">—</b></div><div class="metric">Precisión preliminar<b id="precision">—</b></div></div><div id="palabras" class="reading"></div><div class="row"><button id="iniciar" class="primary">Iniciar</button><button id="detener">Detener</button><button id="ultima" aria-pressed="true">Última palabra</button><button id="error" aria-pressed="false">Marcar errores</button><button id="noLector">No lector</button></div></section>
 <section><h2>Calidad y prosodia</h2><label>Calidad lectora<select id="calidad"><option value="">Seleccionar</option><option>No lector</option><option>Silábica</option><option>Palabra a palabra</option><option>Unidades cortas</option><option>Fluida</option></select></label><div class="prosody" id="prosodia" style="margin-top:14px"></div><label style="margin-top:14px">Observaciones ficticias<textarea id="notas" maxlength="1000" rows="2"></textarea></label></section>
 <section><div class="row"><button id="guardar" class="primary">Guardar evaluación</button><button id="consultar">Consultar guardado</button><button id="nuevo">Nueva evaluación</button></div><p id="estado" class="status" role="status" aria-live="polite"></p><div id="resultado"></div></section>
-<section id="audioPanel"><h2>Grabación vinculada</h2><p class="hint">Piloto con sonido sintético WAV. No utilices voces reales.</p><div class="row"><button id="audioEstado">Consultar autorización</button><button id="audioMuestra">Preparar muestra</button><button id="audioGuardar" class="primary">Asociar archivo</button><button id="audioEscuchar">Escuchar archivo guardado</button><button id="audioBorrar">Solicitar eliminación</button></div><p id="audioInfo" role="status" aria-live="polite">Selecciona una evaluación guardada.</p><audio id="audioPlayer" controls hidden></audio></section>
+<section id="audioPanel"><h2>Grabación vinculada</h2><p class="hint">Piloto con sonido sintético WAV. No utilices voces reales.</p><div class="row"><button id="audioEstado">Consultar autorización</button><button id="audioMuestra">Preparar muestra</button><button id="audioPrueba">Probar grabador con tono virtual</button><button id="audioGuardar" class="primary">Asociar archivo</button><button id="audioEscuchar">Escuchar archivo guardado</button><button id="audioBorrar">Solicitar eliminación</button></div><p id="audioInfo" role="status" aria-live="polite">Selecciona una evaluación guardada.</p><audio id="audioPlayer" controls hidden></audio></section>
 <section id="historial"><h2>Historial de evaluaciones</h2><div class="row"><button id="cargarHistorial" class="primary">Consultar historial</button></div><div class="scroll" id="historialSalida"></div><div id="revisionesSalida"></div></section>
 <section id="informes"><h2>Informe individual</h2><div class="row"><button id="generarInforme" class="primary">Generar informe</button><button id="imprimirInforme" disabled>Imprimir / guardar PDF</button></div><div id="informeSalida"></div></section>
 </main><script type="module">
 import {crearPersistencia,prepararEnvio,prepararRectificacion} from './persistencia-evaluacion.mjs';
+import {probarGrabador} from './captura-wav-q.mjs';
+let prueba=null;
 import {crearAudioP,muestraWavP} from './audio-cliente-p.mjs';
 import {calcularMetricas,PROSODIA} from './evaluacion.mjs';
 const $=x=>document.getElementById(x);
@@ -38,6 +40,7 @@ function render(){
  $('cargarHistorial').disabled=$('generarInforme').disabled=!navegable;$('imprimirInforme').disabled=!navegable||!informeValido;
  for(const b of $('historialSalida').querySelectorAll('button'))b.disabled=!navegable;
  for(const b of $('revisionesSalida').querySelectorAll('button'))b.disabled=!navegable;
+ $('audioPrueba').disabled=busy||!!audioBlob||!audioEstado?.puede_subir||!!audioEstado?.audio;
  $('audioEstado').disabled=busy||!audioEval||!audioClient;$('audioMuestra').disabled=busy||!audioEstado?.puede_subir||!!audioEstado?.audio;$('audioGuardar').disabled=busy||!audioBlob||!audioEstado?.puede_subir;$('audioEscuchar').disabled=busy||!audioEstado?.audio?.archivo_disponible;$('audioBorrar').disabled=busy||!audioEstado?.audio?.id;
  $('consultar').disabled=busy||!op;$('nuevo').disabled=busy||phase==='cargando'||(phase==='lista'&&!op);
 }
@@ -111,12 +114,30 @@ $('generarInforme').onclick=()=>invoke(async()=>{
  informeValido=true;status('Informe autorizado y generado con datos vigentes.');
 });
 $('imprimirInforme').onclick=()=>{if(informeValido&&!busy)window.print()};
-function limpiarAudio(){if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null}const p=$('audioPlayer');p.pause();p.removeAttribute('src');p.hidden=true;audioBlob=audioEstado=audioEval=null;$('audioInfo').textContent='Selecciona una evaluación guardada.'}
+function limpiarAudio(){prueba?.abort();if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null}const p=$('audioPlayer');p.pause();p.removeAttribute('src');p.hidden=true;audioBlob=audioEstado=audioEval=null;$('audioInfo').textContent='Selecciona una evaluación guardada.'}
 function seleccionarAudio(id){if(audioEval===id)return;limpiarAudio();audioEval=id;$('audioInfo').textContent='Evaluación seleccionada. Consulta la autorización para asociar un archivo de prueba.'}
 function reproducirBlob(b){if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(b);$('audioPlayer').src=audioUrl;$('audioPlayer').hidden=false}
 async function estadoAudio(){const a=$('ambito').value;audioEstado=await audioClient.estado(a,audioEval);const m=audioEstado.audio;$('audioInfo').textContent=m?.archivo_disponible?'Grabación confirmada y disponible.':m?.estado==='pendiente'?'Reserva pendiente. Reintenta solo con el archivo original.':audioEstado.puede_subir?'Autorización vigente para el ensayo.':'No hay autorización vigente para asociar audio.';render()}
 $('audioEstado').onclick=()=>invoke(async()=>{if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null;$('audioPlayer').removeAttribute('src');$('audioPlayer').hidden=true}await estadoAudio()});
 $('audioMuestra').onclick=()=>invoke(async()=>{await estadoAudio();if(!audioEstado.puede_subir||audioEstado.audio)throw Error('No se puede preparar una muestra para esta evaluación.');audioBlob=muestraWavP();reproducirBlob(audioBlob);$('audioInfo').textContent='Muestra sintética lista. Aún no asociada.'});
+$('audioPrueba').onclick=()=>invoke(async()=>{
+ const ev=audioEval,control=new AbortController();
+ prueba=control;
+ try{
+  await estadoAudio();
+  control.signal.throwIfAborted();
+  if(!ev||ev!==audioEval||audioBlob||!audioEstado.puede_subir||audioEstado.audio)throw Error('Prueba no autorizada.');
+  $('audioInfo').textContent='Grabando tono virtual durante un segundo…';
+  const wav=await probarGrabador(control.signal);
+  control.signal.throwIfAborted();
+  if(ev!==audioEval)return;
+  audioBlob=wav;
+  reproducirBlob(wav);
+  $('audioInfo').textContent='Tono grabado. Escúchalo antes de asociarlo a la evaluación.';
+ }catch(e){
+  if(!control.signal.aborted){$('audioInfo').textContent='Prueba interrumpida. Puedes volver a intentarlo.';throw e}
+ }finally{prueba=null}
+});
 $('audioGuardar').onclick=()=>invoke(async()=>{if(!audioBlob)return;await audioClient.subir($('ambito').value,audioEval,audioBlob);audioBlob=null;await estadoAudio();status('Archivo verificado y asociado a la evaluación.')});
 $('audioEscuchar').onclick=()=>invoke(async()=>{if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null;$('audioPlayer').pause();$('audioPlayer').removeAttribute('src');$('audioPlayer').hidden=true}const b=await audioClient.recuperar($('ambito').value,audioEval);reproducirBlob(b);$('audioInfo').textContent='Archivo recuperado mediante petición autorizada.'});
 $('audioBorrar').onclick=()=>invoke(async()=>{if(!audioEstado?.audio||!confirm('¿Eliminar este archivo de prueba? La evaluación permanece.'))return;await audioClient.borrar($('ambito').value,audioEstado.audio.id);const ev=audioEval;limpiarAudio();audioEval=ev;await estadoAudio();status('Archivo eliminado en el laboratorio. La evaluación se conservó.')});
