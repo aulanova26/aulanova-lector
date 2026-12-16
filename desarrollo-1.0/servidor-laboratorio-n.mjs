@@ -19,7 +19,7 @@ const calls={
 const rectFields='revision integer,motivo text,ultima integer,marcas integer[],segundos numeric,calidad text,prosodia jsonb,observaciones text';
 const rectKeys=['revision','motivo','ultima','marcas','segundos','calidad','prosodia','observaciones'];
 const rectCalls={institucional:'privado.rectificar_institucional_i',profesional:'privado.rectificar_profesional_h'};
-const staticFiles={'/':'evaluacion-piloto-n.html','/persistencia-evaluacion.mjs':'persistencia-evaluacion.mjs','/evaluacion.mjs':'evaluacion.mjs','/audio-cliente-p.mjs':'audio-cliente-p.mjs'};
+const staticFiles={'/audio-captura.mjs':'audio-captura.mjs','/captura-wav-q.mjs':'captura-wav-q.mjs','/':'evaluacion-piloto-n.html','/persistencia-evaluacion.mjs':'persistencia-evaluacion.mjs','/evaluacion.mjs':'evaluacion.mjs','/audio-cliente-p.mjs':'audio-cliente-p.mjs'};
 const fail=(code,msg,status)=>Object.assign(Error(msg),{code,status});
 function reply(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data))}
 function checkContainer(name){
