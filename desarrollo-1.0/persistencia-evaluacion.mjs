@@ -16,6 +16,16 @@ export function prepararEnvio(ambito,d,crearId=()=>globalThis.crypto.randomUUID(
  if(ambito==='institucional')Object.assign(solicitud,{colegio:id(d.colegio),curso:id(d.curso),periodo:id(d.periodo)});
  return Object.freeze({ambito,solicitud:Object.freeze(solicitud)});
 }
+export function prepararRectificacion(ambito,identificador,d){
+ if(!ambitos.includes(ambito)||!Number.isSafeInteger(d.revision)||d.revision<0)throw Error('Revisión inválida');
+ const motivo=typeof d.motivo==='string'?d.motivo.trim():'';
+ if(motivo.length<8||motivo.length>300)throw Error('Motivo requerido (8 a 300 caracteres)');
+ if(!Array.isArray(d.marcas)||new Set(d.marcas).size!==d.marcas.length||d.marcas.some(m=>!Number.isSafeInteger(m)||m<1||m>d.ultima))throw Error('Marcas inválidas');
+ calcularMetricas({palabras:d.ultima,errores:d.marcas.length,segundos:d.segundos});
+ if(!cualidades.includes(d.calidad)||(d.ultima===0)!==(d.calidad==='No lector'))throw Error('Calidad incompatible');
+ const notas=d.observaciones??'';if(typeof notas!=='string'||notas.length>1000)throw Error('Observaciones inválidas');
+ return Object.freeze({ambito,id:id(identificador),solicitud:Object.freeze({revision:d.revision,motivo,ultima:d.ultima,marcas:Object.freeze([...d.marcas].sort((a,b)=>a-b)),segundos:d.segundos,calidad:d.calidad,prosodia:validarProsodia(d.prosodia??null),observaciones:notas.trim()})});
+}
 export class ErrorPersistencia extends Error{constructor(codigo,mensaje){super(mensaje);this.name='ErrorPersistencia';this.codigo=codigo}}
 export function crearPersistencia({base='',token,fetcher=globalThis.fetch}){
  if(typeof token!=='string'||!token)throw Error('Sesión no disponible');
@@ -28,6 +38,30 @@ export function crearPersistencia({base='',token,fetcher=globalThis.fetch}){
  }
  return Object.freeze({
   async guardar(op){const {ambito,solicitud}=op;if(!ambitos.includes(ambito))throw Error('Ámbito inválido');const r=await enviar('/api/evaluaciones/'+ambito,'POST',solicitud);if(r?.id!==solicitud.id||!Number.isFinite(r.pcpm)||!r.medicion)throw new ErrorPersistencia('RESPUESTA','Guardado no verificable. Reintenta la misma evaluación.');return r},
+  async historial(ambito,estudiante,colegio){
+   if(!ambitos.includes(ambito))throw Error('Ámbito inválido');
+   const r=await enviar('/api/historial/'+ambito+'/'+id(estudiante)+(ambito==='institucional'?'/'+id(colegio):''));
+   if(r?.estudiante_id!==estudiante.toLowerCase()||!Array.isArray(r.evaluaciones))throw new ErrorPersistencia('RESPUESTA','Historial no verificable.');
+   return r;
+  },
+  async informe(ambito,estudiante,colegio){
+   if(!ambitos.includes(ambito))throw Error('Ámbito inválido');
+   const r=await enviar('/api/informe/'+ambito+'/'+id(estudiante)+(ambito==='institucional'?'/'+id(colegio):''));
+   if(r?.informe!==true||r.estudiante_id!==estudiante.toLowerCase()||!Array.isArray(r.evaluaciones))throw new ErrorPersistencia('RESPUESTA','Informe no verificable.');
+   return r;
+  },
+  async revisiones(ambito,identificador){
+   if(!ambitos.includes(ambito))throw Error('Ámbito inválido');
+   const r=await enviar('/api/evaluaciones/'+ambito+'/'+id(identificador)+'/revisiones');
+   if(r?.id!==identificador.toLowerCase()||!Array.isArray(r.revisiones))throw new ErrorPersistencia('RESPUESTA','Revisiones no verificables.');
+   return r;
+  },
+  async rectificar(op){
+   if(!ambitos.includes(op.ambito))throw Error('Ámbito inválido');
+   const r=await enviar('/api/evaluaciones/'+op.ambito+'/'+id(op.id)+'/rectificaciones','POST',op.solicitud);
+   if(r?.id!==op.id||r.revision!==op.solicitud.revision+1||!r.medicion)throw new ErrorPersistencia('RESPUESTA','Rectificación no verificable. Consulta las revisiones antes de reenviar.');
+   return r;
+  },
   async consultar(ambito,identificador){if(!ambitos.includes(ambito))throw Error('Ámbito inválido');const r=await enviar('/api/evaluaciones/'+ambito+'/'+id(identificador));if(r?.id!==identificador.toLowerCase())throw new ErrorPersistencia('RESPUESTA','Evaluación no verificable.');return r}
  });
 }
