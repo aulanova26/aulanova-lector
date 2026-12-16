@@ -5,6 +5,7 @@ import {spawnSync} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
+import {crearStorageP} from './audio-laboratorio-p.mjs';
 const idRe=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const isId=x=>typeof x==='string'&&idRe.test(x);
 const common=['id','estudiante','instrumento','fecha','ultima','marcas','segundos','calidad','prosodia','observaciones'];
@@ -18,7 +19,7 @@ const calls={
 const rectFields='revision integer,motivo text,ultima integer,marcas integer[],segundos numeric,calidad text,prosodia jsonb,observaciones text';
 const rectKeys=['revision','motivo','ultima','marcas','segundos','calidad','prosodia','observaciones'];
 const rectCalls={institucional:'privado.rectificar_institucional_i',profesional:'privado.rectificar_profesional_h'};
-const staticFiles={'/':'evaluacion-piloto-n.html','/persistencia-evaluacion.mjs':'persistencia-evaluacion.mjs','/evaluacion.mjs':'evaluacion.mjs'};
+const staticFiles={'/':'evaluacion-piloto-n.html','/persistencia-evaluacion.mjs':'persistencia-evaluacion.mjs','/evaluacion.mjs':'evaluacion.mjs','/audio-cliente-p.mjs':'audio-cliente-p.mjs'};
 const fail=(code,msg,status)=>Object.assign(Error(msg),{code,status});
 function reply(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data))}
 function checkContainer(name){
@@ -28,8 +29,8 @@ function checkContainer(name){
 }
 function query(name,identity,sql,vars={}){
  const args=['exec','-i',name,'psql','-X','-qAt','-v','ON_ERROR_STOP=1','-v','VERBOSITY=verbose','-U','postgres','-d','postgres'];
- for(const [k,v] of Object.entries({uid:identity.uid,jwt:identity.jwt,...vars}))args.push('-v',k+'='+v);
- const prefix="BEGIN;\nSET LOCAL ROLE authenticated;\nSELECT set_config('lectovia.test_uid', :'uid', true) AS uid, set_config('lectovia.test_jwt', :'jwt', true) AS jwt\n\\gset\n";
+ for(const [k,v] of Object.entries({...(identity?{uid:identity.uid,jwt:identity.jwt}:{}),...vars}))args.push('-v',k+'='+v);
+ const prefix=identity?"BEGIN;\nSET LOCAL ROLE authenticated;\nSELECT set_config('lectovia.test_uid', :'uid', true) AS uid, set_config('lectovia.test_jwt', :'jwt', true) AS jwt\n\\gset\n":"BEGIN;\n";
  const p=spawnSync('docker',args,{input:prefix+sql+'\nCOMMIT;\n',encoding:'utf8',timeout:15000,maxBuffer:1024*1024});
  if(p.status!==0){
   const state=p.stderr?.match(/ERROR:\s+([0-9A-Z]{5}):/)?.[1];
@@ -56,15 +57,17 @@ export async function abrirLaboratorio(name,{port=0}={}){
   return {n,token,etiqueta:n===3?'Docente y profesional ficticio A':n===2?'Administrador ficticio B':'Administrador ficticio A'};
  });
  const fixtures={institucional:{colegio:'00000000-0000-0000-0000-000000000001',curso:'20000000-0000-0000-0000-000000000001',estudiante:'30000000-0000-0000-0000-000000000001',periodo:'50000000-0000-0000-0000-000000000001'},profesional:{estudiante:'d2000000-0000-0000-0000-000000000001'},instrumento:'d3000000-0000-0000-0000-000000000001',fecha:'2027-03-15'};
+ const audio=crearStorageP({query:(identity,sql,vars)=>query(name,identity,sql,vars),worker:(sql,vars)=>query(name,null,sql,vars),fail,reply});
  let address;
  const server=createServer(async(req,res)=>{
   try{
    if(req.headers.host!==new URL(address).host||req.headers.origin&&req.headers.origin!==address)throw fail('ORIGEN','Origen no autorizado.',403);
    const path=req.url;
-   if(req.method==='GET'&&Object.hasOwn(staticFiles,path)){const f=staticFiles[path];const data=await readFile(new URL('./'+f,import.meta.url));res.writeHead(200,{'Content-Type':f.endsWith('html')?'text/html; charset=utf-8':'text/javascript; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"});res.end(data);return}
+   if(req.method==='GET'&&Object.hasOwn(staticFiles,path)){const f=staticFiles[path];const data=await readFile(new URL('./'+f,import.meta.url));res.writeHead(200,{'Content-Type':f.endsWith('html')?'text/html; charset=utf-8':'text/javascript; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; media-src blob:; base-uri 'none'; frame-ancestors 'none'"});res.end(data);return}
    if(req.method==='GET'&&path==='/api/piloto'){reply(res,200,{personas,fixtures});return}
    const identity=identities.get((req.headers.authorization??'').replace(/^Bearer /,''));
    if(!identity)throw fail('SESION','Sesión de laboratorio requerida.',401);
+   if(await audio.handle(req,res,identity,path))return;
    if(req.method==='GET'&&path==='/api/contexto'){
     const sql="SELECT jsonb_build_object('contextos',privado.contextos_j(),'instrumento',(SELECT jsonb_build_object('id',id,'titulo',titulo,'texto',texto,'nivel',nivel,'version',version) FROM public.instrumentos_lectores WHERE id=:'instrumento'::uuid AND publicado));";
     reply(res,200,query(name,identity,sql,{instrumento:fixtures.instrumento}));return;
@@ -105,7 +108,7 @@ export async function abrirLaboratorio(name,{port=0}={}){
  });
  await new Promise((ok,err)=>{server.once('error',err);server.listen(port,'127.0.0.1',ok)});
  address='http://127.0.0.1:'+server.address().port;
- return {address,close:()=>new Promise((ok,err)=>server.close(e=>e?err(e):ok()))};
+ return {address,audioExiste:(ambito,id)=>audio.existe(ambito,id),close:()=>new Promise((ok,err)=>server.close(e=>{try{audio.cerrar()}catch(ex){err(ex);return}e?err(e):ok()}))};
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
  const lab=await abrirLaboratorio(process.argv[2],{port:8787});
