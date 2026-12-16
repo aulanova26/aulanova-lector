@@ -2,6 +2,7 @@
 # Laboratorio PostgreSQL desechable. Nunca conecta a Supabase remoto.
 set -euo pipefail
 cd "$(dirname "$0")"
+node --test audio-binario-p.test.mjs captura-wav-q.test.mjs
 command -v docker >/dev/null || { echo 'Docker requerido'; exit 1; }
 name="lectovia-lab-$$-${RANDOM}"
 recovery="lectovia-recuperacion-$$-$RANDOM"
