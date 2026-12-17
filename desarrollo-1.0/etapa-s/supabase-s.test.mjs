@@ -14,6 +14,11 @@ function fixture(ambito='profesional'){
   if(path==='/auth/v1/token')return Response.json({user:{id},access_token:'fake',refresh_token:'fixture',expires_in:3600,token_type:'bearer'});
   if(path==='/auth/v1/user')return Response.json({id:options.revoked?org:id});
   if(path==='/auth/v1/logout')return new Response(null,{status:204});
+  if(path==='/rest/v1/rpc/lectovia_reservar_audio_t'){
+   if(new Headers(init.headers).get('authorization')!=='Bearer fake')return Response.json({},{status:403});
+   assert.deepEqual(JSON.parse(init.body),{p_ambito:ambito,p_evaluacion:ev,p_bytes:voice.size});
+   return Response.json(options.bad?{...r,evaluacion_id:org}:r);
+  }
   calls.push(path);
   assert.equal(new Headers(init.headers).get('authorization'),'Bearer fake');
   if(options.deny)return Response.json({message:'Denied'},{status:403});
@@ -31,7 +36,9 @@ for(const a of ['profesional','institucional'])test(a,async()=>{
  const {client,r,calls}=fixture(a);
  await assert.rejects(client.subir(r,voice));
  assert.equal(await client.entrar('fixture@example.invalid','fixture'),id);
- assert.equal((await client.subir(r,voice)).requiereConfirmacion,true);
+ const reserva=await client.reservar(a,ev,voice);
+ assert.deepEqual(reserva,r);
+ assert.equal((await client.subir(reserva,voice)).requiereConfirmacion,true);
  await assert.rejects(client.descargar(r));
  const b=await client.descargar({...r,estado:'confirmado'});
  assert.deepEqual(await b.arrayBuffer(),await voice.arrayBuffer());
@@ -53,4 +60,12 @@ test('Denegación de Storage',async()=>{
  await client.entrar('fixture@example.invalid','fixture');
  options.deny=true;
  await assert.rejects(client.subir(r,voice),/no confirmada/);
+});
+test('Reserva recibida para otra evaluación bloqueada antes de subir',async()=>{
+ const {client,options,calls}=fixture();
+ await client.entrar('fixture@example.invalid','fixture');
+ options.bad=true;
+ await assert.rejects(client.reservar('profesional',ev,voice),/Reserva no confirmada/);
+ assert.equal(calls.length,0);
+ await client.cerrar();
 });
