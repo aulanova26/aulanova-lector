@@ -1,0 +1,2 @@
+-- Solo metadatos públicos. Ejecutar con psql -XAt -f inventario.sql.
+select c.relname as tabla,c.relrowsecurity as rls,(select count(*) from pg_policy p where p.polrelid=c.oid) as politicas,jsonb_object_agg(a.attname,jsonb_build_array(format_type(a.atttypid,a.atttypmod),a.attnotnull,a.atthasdef)) as columnas from pg_class c join pg_attribute a on a.attrelid=c.oid and a.attnum>0 and not a.attisdropped where c.relnamespace='public'::regnamespace and c.relkind='r' group by c.oid order by c.relname;
