@@ -49,6 +49,26 @@ export function sesionS({url,clavePublicable,fetch=globalThis.fetch}){
     await verificar(true);estado="activo";return uid;
    }catch{await cerrar().catch(()=>{});throw Error('No se pudo iniciar sesión')}
   },
+  async accesos(){
+   if(estado!=='activo')throw Error('Sesión no válida');
+   await verificar();
+   const {data:c,error}=await client.rpc('lectovia_contextos_v',{});
+   if(error||estado!=='activo'||c?.usuario_id!==uid||!Array.isArray(c.instituciones)||
+      typeof c.profesional!=='boolean'||typeof c.central_requiere_mfa!=='boolean'||
+      (c.central!==null&&(!['administrador','soporte','finanzas','desarrollo'].includes(c.central)||c.central_requiere_mfa)))
+     throw Error('Accesos no verificables');
+   const disponibles=[],pendientes=[];
+   for(const i of c.instituciones){
+    if(!uuid.test(i?.establecimiento_id)||!['administrador','coordinador','docente','evaluador'].includes(i.rol)||
+       typeof i.requiere_mfa!=='boolean')throw Error('Perfil no verificable');
+    const perfil=Object.freeze({tipo:'institucional',colegio:i.establecimiento_id,rol:i.rol});
+    (i.requiere_mfa?pendientes:disponibles).push(perfil);
+   }
+   if(c.profesional)disponibles.push(Object.freeze({tipo:'profesional'}));
+   if(c.central)disponibles.push(Object.freeze({tipo:'central',rol:c.central}));
+   if(c.central_requiere_mfa)pendientes.push(Object.freeze({tipo:'central'}));
+   return Object.freeze({disponibles:Object.freeze(disponibles),pendientes:Object.freeze(pendientes)});
+  },
   async reservar(ambito,evaluacion,blob){
    if(estado!=='activo'||!['institucional','profesional'].includes(ambito)||!uuid.test(evaluacion)||
      !(blob instanceof Blob)||blob.type!=='audio/wav'||blob.size<46||blob.size>1920044||blob.size%2)
