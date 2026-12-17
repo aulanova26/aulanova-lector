@@ -1,0 +1,54 @@
+// Cliente aislado para una sesión. La reserva y la confirmación pertenecen al servidor.
+import {createClient} from '@supabase/supabase-js';
+const uuid=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
+function destino(r){
+ if(!r||!['institucional','profesional'].includes(r.ambito))throw Error('Modalidad inválida');
+ const ids=[r.ambito==='institucional'?r.establecimiento_id:r.propietario_id,r.evaluacion_id,r.id];
+ if(!ids.every(x=>typeof x==='string'&&uuid.test(x))||r.formato!=='audio/wav'||r.ruta!==ids.join('/')+'.wav')throw Error('Reserva inválida');
+ return ['lectovia-audio-'+r.ambito,r.ruta];
+}
+export function sesionS({url,clavePublicable,fetch=globalThis.fetch}){
+ if(!/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(url)||!/^sb_publishable_[\w-]+$/.test(clavePublicable))throw Error('Configuración inválida');
+ const client=createClient(url,clavePublicable,{global:{fetch},auth:{persistSession:false,detectSessionInUrl:false,autoRefreshToken:false}});
+ let estado='inicio',uid;
+ async function verificar(inicial=false){
+  const {data,error}=await client.auth.getUser();
+  if(error||!uid||data?.user?.id!==uid||estado!==(inicial?'validando':'activo'))throw Error('Sesión no válida');
+  return uid;
+ }
+ async function cerrar(){
+  estado='cerrado';uid=null;
+  const {error}=await client.auth.signOut({scope:'local'});
+  if(error)throw Error('No se pudo confirmar el cierre remoto');
+ }
+ async function archivo(reserva,blob,subir){
+  if(estado!=='activo')throw Error('Acceso denegado');
+  const r={...reserva},[bucket,path]=destino(r);
+  if(r.estado!==(subir?'pendiente':'confirmado')||!Number.isInteger(r.bytes)||r.bytes<46||r.bytes>1920044||r.bytes%2)throw Error('Reserva incompatible');
+  if(subir&&(!(blob instanceof Blob)||blob.type!==r.formato||blob.size!==r.bytes))throw Error('Archivo incompatible');
+  await verificar();
+  if(r.ambito==='profesional'&&r.propietario_id!==uid)throw Error('Acceso denegado');
+  const storage=client.storage.from(bucket);
+  const {data,error}=subir?await storage.upload(path,blob,{contentType:r.formato,cacheControl:'0',upsert:false}):await storage.download(path,{},{cache:'no-store'});
+  if(error||estado!=='activo')throw Error('Operación de audio no confirmada');
+  if(subir){
+   if(data?.path!==path)throw Error('Ruta inesperada');
+   return {id:r.id,requiereConfirmacion:true};
+  }
+  if(!(data instanceof Blob)||data.size!==r.bytes||data.type!==r.formato)throw Error('Descarga incompatible');
+  return data;
+ }
+ return Object.freeze({
+  async entrar(email,password){
+   if(estado!=='inicio')throw Error('Crea otra sesión');
+   estado='validando';
+   try{
+    const {data,error}=await client.auth.signInWithPassword({email,password});
+    if(error||!data.session||!uuid.test(data.user?.id)||estado!=='validando')throw Error();
+    uid=data.user.id;
+    await verificar(true);estado="activo";return uid;
+   }catch{await cerrar().catch(()=>{});throw Error('No se pudo iniciar sesión')}
+  },
+  cerrar,subir:(r,b)=>archivo(r,b,true),descargar:r=>archivo(r,null,false)
+ });
+}
