@@ -11,6 +11,10 @@ function fixture(ambito='profesional'){
  const options={url:'https://abcdefghijklmnopqrst.supabase.co',clavePublicable:'sb_publishable_fixture',
  async fetch(url,init){
   const path=new URL(url).pathname;
+  if(path==='/rest/v1/rpc/lectovia_contextos_v'){
+   assert.deepEqual(JSON.parse(init.body),{});
+   return Response.json(options.perfiles);
+  }
   if(path==='/auth/v1/token')return Response.json({user:{id},access_token:'fake',refresh_token:'fixture',expires_in:3600,token_type:'bearer'});
   if(path==='/auth/v1/user')return Response.json({id:options.revoked?org:id});
   if(path==='/auth/v1/logout')return new Response(null,{status:204});
@@ -67,5 +71,29 @@ test('Reserva recibida para otra evaluación bloqueada antes de subir',async()=>
  options.bad=true;
  await assert.rejects(client.reservar('profesional',ev,voice),/Reserva no confirmada/);
  assert.equal(calls.length,0);
+ await client.cerrar();
+});
+test('Perfiles devueltos por el servidor, sin acceso administrativo antes de MFA',async()=>{
+ const {client,options}=fixture();
+ await assert.rejects(client.accesos());
+ await client.entrar('fixture@example.invalid','fixture');
+ options.perfiles={usuario_id:id,instituciones:[{establecimiento_id:org,rol:'administrador',requiere_mfa:true}],profesional:true,central:null,central_requiere_mfa:true};
+ const p=await client.accesos();
+ assert.deepEqual(p.disponibles,[{tipo:'profesional'}]);
+ assert.equal(p.pendientes.length,2);
+ options.perfiles.instituciones[0]={establecimiento_id:org,rol:'docente',requiere_mfa:false};
+ assert.equal((await client.accesos()).disponibles[0].rol,'docente');
+ options.perfiles.usuario_id=org;
+ await assert.rejects(client.accesos(),/verificables/);
+ await client.cerrar();
+ await assert.rejects(client.accesos());
+});
+test('Sin asignación activa no hay panel y un rol desconocido falla',async()=>{
+ const {client,options}=fixture();
+ await client.entrar('fixture@example.invalid','fixture');
+ options.perfiles={usuario_id:id,instituciones:[],profesional:false,central:null,central_requiere_mfa:false};
+ assert.deepEqual((await client.accesos()).disponibles,[]);
+ options.perfiles.instituciones.push({establecimiento_id:org,rol:'desconocido',requiere_mfa:false});
+ await assert.rejects(client.accesos(),/Perfil/);
  await client.cerrar();
 });
