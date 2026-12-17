@@ -1,0 +1,1 @@
+{"name":"lectovia-lab-s","private":true,"scripts":{"test":"node --test supabase-s.test.mjs"},"dependencies":{"@supabase/supabase-js":"2.120.1"}}
