@@ -49,6 +49,20 @@ export function sesionS({url,clavePublicable,fetch=globalThis.fetch}){
     await verificar(true);estado="activo";return uid;
    }catch{await cerrar().catch(()=>{});throw Error('No se pudo iniciar sesión')}
   },
+  async reservar(ambito,evaluacion,blob){
+   if(estado!=='activo'||!['institucional','profesional'].includes(ambito)||!uuid.test(evaluacion)||
+     !(blob instanceof Blob)||blob.type!=='audio/wav'||blob.size<46||blob.size>1920044||blob.size%2)
+    throw Error('Solicitud de reserva inválida');
+   await verificar();
+   const {data:r,error}=await client.rpc('lectovia_reservar_audio_t',{
+    p_ambito:ambito,p_evaluacion:evaluacion,p_bytes:blob.size
+   });
+   if(error||estado!=='activo'||r?.ambito!==ambito||r.evaluacion_id!==evaluacion||
+      !['pendiente','confirmado'].includes(r.estado)||r.bytes!==blob.size||
+      (ambito==='profesional'&&r.propietario_id!==uid))throw Error('Reserva no confirmada');
+   destino(r);
+   return Object.freeze({...r});
+  },
   cerrar,subir:(r,b)=>archivo(r,b,true),descargar:r=>archivo(r,null,false)
  });
 }
