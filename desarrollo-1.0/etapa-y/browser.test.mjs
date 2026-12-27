@@ -33,6 +33,8 @@ test('Interfaz de piloto: navegador Chromium, escritorio y móvil emulado, HTTP 
  await page.getByRole('button',{name:'Docente · Colegio autorizado'}).click();await page.getByRole('heading',{name:'Colegio ficticio A'}).waitFor();
  await page.locator('#last').fill('10');await page.locator('#seconds').fill('30');await page.locator('#words button').nth(1).click();assert.equal(await page.locator('#pcpm').textContent(),'18');
  await page.getByRole('button',{name:'Guardar evaluación'}).click();await page.getByText('Guardado · 18 PCPM · 90 %').waitFor();await page.getByText('1 evaluaciones registradas').waitFor();assert.ok(saved);
+  await page.locator('#upload').click();
+  await page.getByText('No se completó el proceso. Audio no confirmado.').waitFor({timeout:3000});
  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(150);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
  await page.getByRole('button',{name:'Salir',exact:true}).click();await page.getByRole('button',{name:'Ingresar',exact:true}).waitFor();assert.equal(await page.locator('#history').textContent(),'');assert.equal(signouts,1);assert.deepEqual(errors,[]);
  }finally{if(browser)await browser.close();server.kill()}
