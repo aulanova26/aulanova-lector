@@ -40,3 +40,5 @@ En una consulta SQL con SET LOCAL ROLE anon, storage.objects mostró 0 objetos d
 El registro sigue pendiente; no se ejecutó la confirmación. Faltan servicio de validación y confirmación, pruebas de acceso entre usuarios y ciclo de descarga/revocación. No usar voces reales ni desplegar a producción.
 
 Una solicitud HTTP sin sesión, desde incógnito, a la ruta pública construida a partir del objeto ficticio existente devolvió 404 (NoSuchBucket) y no entregó el WAV. Esto comprueba solo esa ruta pública; no prueba las rutas autenticadas, enlaces firmados ni revocación.
+
+Una consulta SQL de solo lectura bajo authenticated, con claims construidos a partir de una sesión vigente de docente.a ficticio, devolvió identidad y sesión válidas, 1 metadato visible y 0 objetos visibles en el bucket institucional. Esto es coherente con el estado pendiente, pero no equivale a HTTP autenticado, a una prueba entre usuarios ni a una prueba tras confirmar el audio. La emulación inicial con solo sub no incluía session_id y no era una sesión válida.
