@@ -38,3 +38,5 @@ La muestra ficticia se descargó desde el dashboard administrativo de Storage. E
 En una consulta SQL con SET LOCAL ROLE anon, storage.objects mostró 0 objetos del bucket institucional, frente a 1 como administrador. Es una prueba RLS SQL, no una prueba HTTP ni una cobertura completa de permisos.
 
 El registro sigue pendiente; no se ejecutó la confirmación. Faltan servicio de validación y confirmación, pruebas de acceso entre usuarios y ciclo de descarga/revocación. No usar voces reales ni desplegar a producción.
+
+Una solicitud HTTP sin sesión, desde incógnito, a la ruta pública construida a partir del objeto ficticio existente devolvió 404 (NoSuchBucket) y no entregó el WAV. Esto comprueba solo esa ruta pública; no prueba las rutas autenticadas, enlaces firmados ni revocación.
