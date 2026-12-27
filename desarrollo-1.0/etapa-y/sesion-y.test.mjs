@@ -1,0 +1,31 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {sesionY} from './sesion-y.mjs';
+import {prepararEnvio} from '../persistencia-evaluacion.mjs';
+const uid=randomUUID(),school=randomUUID(),student=randomUUID(),course=randomUUID(),period=randomUUID(),instrument=randomUUID(),factor=randomUUID();
+function fixture(admin=false){
+ let mfa=!admin,closed=false,payloads=[],malformed=false;
+ const context=()=>({usuario_id:uid,instituciones:[{establecimiento_id:school,rol:admin?'administrador':'docente',requiere_mfa:!mfa}],profesional:false,central:null,central_requiere_mfa:false});
+ const ok=data=>({data,error:null});
+ const sdk=()=>({auth:{signInWithPassword:async()=>ok({session:{},user:{id:uid}}),getUser:async()=>ok({user:{id:uid}}),signOut:async()=>{closed=true;return ok({})},mfa:{listFactors:async()=>ok({totp:[]}),enroll:async()=>ok({id:factor,totp:{secret:'SYNTHETIC'}}),challengeAndVerify:async({factorId,code})=>{assert.equal(factorId,factor);assert.equal(code,'123456');mfa=true;return ok({})},unenroll:async()=>ok({})}},
+ rpc:async(n,p)=>{payloads.push([n,p]);if(n==='lectovia_contextos_v')return ok(context());if(n==='lectovia_guardar_i_y')return ok({id:malformed?randomUUID():p.p_id,estudiante_id:p.p_estudiante,establecimiento_id:p.p_est,pcpm:18,medicion:{errores:1}});if(n==='lectovia_historial_i_y')return ok({estudiante_id:p.p_estudiante,evaluaciones:[],total:0});throw Error('LLamada inesperada')},
+ from(){throw Error('Consulta no esperada')}});
+ const api=sesionY({url:'https://abcdefghijklmnopqrst.supabase.co',clavePublicable:'sb_publishable_fixture'},sdk);
+ return {api,ctx:{tipo:'institucional',colegio:school,rol:admin?'administrador':'docente'},payloads,malform:()=>malformed=true,closed:()=>closed};
+}
+const op=()=>prepararEnvio('institucional',{colegio:school,estudiante:student,curso:course,periodo:period,instrumento:instrument,fecha:'2027-03-10',ultima:10,marcas:[2],segundos:30,calidad:'Fluida'});
+test('Sesión Y requiere MFA real del SDK antes de contexto administrativo',async()=>{
+ const f=fixture(true);await f.api.entrar('admin.a@lectovia.invalid','ficticia');assert.equal((await f.api.accesos()).pendientes.length,1);
+ await assert.rejects(f.api.guardar(f.ctx,op()));assert.deepEqual(await f.api.factores(),[]);
+ assert.equal((await f.api.enrolar()).id,factor);await assert.rejects(f.api.verificarMfa(factor,'12'));
+ assert.equal((await f.api.verificarMfa(factor,'123456')).disponibles[0].rol,'administrador');await f.api.cerrar();assert.equal(f.closed(),true);
+});
+test('Guardar: valida contexto, no envía métricas del cliente y reusa ID',async()=>{
+ const f=fixture();await f.api.entrar('docente.a@lectovia.invalid','ficticia');const o=op();
+ await assert.rejects(f.api.guardar({...f.ctx,colegio:randomUUID()},o));
+ const r=await f.api.guardar(f.ctx,o);assert.equal(r.id,o.solicitud.id);await f.api.guardar(f.ctx,o);
+ const calls=f.payloads.filter(([n])=>n==='lectovia_guardar_i_y');assert.equal(calls.length,2);assert.deepEqual(calls[0][1],calls[1][1]);assert.ok(!('pcpm' in calls[0][1]));assert.ok(!('actor' in calls[0][1]));assert.deepEqual(calls[0][1].p_marcas,[2]);
+ f.malform();await assert.rejects(f.api.guardar(f.ctx,o),/no verificable/);assert.equal((await f.api.historial(f.ctx,student)).total,0);
+ await f.api.cerrar();await assert.rejects(f.api.historial(f.ctx,student));
+});

@@ -7,9 +7,9 @@ function destino(r){
  if(!ids.every(x=>typeof x==='string'&&uuid.test(x))||r.formato!=='audio/wav'||r.ruta!==ids.join('/')+'.wav')throw Error('Reserva inválida');
  return ['lectovia-audio-'+r.ambito,r.ruta];
 }
-export function sesionS({url,clavePublicable,fetch=globalThis.fetch}){
+export function sesionS({url,clavePublicable,fetch=globalThis.fetch,crearCliente=createClient}){
  if(!/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(url)||!/^sb_publishable_[\w-]+$/.test(clavePublicable))throw Error('Configuración inválida');
- const client=createClient(url,clavePublicable,{global:{fetch},auth:{persistSession:false,detectSessionInUrl:false,autoRefreshToken:false}});
+ const client=crearCliente(url,clavePublicable,{global:{fetch},auth:{persistSession:false,detectSessionInUrl:false,autoRefreshToken:false}});
  let estado='inicio',uid;
  async function verificar(inicial=false){
   const {data,error}=await client.auth.getUser();

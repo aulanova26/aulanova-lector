@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lectovía · Piloto 1.0</title>
+<link rel="stylesheet" href="./piloto.css"></head>
+<body><header><div class="brand"><span class="mark" aria-hidden="true">L</span><div><strong>Lectovía<span>.</span></strong><small>Cada lectura, un paso adelante</small></div></div><div class="top"><span class="chip">Laboratorio 1.0</span><button id="logout" hidden>Salir</button></div></header>
+<main><p id="status" role="status" aria-live="polite"></p>
+<section id="login" class="login"><div class="intro"><span class="eyebrow">PLATAFORMA DE LECTURA</span><h1>Evalúe, acompañe y siga el progreso lector.</h1><p>Entorno de pruebas con datos ficticios. El acceso se verifica en Supabase.</p></div><form id="form-login" class="card"><h2>Iniciar sesión</h2><label>Correo de prueba<input id="email" type="email" autocomplete="username" required placeholder="docente.a@lectovia.invalid"></label><label>Contraseña<input id="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Ingresar</button><p class="muted">No utilice cuentas ni datos de estudiantes reales.</p></form></section>
+<section id="factor" class="card narrow" hidden><h1>Verificación en dos pasos</h1><p>El perfil administrativo requiere un autenticador.</p><label>Autenticador<select id="factors"></select></label><button id="enroll">Configurar autenticador</button><p id="secret" hidden></p><label>Código de seis dígitos<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></label><button id="check-factor" class="primary">Verificar</button></section>
+<section id="contexts" hidden class="card"><h1>Seleccione su perfil</h1><p>Solo aparecen los perfiles autorizados por el servidor.</p><div id="profile-list" class="profiles"></div></section>
+<section id="denied" hidden class="card"><h1>Sin acceso asignado</h1><p>No hay perfiles activos para esta cuenta. Contacte a su administrador.</p></section>
+<section id="workspace" hidden><div class="workspace-head"><div><p class="eyebrow" id="role-label"></p><h1 id="panel-title"></h1><p id="panel-description" class="muted"></p></div><button id="back-context">Cambiar perfil</button></div>
+<div id="central" class="card" hidden><h2>Administración central</h2><p>El perfil central no recibe acceso a evaluaciones ni fichas escolares. La gestión operativa está pendiente de integración.</p></div>
+<div id="reading-panel" hidden>
+<div class="card"><h2>Ficha de evaluación</h2><div class="grid">
+<label id="course-label">Curso<select id="course"></select></label><label>Estudiante<select id="student"></select></label>
+<label id="period-label">Período<select id="period"></select></label><label>Fecha<input id="date" type="date" required></label>
+<label class="full">Instrumento<select id="instrument"></select></label></div></div>
+<div class="card"><div class="between"><h2>Lectura</h2><span id="word-count" class="chip"></span></div><p class="muted">Indique la última palabra alcanzada y marque las palabras con error.</p><div id="words" class="reading"></div>
+<div class="grid three"><label>Palabras alcanzadas<input id="last" type="number" min="0" value="0"></label><label>Segundos (máx. 60)<input id="seconds" type="number" min="1" max="60" step="0.1" value="60"></label><label>Calidad lectora<select id="quality"><option>No lector</option><option>Silábica</option><option>Palabra a palabra</option><option>Unidades cortas</option><option>Fluida</option></select></label></div>
+<div class="row"><button id="timer">Iniciar cronómetro</button><span id="marks" class="muted">0 errores</span></div>
+<h3>Prosodia</h3><div id="prosody" class="prosody"></div><label>Observaciones<textarea id="notes" rows="2" maxlength="1000" placeholder="Solo observaciones ficticias"></textarea></label>
+<div class="metrics"><div><small>PCPM estimadas</small><strong id="pcpm">—</strong></div><div><small>Precisión estimada</small><strong id="precision">—</strong></div></div>
+<div class="row"><button id="save" class="primary">Guardar evaluación</button><button id="new-attempt">Nueva evaluación</button><span id="save-state" class="muted"></span></div></div>
+<div class="card" id="audio-panel" hidden><h2>Audio de prueba</h2><p>Se utiliza una muestra WAV sintética sin voz. La carga no equivale a confirmación del archivo; requiere servicio de validación.</p><button id="upload">Reservar y cargar muestra WAV</button><p id="audio-state" role="status"></p></div>
+<div class="card"><div class="between"><h2>Historial del estudiante</h2><button id="refresh-history">Actualizar</button></div><div id="history" class="table-wrap"><p class="muted">Seleccione una ficha.</p></div></div></div></section>
+</main><footer>Lectovía · Entorno aislado de desarrollo</footer>
+<script type="module" src="./app.js"></script></body></html>

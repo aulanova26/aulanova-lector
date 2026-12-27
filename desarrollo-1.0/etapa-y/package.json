@@ -1,0 +1,1 @@
+{"name":"lectovia-piloto-y","version":"1.0.0","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node --test *.test.mjs","start":"node servidor.mjs"},"dependencies":{"@supabase/supabase-js":"2.120.1"},"devDependencies":{"@electric-sql/pglite":"0.6.4","esbuild":"0.28.2","playwright":"1.62.1"}}
