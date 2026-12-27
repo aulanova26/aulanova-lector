@@ -107,6 +107,7 @@ CREATE TABLE privado.eventos_audio_l(
  accion text NOT NULL CHECK(accion IN ('reservado','confirmado','borrado_solicitado','borrado_confirmado')),
  actor_id uuid, creado_en timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE privado.eventos_audio_l ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON privado.eventos_audio_l FROM PUBLIC,anon,authenticated;
 
 ALTER TABLE public.audio_institucional_k ADD COLUMN autorizacion_id uuid NOT NULL REFERENCES public.autorizaciones_audio(id),
