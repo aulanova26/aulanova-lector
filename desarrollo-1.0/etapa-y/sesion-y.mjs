@@ -42,10 +42,36 @@ export function sesionY(config, sdk=createClient){
   if(r?.estudiante_id!==estudiante||!Array.isArray(r.evaluaciones))throw Error('Historial no verificable');
   return r;
  }
- return Object.freeze({...base,opciones,guardar,historial,
+ const bucket={institucional:'lectovia-audio-institucional',profesional:'lectovia-audio-profesional'};
+ function comprobarWav(wav){if(!(wav instanceof Blob)||wav.type!=='audio/wav'||wav.size<46||wav.size>1920044||wav.size%2)throw Error('Muestra WAV inválida.')}
+ function comprobarReserva(ctx,r,wav){
+  comprobarWav(wav);if(!r||r.ambito!==ctx.tipo||!id(r.id)||!id(r.evaluacion_id)||!Object.hasOwn(bucket,ctx.tipo)||
+   !['pendiente','confirmado'].includes(r.estado)||r.formato!=='audio/wav'||r.bytes!==wav.size)throw Error('Reserva no verificable.');
+  const owner=ctx.tipo==='institucional'?r.establecimiento_id:r.propietario_id;
+  if(!id(owner)||ctx.tipo==='institucional'&&owner!==ctx.colegio||r.ruta!==[owner,r.evaluacion_id,r.id+'.wav'].join('/'))throw Error('Ruta de reserva inválida.');
+ }
+ async function reservar(ctx,evaluacion,wav){
+  await authContext(ctx);comprobarWav(wav);if(!Object.hasOwn(bucket,ctx.tipo)||!id(evaluacion))throw Error('Contexto incompatible.');
+  const r=await unwrap(client.rpc('lectovia_reservar_audio_t',{p_ambito:ctx.tipo,p_evaluacion:evaluacion,p_bytes:wav.size}));
+  comprobarReserva(ctx,r,wav);if(r.evaluacion_id!==evaluacion)throw Error('Evaluación no verificable.');return r;
+ }
+ async function subir(ctx,r,wav){
+  await authContext(ctx);comprobarReserva(ctx,r,wav);
+  if(r.estado!=='pendiente')return;
+  await unwrap(client.storage.from(bucket[ctx.tipo]).upload(r.ruta,wav,{contentType:'audio/wav',upsert:false,cacheControl:'0'}));
+ }
+ async function confirmar(ctx,r,wav){
+  await authContext(ctx);comprobarReserva(ctx,r,wav);
+  const sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await wav.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
+  const d=await unwrap(client.functions.invoke('lectovia-confirmar-audio-z',{body:{ambito:ctx.tipo,id:r.id,sha256}}));
+  if(d?.id!==r.id||d.evaluacion_id!==r.evaluacion_id||d.estado!=='confirmado'||d.bytes!==wav.size||d.sha256!==sha256)throw Error('Confirmación no verificable.');
+  return d;
+ }
+ return Object.freeze({...base,opciones,guardar,historial,reservar,subir,confirmar,
   async factores(){await needMfa();const d=await unwrap(client.auth.mfa.listFactors());return (d.totp??[]).filter(x=>x.status==='verified').map(x=>({id:x.id,nombre:x.friendly_name??'Autenticador'}))},
   async enrolar(){await needMfa();if(factor)throw Error('Ya hay un enrolamiento temporal.');const d=await unwrap(client.auth.mfa.enroll({factorType:'totp',friendlyName:'Lectovía'}));factor=d.id;return {id:factor,secreto:d.totp.secret}},
   async verificarMfa(factorId,code){await needMfa();if(!id(factorId)||!/^\d{6}$/.test(code))throw Error('Código de seis dígitos requerido.');await unwrap(client.auth.mfa.challengeAndVerify({factorId,code}));factor=null;return base.accesos()},
   async cerrar(){closed=true;const provisional=factor;factor=null;if(provisional)try{await client.auth.mfa.unenroll({factorId:provisional})}catch{}return base.cerrar()}
  });
 }
+

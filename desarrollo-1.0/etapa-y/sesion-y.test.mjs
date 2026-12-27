@@ -2,17 +2,20 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {sesionY} from './sesion-y.mjs';
+import {muestraWavP} from '../audio-cliente-p.mjs';
 import {prepararEnvio} from '../persistencia-evaluacion.mjs';
-const uid=randomUUID(),school=randomUUID(),student=randomUUID(),course=randomUUID(),period=randomUUID(),instrument=randomUUID(),factor=randomUUID();
+const uid=randomUUID(),school=randomUUID(),student=randomUUID(),course=randomUUID(),period=randomUUID(),instrument=randomUUID(),factor=randomUUID(),audioId=randomUUID();
 function fixture(admin=false){
- let mfa=!admin,closed=false,payloads=[],malformed=false;
+ let mfa=!admin,closed=false,payloads=[],malformed=false,audio=null,confirmBad=false;
  const context=()=>({usuario_id:uid,instituciones:[{establecimiento_id:school,rol:admin?'administrador':'docente',requiere_mfa:!mfa}],profesional:false,central:null,central_requiere_mfa:false});
  const ok=data=>({data,error:null});
  const sdk=()=>({auth:{signInWithPassword:async()=>ok({session:{},user:{id:uid}}),getUser:async()=>ok({user:{id:uid}}),signOut:async()=>{closed=true;return ok({})},mfa:{listFactors:async()=>ok({totp:[]}),enroll:async()=>ok({id:factor,totp:{secret:'SYNTHETIC'}}),challengeAndVerify:async({factorId,code})=>{assert.equal(factorId,factor);assert.equal(code,'123456');mfa=true;return ok({})},unenroll:async()=>ok({})}},
- rpc:async(n,p)=>{payloads.push([n,p]);if(n==='lectovia_contextos_v')return ok(context());if(n==='lectovia_guardar_i_y')return ok({id:malformed?randomUUID():p.p_id,estudiante_id:p.p_estudiante,establecimiento_id:p.p_est,pcpm:18,medicion:{errores:1}});if(n==='lectovia_historial_i_y')return ok({estudiante_id:p.p_estudiante,evaluaciones:[],total:0});throw Error('LLamada inesperada')},
+ rpc:async(n,p)=>{payloads.push([n,p]);if(n==='lectovia_contextos_v')return ok(context());if(n==='lectovia_guardar_i_y')return ok({id:malformed?randomUUID():p.p_id,estudiante_id:p.p_estudiante,establecimiento_id:p.p_est,pcpm:18,medicion:{errores:1}});if(n==='lectovia_reservar_audio_t'){audio={id:audioId,ambito:p.p_ambito,evaluacion_id:p.p_evaluacion,establecimiento_id:school,ruta:school+'/'+p.p_evaluacion+'/'+audioId+'.wav',formato:'audio/wav',bytes:p.p_bytes,estado:'pendiente'};return ok(audio)}if(n==='lectovia_historial_i_y')return ok({estudiante_id:p.p_estudiante,evaluaciones:[],total:0});throw Error('LLamada inesperada')},
+ storage:{from(bucket){assert.equal(bucket,'lectovia-audio-institucional');return {upload:async(path,wav,options)=>{assert.equal(path,audio.ruta);assert.equal(options.upsert,false);assert.equal(wav.size,audio.bytes);return ok({path})}}}},
+ functions:{invoke:async(name,{body})=>{assert.equal(name,'lectovia-confirmar-audio-z');assert.equal(body.id,audio.id);assert.equal(body.ambito,audio.ambito);return ok({id:audio.id,evaluacion_id:audio.evaluacion_id,estado:confirmBad?'pendiente':'confirmado',bytes:audio.bytes,sha256:body.sha256})}},
  from(){throw Error('Consulta no esperada')}});
  const api=sesionY({url:'https://abcdefghijklmnopqrst.supabase.co',clavePublicable:'sb_publishable_fixture'},sdk);
- return {api,ctx:{tipo:'institucional',colegio:school,rol:admin?'administrador':'docente'},payloads,malform:()=>malformed=true,closed:()=>closed};
+ return {api,ctx:{tipo:'institucional',colegio:school,rol:admin?'administrador':'docente'},payloads,malform:()=>malformed=true,closed:()=>closed,badConfirm:()=>confirmBad=true};
 }
 const op=()=>prepararEnvio('institucional',{colegio:school,estudiante:student,curso:course,periodo:period,instrumento:instrument,fecha:'2027-03-10',ultima:10,marcas:[2],segundos:30,calidad:'Fluida'});
 test('Sesión Y requiere MFA real del SDK antes de contexto administrativo',async()=>{
@@ -28,4 +31,13 @@ test('Guardar: valida contexto, no envía métricas del cliente y reusa ID',asyn
  const calls=f.payloads.filter(([n])=>n==='lectovia_guardar_i_y');assert.equal(calls.length,2);assert.deepEqual(calls[0][1],calls[1][1]);assert.ok(!('pcpm' in calls[0][1]));assert.ok(!('actor' in calls[0][1]));assert.deepEqual(calls[0][1].p_marcas,[2]);
  f.malform();await assert.rejects(f.api.guardar(f.ctx,o),/no verificable/);assert.equal((await f.api.historial(f.ctx,student)).total,0);
  await f.api.cerrar();await assert.rejects(f.api.historial(f.ctx,student));
+});
+
+
+test('Cliente Y/Z: reserva, carga no sobrescribible y confirmación verificable por hash',async()=>{
+ const f=fixture();await f.api.entrar('docente.a@lectovia.invalid','ficticia');
+ const ev=randomUUID(),wav=muestraWavP(),r=await f.api.reservar(f.ctx,ev,wav);assert.equal(r.estado,'pendiente');assert.equal(r.evaluacion_id,ev);
+ await assert.rejects(f.api.subir(f.ctx,{...r,ruta:'no-autorizada.wav'},wav));
+ await f.api.subir(f.ctx,r,wav);assert.equal((await f.api.confirmar(f.ctx,r,wav)).estado,'confirmado');
+ f.badConfirm();await assert.rejects(f.api.confirmar(f.ctx,r,wav));await f.api.cerrar();await assert.rejects(f.api.confirmar(f.ctx,r,wav));
 });

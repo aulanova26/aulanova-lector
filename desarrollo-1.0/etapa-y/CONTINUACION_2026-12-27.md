@@ -1,3 +1,5 @@
+**Actualización etapa Z (27-12-2026):** Servicio de confirmación instalado en lectovia-pruebas, JWT obligatorio; código conectado al piloto. Pruebas locales y negativas HTTP aprobadas; falta validación autenticada integral y resolución controlada de la reserva vencida. Véase [VALIDACION_SERVICIO_AUDIO_Z_2026-12-27.md](VALIDACION_SERVICIO_AUDIO_Z_2026-12-27.md).
+
 \# Lectovia: continuidad de la etapa Y
 
 Corte: 27-12-2026. Repositorio público aulanova26/aulanova-lector, rama develop/lectovia-1.0. No se modificó main de GitHub Pages ni el proyecto real de producción. Trabajar solo con datos ficticios y lectovia-pruebas.
