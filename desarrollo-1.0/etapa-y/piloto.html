@@ -21,7 +21,7 @@
 <div class="metrics"><div><small>PCPM estimadas</small><strong id="pcpm">—</strong></div><div><small>Precisión estimada</small><strong id="precision">—</strong></div></div>
 <div class="row"><button id="save" class="primary">Guardar evaluación</button><button id="new-attempt">Nueva evaluación</button><span id="save-state" class="muted"></span></div></div>
 <div class="card" id="audio-panel" hidden><h2>Audio de prueba</h2><p>Se utiliza una muestra WAV sintética sin voz. El servidor comprueba el archivo y el consentimiento antes de confirmar la grabación.</p><button id="upload">Cargar y validar muestra WAV</button><p id="audio-state" role="status"></p></div>
-<div class="card"><div class="between"><h2>Historial del estudiante</h2><button id="refresh-history">Actualizar</button></div><div id="history" class="table-wrap"><p class="muted">Seleccione una ficha.</p></div></div></div></section>
+<div class="card"><div class="between"><h2>Historial del estudiante</h2><button id="refresh-history">Actualizar</button></div><div id="history" class="table-wrap"><p class="muted">Seleccione una ficha.</p></div><div id="history-audio" class="history-audio" hidden><div class="between"><p id="history-audio-label" class="muted"></p><button id="close-history-audio" type="button">Cerrar audio</button></div><audio id="history-player" controls preload="metadata" controlslist="nodownload noremoteplayback" disableRemotePlayback></audio></div></div></div></section>
 </main><footer>Lectovía · Entorno aislado de desarrollo</footer>
 <script type="module" src="./app.js"></script></body></html>
 

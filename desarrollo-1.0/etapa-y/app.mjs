@@ -5,11 +5,12 @@ import {calcularMetricas,PROSODIA} from '../evaluacion.mjs';
 import {muestraWavP} from '../audio-cliente-p.mjs';
 const $=id=>document.getElementById(id),show=(id,on)=>$(id).hidden=!on;
 const label={administrador:'Administrador institucional',coordinador:'Coordinador',docente:'Docente',evaluador:'Evaluador',profesional:'Profesional independiente',central:'Administración central'};
-let api,guard,ctx,options,words=[],marks=new Set(),pending=null,saved=null,turn=0,busy=false,timer=null,start=0,factorId=null,contextVersion=0,historyVersion=0;
+let api,guard,ctx,options,words=[],marks=new Set(),pending=null,saved=null,turn=0,busy=false,timer=null,start=0,factorId=null,contextVersion=0,historyVersion=0,playingUrl=null,playVersion=0,playingTimer=null;
 const config=await fetch('/config.json',{cache:'no-store'}).then(r=>r.json());
 const message=s=>$('status').textContent=s;
 function select(id,arr,key='id',title='nombre'){const e=$(id);e.replaceChildren();for(const a of arr){const o=document.createElement('option');o.value=a[key];o.textContent=a[title];e.append(o)}}
-function clear(){options=null;ctx=null;pending=null;saved=null;marks.clear();words=[];factorId=null;historyVersion++;contextVersion++;stopTimer();for(const n of ['course','student','period','instrument','words','history','profile-list','factors'])$(n).replaceChildren();$('secret').textContent='';$('code').value='';$('password').value='';$('notes').value='';$('audio-state').textContent='';$('save-state').textContent='';show('audio-panel',false)}
+function stopHistoryAudio(){playVersion++;if(playingTimer){clearTimeout(playingTimer);playingTimer=null;}const player=$('history-player');player.pause();player.removeAttribute('src');player.load();if(playingUrl){URL.revokeObjectURL(playingUrl);playingUrl=null;}$('history-audio-label').textContent='';show('history-audio',false)}
+function clear(){stopHistoryAudio();options=null;ctx=null;pending=null;saved=null;marks.clear();words=[];factorId=null;historyVersion++;contextVersion++;stopTimer();for(const n of ['course','student','period','instrument','words','history','profile-list','factors'])$(n).replaceChildren();$('secret').textContent='';$('code').value='';$('password').value='';$('notes').value='';$('audio-state').textContent='';$('save-state').textContent='';show('audio-panel',false)}
 function pane(name){for(const p of ['login','factor','contexts','denied','workspace'])show(p,p===name);show('logout',name!=='login')}
 function makeGuard(){return controlAcceso({crearSesion:()=>api=sesionY(config)})}
 function on(id,event,handler){$(id).addEventListener(event,handler)}
@@ -32,12 +33,36 @@ function lock(on){for(const id of ['course','student','period','date','instrumen
 function stopTimer(){if(timer){clearInterval(timer);timer=null;$('timer').textContent='Iniciar cronómetro'}}
 function resetAttempt(){stopTimer();pending=null;saved=null;marks.clear();$('seconds').value=60;$('notes').value='';$('save-state').textContent='';$('audio-state').textContent='';show('audio-panel',false);$('save').disabled=false;lock(false);for(const e of $('prosody').querySelectorAll('select'))e.value='';if(options)renderWords()}
 on('timer','click',()=>{if(timer){stopTimer();return}start=performance.now();$('timer').textContent='Detener';timer=setInterval(()=>{const elapsed=Math.min(60,Math.max(.1,Math.round((performance.now()-start)/100)/10));$('seconds').value=elapsed;metrics();if(elapsed===60)stopTimer()},100)});
-for(const [id,fn] of [['course',filterCourse],['student',filterInstrument],['instrument',renderWords]])on(id,'change',()=>{resetAttempt();fn();action(()=>history())});
+for(const [id,fn] of [['course',filterCourse],['student',filterInstrument],['instrument',renderWords]])on(id,'change',()=>{stopHistoryAudio();historyVersion++;$('history').replaceChildren();resetAttempt();fn();action(()=>history())});
 on('last','input',()=>{if(Number($('last').value)>0&&$('quality').value==='No lector')$('quality').value='Fluida';if(Number($('last').value)===0)$('quality').value='No lector';drawWords()});
 on('seconds','input',metrics);on('new-attempt','click',()=>{if(busy)return;if(pending&&!saved){message('Reintente el envío original antes de crear otro registro.');return}resetAttempt()});
 for(const k of PROSODIA){const l=document.createElement('label');l.textContent=k[0].toUpperCase()+k.slice(1);const s=document.createElement('select');s.id='p-'+k;for(const [v,n] of [['','Sin evaluar'],['1','1 · Inicial'],['2','2 · En desarrollo'],['3','3 · Logrado']]){const o=document.createElement('option');o.value=v;o.textContent=n;s.append(o)}l.append(s);$('prosody').append(l)}
 on('save','click',()=>action(async ok=>{if(saved)return;stopTimer();if(!pending){const d={estudiante:$('student').value,instrumento:$('instrument').value,fecha:$('date').value,ultima:Number($('last').value),marcas:[...marks],segundos:Number($('seconds').value),calidad:$('quality').value,prosodia:Object.fromEntries(PROSODIA.map(k=>[k,$('p-'+k).value?Number($('p-'+k).value):null])),observaciones:$('notes').value};if(ctx.tipo==='institucional')Object.assign(d,{colegio:ctx.colegio,curso:$('course').value,periodo:$('period').value});pending=prepararEnvio(ctx.tipo,d);lock(true);drawWords()}$('save-state').textContent='Confirmando en servidor…';try{const r=await api.guardar(ctx,pending);if(!ok())return;saved=r;$('save').disabled=true;$('save-state').textContent='Guardado · '+r.pcpm+' PCPM · '+(r.precision_lectora??'—')+' %';show('audio-panel',true);await history()}catch(e){if(ok())$('save-state').textContent='No confirmado. Reintente el mismo registro.';throw e}}));
-on('upload','click',()=>action(async ok=>{if(!saved)return;try{const wav=muestraWavP();$('audio-state').textContent='Reservando muestra privada…';const r=await api.reservar(ctx,saved.id,wav);if(!ok())return;if(r.estado==='pendiente'){try{await api.subir(ctx,r,wav)}catch{/* Un reintento puede encontrar el archivo previo; solo el servidor puede confirmarlo mediante su hash. */}}if(!ok())return;$('audio-state').textContent='Validando contenido y consentimiento…';await api.confirmar(ctx,r,wav);if(ok())$('audio-state').textContent='Audio confirmado por el servicio.'}catch(e){if(ok())$('audio-state').textContent='No se completó el proceso. Audio no confirmado.';throw e}}));
-async function history(){const who=$('student').value;if(!who||!ctx||ctx.tipo==='central')return;const v=++historyVersion,own=turn;const r=await api.historial(ctx,who);if(v!==historyVersion||own!==turn||who!==$('student').value)return;const box=$('history');box.replaceChildren();const p=document.createElement('p');p.textContent=r.total+' evaluaciones registradas';box.append(p);if(!r.evaluaciones.length)return;const tab=document.createElement('table'),head=tab.createTHead().insertRow();for(const x of ['Fecha','PCPM','Precisión','Calidad','Revisión']){const h=document.createElement('th');h.textContent=x;head.append(h)}const body=tab.createTBody();for(const e of r.evaluaciones){const tr=body.insertRow();for(const x of [e.fecha,e.pcpm,e.precision_lectora===null?'—':e.precision_lectora+' %',e.calidad_lectora,e.revision])tr.insertCell().textContent=x??'—'}box.append(tab)}
+on('upload','click',()=>action(async ok=>{if(!saved)return;try{const wav=muestraWavP();$('audio-state').textContent='Reservando muestra privada…';const r=await api.reservar(ctx,saved.id,wav);if(!ok())return;if(r.estado==='pendiente'){try{await api.subir(ctx,r,wav)}catch{/* Un reintento puede encontrar el archivo previo; solo el servidor puede confirmarlo mediante su hash. */}}if(!ok())return;$('audio-state').textContent='Validando contenido y consentimiento…';await api.confirmar(ctx,r,wav);if(ok()){$('audio-state').textContent='Audio confirmado por el servicio.';try{await history()}catch{if(ok())message('Audio confirmado; actualice el historial.')}}}catch(e){if(ok())$('audio-state').textContent='No se completó el proceso. Audio no confirmado.';throw e}}));
+async function history(){
+ stopHistoryAudio();const who=$('student').value,c=ctx;if(!who||!c||c.tipo==='central')return;
+ const v=++historyVersion,own=turn,r=await api.historial(c,who);
+ const vigente=()=>v===historyVersion&&own===turn&&who===$('student').value&&ctx===c;
+ if(!vigente())return;let available=new Set(),audioError=false;
+ try{available=await api.audiosDisponibles(c,r.evaluaciones.map(e=>e.id))}catch{audioError=true}
+ if(!vigente())return;const box=$('history');box.replaceChildren();
+ const p=document.createElement('p');p.textContent=r.total+' evaluaciones registradas';box.append(p);
+ if(audioError){const w=document.createElement('p');w.className='muted';w.textContent='No fue posible verificar las grabaciones. Actualice el historial.';box.append(w)}
+ if(!r.evaluaciones.length)return;const tab=document.createElement('table'),head=tab.createTHead().insertRow();
+ for(const x of ['Fecha','PCPM','Precisión','Calidad','Revisión','Audio']){const h=document.createElement('th');h.textContent=x;head.append(h)}
+ const body=tab.createTBody();
+ for(const e of r.evaluaciones){const tr=body.insertRow();for(const x of [e.fecha,e.pcpm,e.precision_lectora===null?'—':e.precision_lectora+' %',e.calidad_lectora,e.revision])tr.insertCell().textContent=x??'—';
+  const cell=tr.insertCell();
+  if(!available.has(e.id)){cell.textContent=audioError?'Sin verificar':'No disponible';continue}
+  const b=document.createElement('button');b.type='button';b.textContent='Escuchar';b.setAttribute('aria-label','Escuchar evaluación del '+e.fecha);
+  b.onclick=()=>action(async ok=>{stopHistoryAudio();const seq=playVersion;const audio=await api.recuperar(c,e.id);
+   if(!ok()||!vigente()||seq!==playVersion)return;
+   playingUrl=URL.createObjectURL(audio);$('history-player').src=playingUrl;$('history-audio-label').textContent='Grabación del '+e.fecha;show('history-audio',true);playingTimer=setTimeout(stopHistoryAudio,120000);
+  });cell.append(b)
+ }box.append(tab);
+}
+on('close-history-audio','click',stopHistoryAudio);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHistoryAudio()});
+window.addEventListener('pagehide',stopHistoryAudio);
 on('refresh-history','click',()=>action(history));
 

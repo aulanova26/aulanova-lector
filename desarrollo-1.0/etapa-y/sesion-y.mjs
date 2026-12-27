@@ -2,6 +2,7 @@
 import {createClient} from '@supabase/supabase-js';
 import {sesionS} from '../etapa-s/supabase-s.mjs';
 import {prepararEnvio} from '../persistencia-evaluacion.mjs';
+import {validarWav} from './servicio-audio-z/handler.mjs';
 const same=(a,b)=>!!a&&!!b&&a.tipo===b.tipo&&(a.tipo==='institucional'?a.colegio===b.colegio&&a.rol===b.rol:a.tipo==='central'?a.rol===b.rol:true);
 const id=x=>typeof x==='string'&&/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(x);
 export function sesionY(config, sdk=createClient){
@@ -67,7 +68,39 @@ export function sesionY(config, sdk=createClient){
   if(d?.id!==r.id||d.evaluacion_id!==r.evaluacion_id||d.estado!=='confirmado'||d.bytes!==wav.size||d.sha256!==sha256)throw Error('Confirmación no verificable.');
   return d;
  }
- return Object.freeze({...base,opciones,guardar,historial,reservar,subir,confirmar,
+ // Metadatos solo por RLS y solo confirmados; no se generan enlaces firmados.
+ async function metadatosAudio(ctx,evaluaciones){
+  await authContext(ctx);
+  if(!Object.hasOwn(bucket,ctx.tipo)||!Array.isArray(evaluaciones)||!evaluaciones.every(id))throw Error('Historial de audio inválido.');
+  const uniq=[...new Set(evaluaciones)],institucional=ctx.tipo==='institucional',ownerKey=institucional?'establecimiento_id':'propietario_id',table=institucional?'audio_institucional_k':'audio_profesional_k',result=new Map();
+  for(let i=0;i<uniq.length;i+=100){
+   const batch=uniq.slice(i,i+100);
+   let query=client.from(table).select('id,evaluacion_id,'+ownerKey+',ruta,bytes,formato,estado').eq('estado','confirmado').in('evaluacion_id',batch);
+   if(institucional)query=query.eq(ownerKey,ctx.colegio);
+   const list=await unwrap(query.limit(batch.length));
+   if(!Array.isArray(list))throw Error('Metadatos no verificables.');
+   for(const row of list){
+    const owner=row[ownerKey];
+    if(!id(row.id)||!batch.includes(row.evaluacion_id)||!id(owner)||institucional&&owner!==ctx.colegio||row.ruta!==[owner,row.evaluacion_id,row.id+'.wav'].join('/')||
+     row.estado!=='confirmado'||row.formato!=='audio/wav'||!Number.isInteger(row.bytes)||row.bytes<46||row.bytes>1920044||row.bytes%2||result.has(row.evaluacion_id))throw Error('Metadatos no verificables.');
+    result.set(row.evaluacion_id,{...row,ambito:ctx.tipo});
+   }
+  }
+  return result;
+ }
+ async function audiosDisponibles(ctx,evaluaciones){return new Set((await metadatosAudio(ctx,evaluaciones)).keys())}
+ async function recuperar(ctx,evaluacion){
+  const r=(await metadatosAudio(ctx,[evaluacion])).get(evaluacion);
+  if(!r)throw Error('Grabación no disponible o acceso revocado.');
+  // Sesion S también exige propietario profesional y descarga con JWT, sin caché ni URL firmada.
+  const blob=await base.descargar(r);
+  if(!validarWav(new Uint8Array(await blob.arrayBuffer()),r.bytes))throw Error('Contenido WAV inválido.');
+  // Revalidar después de la descarga: consentimiento o sesión pueden haber cambiado.
+  const despues=(await metadatosAudio(ctx,[evaluacion])).get(evaluacion);
+  if(closed||!despues||despues.id!==r.id||despues.ruta!==r.ruta||despues.bytes!==r.bytes)throw Error('Grabación no disponible o acceso revocado.');
+  return blob;
+ }
+ return Object.freeze({...base,opciones,guardar,historial,reservar,subir,confirmar,audiosDisponibles,recuperar,
   async factores(){await needMfa();const d=await unwrap(client.auth.mfa.listFactors());return (d.totp??[]).filter(x=>x.status==='verified').map(x=>({id:x.id,nombre:x.friendly_name??'Autenticador'}))},
   async enrolar(){await needMfa();if(factor)throw Error('Ya hay un enrolamiento temporal.');const d=await unwrap(client.auth.mfa.enroll({factorType:'totp',friendlyName:'Lectovía'}));factor=d.id;return {id:factor,secreto:d.totp.secret}},
   async verificarMfa(factorId,code){await needMfa();if(!id(factorId)||!/^\d{6}$/.test(code))throw Error('Código de seis dígitos requerido.');await unwrap(client.auth.mfa.challengeAndVerify({factorId,code}));factor=null;return base.accesos()},
