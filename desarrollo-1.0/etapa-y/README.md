@@ -1,3 +1,5 @@
+**Actualización posterior (27-12-2026):** Este README conserva una instantánea anterior. Para el estado vigente y los próximos pasos, véase [CONTINUACION_2026-12-27.md](CONTINUACION_2026-12-27.md) y [VALIDACION_AUTENTICADA_2026-12-27.md](VALIDACION_AUTENTICADA_2026-12-27.md). Las migraciones Y y de audio se aplicaron solo en lectovia-pruebas con datos ficticios; existen dos buckets privados. La muestra WAV sintética se cargó, pero sigue pendiente: aún no hay servicio confiable desplegado ni confirmación de disponibilidad. No se modificó la producción real.
+
 # Lectovía 1.0 — Etapa Y: piloto de acceso, evaluación y audio (27-12-2026)
 
 ## Alcance y estado
