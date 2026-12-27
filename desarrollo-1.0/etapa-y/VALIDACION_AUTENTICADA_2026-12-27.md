@@ -30,3 +30,11 @@ Dos buckets son privados y limitados a WAV de 1.920.044 bytes; se observaron sie
 Esto no valida el binario ni confirma disponibilidad. Faltan el servicio confiable de verificación y confirmación y pruebas negativas autenticadas contra Storage real. No usar datos reales ni desplegar a producción.
 
 Tras el ajuste RLS, npm test aprobó 10/10 con Chrome y PGlite. HTTP y Storage en esas pruebas son simulados.
+
+## Verificaciones posteriores
+
+La muestra ficticia se descargó desde el dashboard administrativo de Storage. El validador local validarWavP aceptó sus 11.244 bytes y la comparación fue idéntica byte a byte a muestraWavP(). Esta comprobación es manual y privilegiada: no prueba descarga como docente ni reemplaza un servicio confiable.
+
+En una consulta SQL con SET LOCAL ROLE anon, storage.objects mostró 0 objetos del bucket institucional, frente a 1 como administrador. Es una prueba RLS SQL, no una prueba HTTP ni una cobertura completa de permisos.
+
+El registro sigue pendiente; no se ejecutó la confirmación. Faltan servicio de validación y confirmación, pruebas de acceso entre usuarios y ciclo de descarga/revocación. No usar voces reales ni desplegar a producción.
