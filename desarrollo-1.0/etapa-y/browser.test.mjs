@@ -20,7 +20,7 @@ test('Interfaz de piloto: navegador Chromium, escritorio y móvil emulado, HTTP 
  if(path==='/auth/v1/user')return send({id:user});
  if(path==='/auth/v1/logout'){signouts++;return send(null,204)}
  if(path==='/rest/v1/rpc/lectovia_contextos_v')return send({usuario_id:user,instituciones:[{establecimiento_id:colegio,rol:'docente',requiere_mfa:false}],profesional:false,central:null,central_requiere_mfa:false});
- if(path==='/rest/v1/instrumentos_lectores')return send([{id:inst,nivel:4,titulo:'Texto de prueba',texto:'El huerto crece con agua sol y cuidado de todos.',version:1}]);
+ if(path==='/rest/v1/instrumentos_lectores')return send([{id:inst,nivel:4,titulo:'Texto de prueba',texto:('El huerto crece con agua sol y cuidado de todos. ').repeat(18).trim(),version:1}]);
  if(path==='/rest/v1/identidad_establecimientos')return send([{nombre_visible:'Colegio ficticio A'}]);
  if(path==='/rest/v1/cursos')return send([{id:curso,nombre:'4° A ficticio',nivel:4,anio:2027}]);
  if(path==='/rest/v1/estudiantes')return send([{id:est,nombre:'Estudiante ficticio A-01'}]);
@@ -37,6 +37,14 @@ test('Interfaz de piloto: navegador Chromium, escritorio y móvil emulado, HTTP 
  });
  await page.goto('http://127.0.0.1:'+port+'/');await page.locator('#email').fill('docente.a@lectovia.invalid');await page.locator('#password').fill('contraseña-sintética');await page.getByRole('button',{name:'Ingresar',exact:true}).click();
  await page.getByRole('button',{name:'Docente · Colegio autorizado'}).click();await page.getByRole('heading',{name:'Colegio ficticio A'}).waitFor();
+ // El cronómetro debe seguir visible al bajar por un instrumento largo.
+ await page.setViewportSize({width:390,height:844});
+ const toolbar=page.locator('.reading-toolbar');
+ assert.equal(await toolbar.evaluate(e=>getComputedStyle(e).position),'sticky');
+ await page.evaluate(()=>{const e=document.querySelector('.reading-toolbar');window.scrollTo(0,window.scrollY+e.getBoundingClientRect().top+170)});
+ const rect=await toolbar.boundingBox();assert.ok(rect&&rect.y>=-2&&rect.y<12);assert.ok(rect.y+rect.height<844);
+ const timerRect=await page.locator('#timer').boundingBox();assert.ok(timerRect&&timerRect.y>=0&&timerRect.y+timerRect.height<844);
+ await page.setViewportSize({width:1250,height:900});
  await page.locator('#last').fill('10');await page.locator('#seconds').fill('30');await page.locator('#words button').nth(1).click();assert.equal(await page.locator('#pcpm').textContent(),'18');
  await page.getByRole('button',{name:'Guardar evaluación'}).click();await page.getByText('Guardado · 18 PCPM · 90 %').waitFor();await page.getByText('1 evaluaciones registradas').waitFor();assert.ok(saved);
   await page.locator('#upload').click();
