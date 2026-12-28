@@ -22,3 +22,6 @@ Corte: 27-12-2026 (Chile). Solo proyecto lectovia-pruebas y rama develop/lectovi
 
 ## Verificación en demostración pública (complementaria)
 La demo pública anterior, no conectada a Supabase, ya desplegó el cambio del cronómetro. En Chromium de escritorio (1363 × 936), se inició una lectura ficticia y desplazó el texto de 161 palabras hasta scrollY 1580; el cronómetro seguía contando (11,7 s) y la barra estaba fija en y=0, con 64 px de alto. Detener desde esa posición funcionó (15,2 s; fase Completar evaluación), sin guardar datos. Esto verifica la demo en escritorio, no la versión autenticada del piloto ni teléfono físico.
+
+## Validación funcional por el usuario
+Alejandro confirmó que el panel de tiempo de la demostración corregida funciona bien durante la lectura oral: puede iniciar/controlar el tiempo, escuchar al estudiante y marcar los errores en el momento sin perder de vista el cronómetro. Se da por aceptado este comportamiento en la demo; no sustituye la validación de persistencia real ni del piloto autenticado.
