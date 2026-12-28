@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lectovía · Piloto 1.0</title>
-<link rel="stylesheet" href="./piloto.css"></head>
+<link rel="stylesheet" href="./piloto.css"><style>
+/* Durante la lectura, mantener el tiempo y controles originales a la vista. */
+.reading-toolbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:grid;grid-template-columns:minmax(90px,1fr) minmax(90px,1fr) auto auto;align-items:end;gap:8px;margin:12px 0;padding:8px 10px;background:white;border:1px solid var(--line);border-bottom:3px solid var(--teal);border-radius:10px;box-shadow:0 4px 12px #0b3d6e15}
+.reading-toolbar label{margin:0;font-size:12px;min-width:0}.reading-toolbar input{font-variant-numeric:tabular-nums;font-weight:700;padding:8px}.reading-toolbar button{min-height:44px}.reading-toolbar #marks{align-self:center;font-weight:700;white-space:nowrap}
+#words button{scroll-margin-top:150px}
+@media(max-width:650px){.reading-toolbar{grid-template-columns:repeat(2,minmax(0,1fr));padding:7px}.reading-toolbar button{font-size:14px;padding:8px;line-height:1.15}.reading-toolbar #marks{text-align:center}}
+@media print{.reading-toolbar{position:static;box-shadow:none}}
+</style></head>
 <body><header><div class="brand"><span class="mark" aria-hidden="true">L</span><div><strong>Lectovía<span>.</span></strong><small>Cada lectura, un paso adelante</small></div></div><div class="top"><span class="chip">Laboratorio 1.0</span><button id="logout" hidden>Salir</button></div></header>
 <main><p id="status" role="status" aria-live="polite"></p>
 <section id="login" class="login"><div class="intro"><span class="eyebrow">PLATAFORMA DE LECTURA</span><h1>Evalúe, acompañe y siga el progreso lector.</h1><p>Entorno de pruebas con datos ficticios. El acceso se verifica en Supabase.</p></div><form id="form-login" class="card"><h2>Iniciar sesión</h2><label>Correo de prueba<input id="email" type="email" autocomplete="username" required placeholder="docente.a@lectovia.invalid"></label><label>Contraseña<input id="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Ingresar</button><p class="muted">No utilice cuentas ni datos de estudiantes reales.</p></form></section>
@@ -14,9 +21,9 @@
 <label id="course-label">Curso<select id="course"></select></label><label>Estudiante<select id="student"></select></label>
 <label id="period-label">Período<select id="period"></select></label><label>Fecha<input id="date" type="date" required></label>
 <label class="full">Instrumento<select id="instrument"></select></label></div></div>
-<div class="card"><div class="between"><h2>Lectura</h2><span id="word-count" class="chip"></span></div><p class="muted">Indique la última palabra alcanzada y marque las palabras con error.</p><div id="words" class="reading"></div>
-<div class="grid three"><label>Palabras alcanzadas<input id="last" type="number" min="0" value="0"></label><label>Segundos (máx. 60)<input id="seconds" type="number" min="1" max="60" step="0.1" value="60"></label><label>Calidad lectora<select id="quality"><option>No lector</option><option>Silábica</option><option>Palabra a palabra</option><option>Unidades cortas</option><option>Fluida</option></select></label></div>
-<div class="row"><button id="timer">Iniciar cronómetro</button><span id="marks" class="muted">0 errores</span></div>
+<div class="card"><div class="between"><h2>Lectura</h2><span id="word-count" class="chip"></span></div><p class="muted">El estudiante lee su carilla del mismo instrumento. Indique la última palabra alcanzada y marque las palabras con error.</p><div class="reading-toolbar" role="group" aria-label="Controles de lectura"><label>Segundos (máx. 60)<input id="seconds" type="number" min="1" max="60" step="0.1" value="60"></label><label>Palabras alcanzadas<input id="last" type="number" min="0" value="0"></label><button id="timer">Iniciar cronómetro</button><span id="marks" class="muted">0 errores</span></div><div id="words" class="reading"></div>
+<div class="grid three"><label>Calidad lectora<select id="quality"><option>No lector</option><option>Silábica</option><option>Palabra a palabra</option><option>Unidades cortas</option><option>Fluida</option></select></label></div>
+
 <h3>Prosodia</h3><div id="prosody" class="prosody"></div><label>Observaciones<textarea id="notes" rows="2" maxlength="1000" placeholder="Solo observaciones ficticias"></textarea></label>
 <div class="metrics"><div><small>PCPM estimadas</small><strong id="pcpm">—</strong></div><div><small>Precisión estimada</small><strong id="precision">—</strong></div></div>
 <div class="row"><button id="save" class="primary">Guardar evaluación</button><button id="new-attempt">Nueva evaluación</button><span id="save-state" class="muted"></span></div></div>
