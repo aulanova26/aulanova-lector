@@ -25,3 +25,7 @@ La demo pública anterior, no conectada a Supabase, ya desplegó el cambio del c
 
 ## Validación funcional por el usuario
 Alejandro confirmó que el panel de tiempo de la demostración corregida funciona bien durante la lectura oral: puede iniciar/controlar el tiempo, escuchar al estudiante y marcar los errores en el momento sin perder de vista el cronómetro. Se da por aceptado este comportamiento en la demo; no sustituye la validación de persistencia real ni del piloto autenticado.
+
+## Continuidad Auth: recuperación de cuentas ficticias
+- Se revisó Authentication > Users en lectovia-pruebas. Las cuentas docente.a y docente.b están presentes; la interfaz oficial de recuperación solo ofrece enviar correo de recuperación o enlace mágico a sus direcciones .invalid, sin buzón. No se enviaron correos, cambiaron credenciales, buscaron claves secretas ni alteraron auth.users directamente.
+- La consulta de solo lectura confirma el alcance: cada docente original tiene rol docente, un establecimiento ficticio distinto y un solo curso asignado. En caso de aprobar identidades nuevas, se conservarán las originales, historial y producción; las nuevas deberán tener permisos mínimos equivalentes y no privilegios administrativos. La prueba HTTP deberá vincular las nuevas sesiones a sus propios registros sintéticos.
