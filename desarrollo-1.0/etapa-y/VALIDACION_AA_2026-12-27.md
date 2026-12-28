@@ -19,3 +19,6 @@ Corte: 27-12-2026 (Chile). Solo proyecto lectovia-pruebas y rama develop/lectovi
 - No se ejecutó browser.test.mjs: el ejecutable Chromium del entorno no está disponible. Falta verificar desplazamiento real y dispositivos físicos.
 - No se ejecutó prueba-http-evaluacion-aa.mjs contra Auth remoto ni prueba-http-audio-z.mjs: no se dispone de credenciales de las cuentas ficticias A/B por una vía segura. No se cambiaron sus contraseñas ni se generaron tokens administrativos.
 - No usar el piloto con estudiantes reales, ni confundir el ensayo SQL local/simulado con un login real. Próximo paso: habilitar acceso privado legítimo para A/B, ejecutar ambos ensayos HTTP con cuentas sintéticas, verificar métricas, aislamiento, descarga y cierre; conservar ramas y producción intactas.
+
+## Verificación en demostración pública (complementaria)
+La demo pública anterior, no conectada a Supabase, ya desplegó el cambio del cronómetro. En Chromium de escritorio (1363 × 936), se inició una lectura ficticia y desplazó el texto de 161 palabras hasta scrollY 1580; el cronómetro seguía contando (11,7 s) y la barra estaba fija en y=0, con 64 px de alto. Detener desde esa posición funcionó (15,2 s; fase Completar evaluación), sin guardar datos. Esto verifica la demo en escritorio, no la versión autenticada del piloto ni teléfono físico.
